@@ -21,3 +21,6 @@ Auth::routes();
 
 Route::get('/mis-cartas', [App\Http\Controllers\CartaController::class, 'misCartas'])->name('misCartas');
 Route::post('/crearCarta', [App\Http\Controllers\CartaController::class, 'create'])->name('crearCarta');
+Route::get('/registrar-establecimiento', function () {
+    return view('registrarEstablecimiento');
+});
