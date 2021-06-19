@@ -25,43 +25,7 @@
                             </div>
                         </div>
 
-                        <div class="form-group row">
-                            <label for="cif" class="col-md-4 col-form-label text-md-right">CIF</label>
-
-                            <div class="col-md-6">
-                                <input id="cif" type="text" class="form-control" name="cif" required autocomplete="new-password">
-                            </div>
-                        </div>
-
-                        <div class="form-group row">
-                            <label for="nombre-establecimiento" class="col-md-4 col-form-label text-md-right">Nombre del establecimiento</label>
-
-                            <div class="col-md-6">
-                                <input id="nombre-establecimiento" type="text" class="form-control" name="nombre-establecimiento" required autocomplete="new-password">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="direccion" class="col-md-4 col-form-label text-md-right">Calle y numero</label>
-
-                            <div class="col-md-6">
-                                <input id="direccion" type="text" class="form-control" name="direccion" required autocomplete="new-password">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="municipio" class="col-md-4 col-form-label text-md-right">Municipio</label>
-
-                            <div class="col-md-6">
-                                <input id="municipio" type="text" class="form-control" name="nmunicipio" required autocomplete="new-password">
-                            </div>
-                        </div>
-                        <div class="form-group row">
-                            <label for="provincia" class="col-md-4 col-form-label text-md-right">Provincia</label>
-
-                            <div class="col-md-6">
-                                <input id="provincia" type="text" class="form-control" name="provincia" required autocomplete="new-password">
-                            </div>
-                        </div>
-
+                        
                         <div class="form-group row">
                             <label for="email" class="col-md-4 col-form-label text-md-right">Correo electrónico</label>
 
