@@ -82,7 +82,7 @@
             @yield('content')
         </main>
     </div>
-    <footer class="bg-brown text-white" style="min-height: 320px; padding-top:100px;">
+    <footer class="bg-goodYellow text-white" style="min-height: 320px; padding-top:100px;">
         <div class="container">
             <div class="row">
                 <div class="col-xl-4 col-sm-12">

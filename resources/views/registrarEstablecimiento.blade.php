@@ -10,14 +10,14 @@
                 <div class="card-header">Registrar establecimiento</div>
 
                 <div class="card-body">
-                    <form method="POST" action="#">
+                    <form method="POST" action="/crearEstablecimiento">
                         @csrf
 
                         <div class="form-group row">
                             <label for="nombre" class="col-md-4 col-form-label text-md-right">Nombre del establecimiento</label>
 
                             <div class="col-md-6">
-                                <input id="nombre" type="text" class="form-control"  name="name">
+                                <input id="nombre" type="text"  name="name">
 
                                     
               
@@ -28,7 +28,7 @@
                             <label for="cif" class="col-md-4 col-form-label text-md-right">CIF</label>
 
                             <div class="col-md-6">
-                                <input id="cif" type="text" class="form-control"  name="name">
+                                <input id="cif" type="text" name="cif">
 
                                 
               
@@ -39,7 +39,7 @@
                             <label for="nombre" class="col-md-4 col-form-label text-md-right">Calle y número</label>
 
                             <div class="col-md-6">
-                                <input id="nombre" type="text" class="form-control"  name="name">
+                                <input id="direccion" type="text" name="direccion">
 
               
                             </div>
@@ -49,7 +49,7 @@
                             <label for="nombre" class="col-md-4 col-form-label text-md-right">Provincia</label>
 
                             <div class="col-md-6">
-                                <select name="" id="ps-prov"></select>
+                                <select name="provincia" id="ps-prov"></select>
 
               
                             </div>
@@ -59,7 +59,7 @@
                             <label for="nombre" class="col-md-4 col-form-label text-md-right">Municipio</label>
 
                             <div class="col-md-6">
-                                <select name="" id="ps-mun"></select>
+                                <select name="municipio" id="ps-mun"></select>
 
               
                             </div>
@@ -74,7 +74,7 @@
                         
                         <div class="form-group row mb-0">
                             <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-brown">
+                                <button type="submit" class="btn btn-goodYellow text-white" >
                                     Registrar establecimiento
                                 </button>
 

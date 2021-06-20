@@ -31,6 +31,7 @@
   --transparentDark: rgba(0, 0, 0, 0.664);
   --brown: #442f21;
   --lightBrown: #5f4331;
+  --goodYellow: #c78800;
   --breakpoint-xs: 0;
   --breakpoint-sm: 576px;
   --breakpoint-md: 768px;
@@ -1921,6 +1922,26 @@ pre code {
   background-color: #c7bdb7;
 }
 
+.table-goodYellow,
+.table-goodYellow > th,
+.table-goodYellow > td {
+  background-color: #efdeb8;
+}
+.table-goodYellow th,
+.table-goodYellow td,
+.table-goodYellow thead th,
+.table-goodYellow tbody + tbody {
+  border-color: #e2c17a;
+}
+
+.table-hover .table-goodYellow:hover {
+  background-color: #ead4a3;
+}
+.table-hover .table-goodYellow:hover > td,
+.table-hover .table-goodYellow:hover > th {
+  background-color: #ead4a3;
+}
+
 .table-active,
 .table-active > th,
 .table-active > td {
@@ -2829,6 +2850,36 @@ fieldset:disabled a.btn {
   box-shadow: 0 0 0 0.2rem rgba(119, 95, 80, 0.5);
 }
 
+.btn-goodYellow {
+  color: #fff;
+  background-color: #c78800;
+  border-color: #c78800;
+}
+.btn-goodYellow:hover {
+  color: #fff;
+  background-color: #a16e00;
+  border-color: #946500;
+}
+.btn-goodYellow:focus, .btn-goodYellow.focus {
+  color: #fff;
+  background-color: #a16e00;
+  border-color: #946500;
+  box-shadow: 0 0 0 0.2rem rgba(207, 154, 38, 0.5);
+}
+.btn-goodYellow.disabled, .btn-goodYellow:disabled {
+  color: #fff;
+  background-color: #c78800;
+  border-color: #c78800;
+}
+.btn-goodYellow:not(:disabled):not(.disabled):active, .btn-goodYellow:not(:disabled):not(.disabled).active, .show > .btn-goodYellow.dropdown-toggle {
+  color: #fff;
+  background-color: #946500;
+  border-color: #875c00;
+}
+.btn-goodYellow:not(:disabled):not(.disabled):active:focus, .btn-goodYellow:not(:disabled):not(.disabled).active:focus, .show > .btn-goodYellow.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(207, 154, 38, 0.5);
+}
+
 .btn-outline-primary {
   color: #3490dc;
   border-color: #3490dc;
@@ -3102,6 +3153,31 @@ fieldset:disabled a.btn {
 }
 .btn-outline-lightBrown:not(:disabled):not(.disabled):active:focus, .btn-outline-lightBrown:not(:disabled):not(.disabled).active:focus, .show > .btn-outline-lightBrown.dropdown-toggle:focus {
   box-shadow: 0 0 0 0.2rem rgba(95, 67, 49, 0.5);
+}
+
+.btn-outline-goodYellow {
+  color: #c78800;
+  border-color: #c78800;
+}
+.btn-outline-goodYellow:hover {
+  color: #fff;
+  background-color: #c78800;
+  border-color: #c78800;
+}
+.btn-outline-goodYellow:focus, .btn-outline-goodYellow.focus {
+  box-shadow: 0 0 0 0.2rem rgba(199, 136, 0, 0.5);
+}
+.btn-outline-goodYellow.disabled, .btn-outline-goodYellow:disabled {
+  color: #c78800;
+  background-color: transparent;
+}
+.btn-outline-goodYellow:not(:disabled):not(.disabled):active, .btn-outline-goodYellow:not(:disabled):not(.disabled).active, .show > .btn-outline-goodYellow.dropdown-toggle {
+  color: #fff;
+  background-color: #c78800;
+  border-color: #c78800;
+}
+.btn-outline-goodYellow:not(:disabled):not(.disabled):active:focus, .btn-outline-goodYellow:not(:disabled):not(.disabled).active:focus, .show > .btn-outline-goodYellow.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(199, 136, 0, 0.5);
 }
 
 .btn-link {
@@ -5072,6 +5148,19 @@ a.badge-lightBrown:focus, a.badge-lightBrown.focus {
   box-shadow: 0 0 0 0.2rem rgba(95, 67, 49, 0.5);
 }
 
+.badge-goodYellow {
+  color: #fff;
+  background-color: #c78800;
+}
+a.badge-goodYellow:hover, a.badge-goodYellow:focus {
+  color: #fff;
+  background-color: #946500;
+}
+a.badge-goodYellow:focus, a.badge-goodYellow.focus {
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(199, 136, 0, 0.5);
+}
+
 .jumbotron {
   padding: 2rem 1rem;
   margin-bottom: 2rem;
@@ -5248,6 +5337,18 @@ a.badge-lightBrown:focus, a.badge-lightBrown.focus {
 }
 .alert-lightBrown .alert-link {
   color: #0f0b08;
+}
+
+.alert-goodYellow {
+  color: #674700;
+  background-color: #f4e7cc;
+  border-color: #efdeb8;
+}
+.alert-goodYellow hr {
+  border-top-color: #ead4a3;
+}
+.alert-goodYellow .alert-link {
+  color: #342400;
 }
 
 @-webkit-keyframes progress-bar-stripes {
@@ -5658,6 +5759,20 @@ a.badge-lightBrown:focus, a.badge-lightBrown.focus {
   color: #fff;
   background-color: #312319;
   border-color: #312319;
+}
+
+.list-group-item-goodYellow {
+  color: #674700;
+  background-color: #efdeb8;
+}
+.list-group-item-goodYellow.list-group-item-action:hover, .list-group-item-goodYellow.list-group-item-action:focus {
+  color: #674700;
+  background-color: #ead4a3;
+}
+.list-group-item-goodYellow.list-group-item-action.active {
+  color: #fff;
+  background-color: #674700;
+  border-color: #674700;
 }
 
 .close {
@@ -6555,6 +6670,16 @@ button.bg-lightBrown:focus {
   background-color: #3d2b20 !important;
 }
 
+.bg-goodYellow {
+  background-color: #c78800 !important;
+}
+
+a.bg-goodYellow:hover, a.bg-goodYellow:focus,
+button.bg-goodYellow:hover,
+button.bg-goodYellow:focus {
+  background-color: #946500 !important;
+}
+
 .bg-white {
   background-color: #fff !important;
 }
@@ -6645,6 +6770,10 @@ button.bg-lightBrown:focus {
 
 .border-lightBrown {
   border-color: #5f4331 !important;
+}
+
+.border-goodYellow {
+  border-color: #c78800 !important;
 }
 
 .border-white {
@@ -10272,6 +10401,14 @@ a.text-brown:hover, a.text-brown:focus {
 
 a.text-lightBrown:hover, a.text-lightBrown:focus {
   color: #2d1f17 !important;
+}
+
+.text-goodYellow {
+  color: #c78800 !important;
+}
+
+a.text-goodYellow:hover, a.text-goodYellow:focus {
+  color: #7b5400 !important;
 }
 
 .text-body {
