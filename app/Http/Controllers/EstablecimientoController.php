@@ -24,5 +24,6 @@ class EstablecimientoController extends Controller
         $establecimiento->municipio = $request->municipio;
         $establecimiento->userId = Auth::user()->id;
         $establecimiento->save();
+        return redirect('/misEstablecimientos');
     }
 }

@@ -1,5 +1,15 @@
 @extends('layouts.app')
 @section('imports')
+<script language="Javascript">
+	function imprSelec(nombre) {
+	  var ficha = document.getElementById(nombre);
+	  var ventimp = window.open(' ', 'popimpr');
+	  ventimp.document.write( ficha.innerHTML );
+	  ventimp.document.close();
+	  ventimp.print( );
+	  ventimp.close();
+	}
+	</script>
 <style>
     .button{
        
@@ -18,40 +28,77 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="{{route('crearCarta')}}">
+        <form action="{{route('crearCarta')}}" method="post">
+          @csrf
+          <input type="hidden" value="{{$establecimiento->id}}" name="establecimientoId">
+
         <div class="modal-body container">
             <div class="row">
                 <label for="" placeholder="Nombre de la carta" class="col-10">Nombre de la carta:</label>
             </div>
             <div class="row">
-                <input class="col-10 ml-3" type="text">
+                <input class="col-10 ml-3" name="nombre" type="text">
             </div>
             <div class="row mt-2">
                 <label class="col-xl-12" for="">Icono</label>
             </div>
             <div class="row">
-                <select name="" class="col-xl-6 ml-3" id="">
-                    <option value="">Comida</option>
-                    <option value="">Vino</option>
-                    <option value="">Postre</option>
+                <select name="icono" class="col-xl-6 ml-3" id="">
+                    <option value="1">Comida</option>
+                    <option value="2">Vino</option>
+                    <option value="3">Postre</option>
                   </select>
             </div>
           
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-outline-brown" data-dismiss="modal">Cerrar</button>
-          <button type="submit" class="btn btn-brown">Crear carta</button>
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Crear carta</button>
         </div>
     </form>
       </div>
     </div>
   </div>
+  <!-- Modal QR -->
+<div class="modal fade" id="QRModal" tabindex="-1" role="dialog" aria-labelledby="QRModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="QRModalLabel">QR de tu establecimiento</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body" id="CodigoQR">
+        {!!QrCode::size(300)->generate('https://cartarium.com/establecimientos/'.$establecimiento->id)!!}
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+        <a href="javascript:imprSelec('CodigoQR')" ><button class="btn btn-goodYellow">Imprimir</button></a>
+
+      </div>
+    </div>
+  </div>
+</div>
 <div class="container">
     <div class="row">
-        <h3 class="col-12">Cartas</h3>
+        <h3 class="col-10">{{$establecimiento->nombre}} - Cartas</h3>
+        <button class=" col-2 btn btn-outline-brown" data-toggle="modal" data-target="#QRModal">Obtener QR</button>
     </div>
     <div class="row">
-
+        @foreach($cartas as $carta)
+        <a href="/misEstablecimientos/{{$establecimiento->id}}/{{$carta->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable">
+       
+           
+          <div class="text-brown" style="font-size:100px;">
+              <img src="/img/establecimiento.png" alt=""style="height: 100px;">
+          </div> 
+          <div class="text-dark" style="font-size: 30px; padding-bottom:40px;">
+              {{$carta->nombre}}
+          </div>
+      
+  </a>
+        @endforeach
         <button class="col-xl-4 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#exampleModal">
            
             <div class="text-brown" style="font-size:100px;">

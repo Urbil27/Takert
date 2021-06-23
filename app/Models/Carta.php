@@ -8,4 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 class Carta extends Model
 {
     use HasFactory;
+    public function secciones(){
+        return $this->hasMany(Seccion::class);
+    }
 }

@@ -17,8 +17,8 @@ class CreateCartasTable extends Migration
             $table->id();
             $table->unsignedBigInteger('establecimientoId');
             $table->foreign('establecimientoId')->references('id')->on('establecimientos');
-            $table->string('name');
-            $table->integer('icon');
+            $table->string('nombre');
+            $table->integer('icono');
             $table->timestamps();
         });
     }

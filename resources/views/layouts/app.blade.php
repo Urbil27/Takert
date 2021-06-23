@@ -17,6 +17,11 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito" rel="stylesheet">
 
     <!-- Styles -->
+    <style>
+        main{
+            min-height: calc(100vh - 55px - 320px);
+        }
+    </style>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
     <!-- Imports -->
     @section('imports')
