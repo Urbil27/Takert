@@ -18,6 +18,7 @@ class CreateSeccionesTable extends Migration
             $table->unsignedBigInteger('cartaId');
             $table->foreign('cartaId')->references('id')->on('cartas');
             $table->string('nombre');
+            $table->boolean('activado')->default(true);
             $table->timestamps();
         });
     }

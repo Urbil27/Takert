@@ -19,6 +19,7 @@ class CreateCartasTable extends Migration
             $table->foreign('establecimientoId')->references('id')->on('establecimientos');
             $table->string('nombre');
             $table->integer('icono');
+            $table->boolean('activado')->default(true);
             $table->timestamps();
         });
     }

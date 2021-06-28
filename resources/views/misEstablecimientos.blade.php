@@ -27,7 +27,7 @@
                 <label for="nombre" class="col-md-4 col-form-label text-md-right">Nombre del establecimiento</label>
 
                 <div class="col-md-6">
-                    <input id="nombre" type="text"  name="name">
+                    <input id="nombre" type="text"  name="name" class="form-control">
 
                         
   
@@ -38,7 +38,7 @@
                 <label for="cif" class="col-md-4 col-form-label text-md-right">CIF</label>
 
                 <div class="col-md-6">
-                    <input id="cif" type="text" name="cif">
+                    <input id="cif" type="text" name="cif" class="form-control">
 
                     
   
@@ -49,7 +49,7 @@
                 <label for="nombre" class="col-md-4 col-form-label text-md-right">Calle y número</label>
 
                 <div class="col-md-6">
-                    <input id="direccion" type="text" name="direccion">
+                    <input id="direccion" type="text" name="direccion" class="form-control">
 
   
                 </div>
@@ -59,7 +59,7 @@
                 <label for="nombre" class="col-md-4 col-form-label text-md-right">Provincia</label>
 
                 <div class="col-md-6">
-                    <select name="provincia" id="ps-prov"></select>
+                    <select name="provincia" id="ps-prov" class="form-control"></select>
 
   
                 </div>
@@ -69,7 +69,7 @@
                 <label for="nombre" class="col-md-4 col-form-label text-md-right">Municipio</label>
 
                 <div class="col-md-6">
-                    <select name="municipio" id="ps-mun"></select>
+                    <select name="municipio" id="ps-mun" class="form-control"></select>
 
   
                 </div>

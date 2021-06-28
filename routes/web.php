@@ -18,6 +18,9 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/testCarta', function () {
+    return view('cartaAdmin');
+});
 Auth::routes();
 
 Route::post('/crearCarta', [App\Http\Controllers\CartaController::class, 'create'])->name('crearCarta');

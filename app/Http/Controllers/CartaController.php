@@ -17,6 +17,7 @@ class CartaController extends Controller
          $carta->icono = $request->icono;
          $carta->establecimientoId = $request->establecimientoId;
          $carta->save();
+         return redirect('/misEstablecimientos/'.$request->establecimientoId);
     }
     public function misCartas($establecimientoId)
     {
