@@ -6,6 +6,7 @@
 Dropzone.options.fileUpload = {
     url: 'blackHole.php',
     addRemoveLinks: true,
+    acceptedFiles:'image/*', 
     accept: function(file) {
         let fileReader = new FileReader();
 
@@ -17,8 +18,17 @@ Dropzone.options.fileUpload = {
             file.previewElement.classList.add("dz-success");
         }
         file.previewElement.classList.add("dz-complete");
-    }
+    },
+    init: function() {
+    this.on("addedfile", function() {
+      if (this.files[1]!=null){
+        this.removeFile(this.files[0]);
+      }
+    });
+  }
+    
 }
+
 </script>
 
 @endsection
