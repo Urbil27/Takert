@@ -30,7 +30,8 @@ Route::get('/registrar-establecimiento', function () {
 Route::post('/crearEstablecimiento',[App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento');
 Route::get('/misEstablecimientos',[App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->name('misEstablecimientos');
 Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'misCartas']);
-
+Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show']);
+Route::post('/crearSeccion',[App\Http\Controllers\CartaController::class, 'crearSeccion']);
 /*Route::get('/misEstablecimientos', function () {
     return view('misEstablecimientos');
 });*/
