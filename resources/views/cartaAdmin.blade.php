@@ -2,32 +2,7 @@
 @section('imports')
 <link rel="stylesheet" href="/dropzone/dist/dropzone.css">
 <script src="dropzone/dist/dropzone.js"></script>
-<script>
-Dropzone.options.fileUpload = {
-    url: 'blackHole.php',
-    addRemoveLinks: true,
-    acceptedFiles:'image/*', 
-    accept: function(file) {
-        let fileReader = new FileReader();
 
-        fileReader.readAsDataURL(file);
-        fileReader.onloadend = function() {
-
-            let content = fileReader.result;
-            $('#file').val(content);
-            file.previewElement.classList.add("dz-success");
-        }
-        file.previewElement.classList.add("dz-complete");
-    },
-    init: function() {
-    this.on("addedfile", function() {
-      if (this.files[1]!=null){
-        this.removeFile(this.files[0]);
-      }
-    });
-  } 
-}
-</script>
 
 @endsection
 @section('content')
@@ -131,6 +106,7 @@ Dropzone.options.fileUpload = {
         <form action="/crearSeccion" method="post">
           @csrf
           <input type="hidden" name="id" value="{{$carta->id}}">
+          <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
        
         <div class="modal-body">
           <label for="">Nombre</label>
@@ -145,7 +121,8 @@ Dropzone.options.fileUpload = {
     </div>
   </div>
   <!-- Modal crear producto GENERAR UN MODAL DE ESTOS POR SECCION CON DATA TARGET DISTINTOS -->
-<div class="modal fade" id="ModalCrearProducto" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  @foreach($secciones as $seccion)
+<div class="modal fade" id="ModalCrearProducto{{$seccion['id']}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -154,35 +131,31 @@ Dropzone.options.fileUpload = {
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="/crearProducto" >
+        <form action="/crearProducto" method="post" enctype="multipart/form-data">
+          @csrf
+          <input type="hidden" name="seccionId" value="{{$seccion['id']}}">
           <div class="modal-body">
           <label for="imagen">Imagen</label>
-          <input hidden id="file" name="file"/>
-  
-  <!-- You can add extra form fields here -->
-  
-  <div class="dropzone dropzone-file-area" id="fileUpload">
-      <div class="dz-default dz-message">
-          <h3 class="sbold">Arrastra la imagen hacia aqui</h3>
-          <span>Al hacer clic en aqui se abrirá tu explorador de archivos</span>
-      </div>
-  </div>
-            <label for="nombre">Modificar el nombre del producto</label>
-            <input type="text" class="form-control" name="nombre" placeholder="Nombre del producto">
+          <br>
+          <input type="file" name="imagen">  
+            <br>
+            <label for="nombre">Nombre</label>
+            <input type="text" class="form-control" name="titulo" placeholder="Nombre del producto">
             <label for="">Descripcion</label>
-            <textarea name="" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
+            <textarea name="descripcion" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
             <label for="">Precio</label>
-            <input type="number" class="form-control" placeholder="Precio">
+            <input type="number" class="form-control" name="precio " placeholder="Precio">
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
-            <button type="button" class="btn btn-goodYellow">Guardar</button>
+            <button type="submit" class="btn btn-goodYellow">Guardar</button>
             
           </div>
           </form>
       </div>
     </div>
   </div>
+  @endforeach
 <div class="container">
     <div class="row">
 <h3 style="padding-top: 6px;">{{$carta->nombre}}</h3>
@@ -222,7 +195,7 @@ Dropzone.options.fileUpload = {
     @endforeach
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7 pt-xl-3 pb-xl-3 pt-2 pb-2">
-            <button class="col-12 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#ModalCrearProducto">
+            <button class="col-12 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#ModalCrearProducto{{$seccion['id']}}">
            
                 <div class="text-brown" style="font-size:100px;">
                     +

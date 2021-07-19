@@ -17,6 +17,10 @@ class CreateProductosTable extends Migration
             $table->id();
             $table->unsignedBigInteger('seccionId');
             $table->foreign('seccionId')->references('id')->on('secciones');
+            $table->string('imagen');
+            $table->string('titulo');
+            $table->string('descripcion');
+            $table->double('precio');
             $table->boolean('activado')->default(true);
             $table->timestamps();
         });

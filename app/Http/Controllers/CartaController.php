@@ -5,7 +5,10 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Carta;
 use App\Models\Seccion;
+use App\Models\Producto;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
+
 use App\Models\Establecimiento;
 use Illuminate\Support\Facades\DB;
 
@@ -49,12 +52,31 @@ class CartaController extends Controller
  
         return view('cartaAdmin')->with('carta', $carta)->with('secciones',$seccionesToShow);
     }
-
+//Este metodo se usará para crear secciones
     public function crearSeccion(Request $request){
         $seccion = new Seccion;
         $seccion->nombre = $request->nombre;
         $seccion->cartaId = $request->id;
         $seccion->save();
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
         
     }
+    public function crearProducto(Request $request){
+
+        $producto = new Producto;
+        if($request->hasFile("imagen")){
+            $imagen = $request->file("imagen");
+            $nombreimagen = Str::slug($request->titulo).".".$imagen->guessExtension();
+            $ruta = public_path("img/post/");
+            //$imagen->move($ruta,$nombreimagen);
+            copy($imagen->getRealPath(),$ruta.$nombreimagen);
+            $producto->imagen = $nombreimagen;            
+            
+        }
+        $producto->titulo = $request->titulo;
+        $producto->descripcion = $request->descripcion;
+        $producto->precio = $request->precio;
+        $producto->seccionId = $request->seccionId;
+        $producto->save();
+    }   
 }
