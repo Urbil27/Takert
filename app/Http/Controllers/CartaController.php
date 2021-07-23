@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use App\Models\Carta;
 use App\Models\Seccion;
 use App\Models\Producto;
+use App\Models\Archivo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
 
@@ -42,7 +43,7 @@ class CartaController extends Controller
     public function show(Request $request){
         $carta=Carta::find($request->cartaId);
         $secciones = DB::table('secciones')->where('cartaId',$carta->id)->get();
-        //Aqui generamos un array asociativop donde metemos los productos dentro de las seccione correspondientes
+        //Aqui generamos un array asociativo donde metemos los productos dentro de las seccione correspondientes
         $seccionesToShow = Array();
         foreach($secciones as $seccion){
             $productosToPush = DB::table('productos')->where('seccionId', $seccion->id)->get();
@@ -61,16 +62,31 @@ class CartaController extends Controller
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
         
     }
+    //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
+        $ultimoArchivo = Archivo::latest('id')->first();
 
+        if($ultimoArchivo == null){
+            $idUltimoArchivo = 0;
+            $idArchivoNuevo = 1;
+        }
+        else{
+            $idUltimoArchivo = $ultimoArchivo->id;
+            $idArchivoNuevo = $idUltimoArchivo+1;
+        }
+       
+       
         $producto = new Producto;
         if($request->hasFile("imagen")){
             $imagen = $request->file("imagen");
-            $nombreimagen = Str::slug($request->titulo).".".$imagen->guessExtension();
-            $ruta = public_path("img/post/");
+            $nombreimagen = Str::slug($request->titulo)."_".$idArchivoNuevo.".".$imagen->guessExtension();
+            $ruta = public_path("img/productos/");
             //$imagen->move($ruta,$nombreimagen);
             copy($imagen->getRealPath(),$ruta.$nombreimagen);
-            $producto->imagen = $nombreimagen;            
+            $producto->imagen = $nombreimagen;  
+            $archivo = new Archivo;
+            $archivo->nombre =  $nombreimagen;
+            $archivo->save();         
             
         }
         $producto->titulo = $request->titulo;
@@ -78,5 +94,7 @@ class CartaController extends Controller
         $producto->precio = $request->precio;
         $producto->seccionId = $request->seccionId;
         $producto->save();
-    }   
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
+    }
+      
 }

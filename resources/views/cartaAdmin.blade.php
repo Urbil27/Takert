@@ -65,18 +65,14 @@
           </button>
         </div>
         <form action="/actualizarProducto" >
+        <input type="hidden" name="seccionId" value="{{$seccion['id']}}">
+          <input type="hidden" name="id" value="{{$carta->id}}">
+          <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
         <div class="modal-body">
         <label for="imagen">Imagen</label>
-        <input hidden id="file" name="file"/>
+        <br>
+        <input type="file" id="file" name="file"/>
 
-<!-- You can add extra form fields here -->
-
-<div class="dropzone dropzone-file-area" id="fileUpload">
-    <div class="dz-default dz-message">
-        <h3 class="sbold">Arrastra la imagen hacia aqui</h3>
-        <span>Al hacer clic en aqui se abrirá tu explorador de archivos</span>
-    </div>
-</div>
           <label for="nombre">Modificar el nombre del producto</label>
           <input type="text" class="form-control" name="nombre" value="Vegetal">
           <label for="">Descripcion</label>
@@ -134,6 +130,8 @@
         <form action="/crearProducto" method="post" enctype="multipart/form-data">
           @csrf
           <input type="hidden" name="seccionId" value="{{$seccion['id']}}">
+          <input type="hidden" name="id" value="{{$carta->id}}">
+          <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
           <div class="modal-body">
           <label for="imagen">Imagen</label>
           <br>
@@ -144,7 +142,7 @@
             <label for="">Descripcion</label>
             <textarea name="descripcion" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
             <label for="">Precio</label>
-            <input type="number" class="form-control" name="precio " placeholder="Precio">
+            <input type="number" class="form-control" name="precio" placeholder="Precio">
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
@@ -175,19 +173,19 @@
                <button class="btn text-white" data-toggle="modal" data-target="#ModalEditarProducto"><i class="fas fa-cog"></i></button>
             </div>
             <div class="row">
-                <img class="col-12" style="padding-top:6px;" src="/img/foto-bocata.png"  alt="Foto bocata">
+                <img class="col-12" style="padding-top:6px;" src="/img/productos/{{$producto->imagen}}"  alt="Foto bocata">
             </div>
             <div class="row">
-                <h4 class="col-8"style="padding-top:6px; font-size:30px;">Vegetal</h4>
+                <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}}</h4>
             </div>
             <div class="row">
                 <p class="col-12">
-                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Veritatis rem eaque doloribus laboriosam, similique error unde provident dolore officiis, quaerat praesentium ratione laudantium deserunt at quos ab reprehenderit molestias quo?
+                    {{$producto->descripcion}}
 
                 </p>
             </div>
             <div class="row">
-                <h4 class="col-12 text-right" style=" font-size:30px;">8,20€</h4>
+                <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
             </div>
         </div>
         
