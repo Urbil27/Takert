@@ -6,12 +6,12 @@ use Illuminate\Http\Request;
 use App\Models\Carta;
 use App\Models\Seccion;
 use App\Models\Producto;
-use App\Models\Archivo;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
-
+use Illuminate\Support\Facades\Storage;
 use App\Models\Establecimiento;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File; 
 
 class CartaController extends Controller
 {
@@ -36,8 +36,6 @@ class CartaController extends Controller
         else{
             abort(404);
         }
-   
-        
     }
     //Este metodo mostrará el usuario todo el contenido de la carta
     public function show(Request $request){
@@ -50,7 +48,6 @@ class CartaController extends Controller
             $seccionToPush = array("nombre"=>$seccion->nombre,"id"=>$seccion->id,"productos"=>$productosToPush);
             array_push($seccionesToShow, $seccionToPush);
         }
- 
         return view('cartaAdmin')->with('carta', $carta)->with('secciones',$seccionesToShow);
     }
 //Este metodo se usará para crear secciones
@@ -59,36 +56,13 @@ class CartaController extends Controller
         $seccion->nombre = $request->nombre;
         $seccion->cartaId = $request->id;
         $seccion->save();
-        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
-        
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);      
     }
     //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
-        $ultimoArchivo = Archivo::latest('id')->first();
-
-        if($ultimoArchivo == null){
-            $idUltimoArchivo = 0;
-            $idArchivoNuevo = 1;
-        }
-        else{
-            $idUltimoArchivo = $ultimoArchivo->id;
-            $idArchivoNuevo = $idUltimoArchivo+1;
-        }
-       
-       
         $producto = new Producto;
-        if($request->hasFile("imagen")){
-            $imagen = $request->file("imagen");
-            $nombreimagen = Str::slug($request->titulo)."_".$idArchivoNuevo.".".$imagen->guessExtension();
-            $ruta = public_path("img/productos/");
-            //$imagen->move($ruta,$nombreimagen);
-            copy($imagen->getRealPath(),$ruta.$nombreimagen);
-            $producto->imagen = $nombreimagen;  
-            $archivo = new Archivo;
-            $archivo->nombre =  $nombreimagen;
-            $archivo->save();         
-            
-        }
+        $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
+        $producto->imagen = $ruta;
         $producto->titulo = $request->titulo;
         $producto->descripcion = $request->descripcion;
         $producto->precio = $request->precio;
@@ -96,5 +70,46 @@ class CartaController extends Controller
         $producto->save();
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
     }
-      
+    public function editarProducto(Request $request){
+        
+        $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
+    
+        $producto->titulo = $request->titulo;
+        $producto->descripcion = $request->descripcion;
+        $producto->precio = $request->precio;
+        $producto->seccionId = $request->seccionId;
+        $producto->save();
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
+    }
+    public function borrarProducto($productoId){
+        $producto = Producto::find($productoId);
+        $fotoproducto = $producto->imagen;
+       Storage::disk('public')->delete($fotoproducto);
+        $producto->delete();
+    }
+    public function borrarSeccion($seccionId){
+        $seccion = Seccion::find($seccionId);
+        $productosSeccion = DB::table('productos')->where('seccionId', $seccionId)->get();
+        foreach($productosSeccion as $producto){
+            $this->borrarProducto($producto->id);
+        }
+        $seccion->delete();
+    }
+    public function borrarCarta($cartaId){
+        $carta = Carta::find($cartaId);
+        $establecimientoId = $carta->establecimientoId;
+        $seccionesCarta = DB::table('secciones')->where('cartaId', $cartaId)->get();
+        foreach($seccionesCarta as $seccion){
+            $productosSeccion = DB::table('productos')->where('seccionId', $seccion->id)->get();
+            foreach($productosSeccion as $producto){
+                $this->borrarProducto($producto->id);
+            }
+            $this->borrarSeccion($seccion->id);
+        }
+        $carta->delete();
+        return redirect("/misEstablecimientos/".$establecimientoId);
+    }
+    public function editarSeccion(Request $request){
+        
+    }
 }

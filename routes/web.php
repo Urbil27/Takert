@@ -33,7 +33,7 @@ Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\Cart
 Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show']);
 Route::post('/crearSeccion',[App\Http\Controllers\CartaController::class, 'crearSeccion']);
 Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crearProducto']);
-
-/*Route::get('/misEstablecimientos', function () {
-    return view('misEstablecimientos');
-});*/
+//Rutas de eliminación de objetos
+Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProducto']);
+Route::get('/borrarSeccion/{seccionId}',[App\Http\Controllers\CartaController::class, 'borrarSeccion']);
+Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class, 'borrarCarta']);

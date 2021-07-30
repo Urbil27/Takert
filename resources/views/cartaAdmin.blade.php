@@ -24,71 +24,14 @@
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="button" class="btn btn-goodYellow">Guardar</button>
-          <button type="button" class="btn btn-danger">Eliminar carta</button>
+          <a href="/borrarCarta/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar carta</button></a>
+          
         </div>
         </form>
       </div>
     </div>
   </div>
-  <!-- Modal Editar seccion -->
-<div class="modal fade" id="ModalEditarSeccion" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Editar seccion</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <form action="">
-        <div class="modal-body">
-          <label for="nombre">Modificar el nombre de la sección</label>
-          <input type="text" class="form-control" name="nombre" value="Bocadillos">
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-goodYellow">Guardar</button>
-          <button type="button" class="btn btn-danger">Eliminar sección</button>
-        </div>
-        </form>
-      </div>
-    </div>
-  </div>
-  <!-- Modal Editar producto -->
-<div class="modal fade" id="ModalEditarProducto" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-    <div class="modal-dialog" role="document">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title" id="exampleModalLabel">Editar producto</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-            <span aria-hidden="true">&times;</span>
-          </button>
-        </div>
-        <form action="/actualizarProducto" >
-        <input type="hidden" name="seccionId" value="{{$seccion['id']}}">
-          <input type="hidden" name="id" value="{{$carta->id}}">
-          <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
-        <div class="modal-body">
-        <label for="imagen">Imagen</label>
-        <br>
-        <input type="file" id="file" name="file"/>
 
-          <label for="nombre">Modificar el nombre del producto</label>
-          <input type="text" class="form-control" name="nombre" value="Vegetal">
-          <label for="">Descripcion</label>
-          <textarea name="" class="form-control" id="" cols="30" rows="10"></textarea>
-          <label for="">Precio</label>
-          <input type="number" class="form-control">
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-goodYellow">Guardar</button>
-          <button type="button" class="btn btn-danger">Eliminar producto</button>
-        </div>
-        </form>
-      </div>
-    </div>
-  </div>
   <!-- Modal Crear Sección -->
 <div class="modal fade" id="ModalCrearSeccion" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -118,6 +61,33 @@
   </div>
   <!-- Modal crear producto GENERAR UN MODAL DE ESTOS POR SECCION CON DATA TARGET DISTINTOS -->
   @foreach($secciones as $seccion)
+    <!-- Modal Editar seccion -->
+<div class="modal fade" id="ModalEditarSeccion{{$seccion['id']}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Editar seccion</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/editarSeccion" method="post">
+        <input type="hidden" value="{{$seccion['id']}}" name="seccionId">
+        <div class="modal-body">
+          <label for="nombre">Modificar el nombre de la sección</label>
+          <input type="text" class="form-control" name="nombre" value="{{$seccion['nombre']}}">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-goodYellow">Guardar</button>
+          <a href="/borrarSeccion/{{$seccion['id']}}"><button type="button" class="btn btn-danger">Eliminar sección</button></a>
+          
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!--Modal crear producto-->
 <div class="modal fade" id="ModalCrearProducto{{$seccion['id']}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -153,6 +123,43 @@
       </div>
     </div>
   </div>
+  @foreach($seccion['productos'] as $producto)
+<!-- Modal Editar producto -->
+<div class="modal fade" id="ModalEditarProducto{{$producto->id}}" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Editar producto</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/actualizarProducto" >
+        <input type="hidden" name="seccionId" value="{{$seccion['id']}}">
+          <input type="hidden" name="id" value="{{$carta->id}}">
+          <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
+        <div class="modal-body">
+        <label for="imagen">Imagen</label>
+        <br>
+        <input type="file" id="file" name="file"/>
+
+          <label for="nombre">Modificar el nombre del producto</label>
+          <input type="text" class="form-control" name="nombre" value="Vegetal">
+          <label for="">Descripcion</label>
+          <textarea name="" class="form-control" id="" cols="30" rows="10"></textarea>
+          <label for="">Precio</label>
+          <input type="number" class="form-control">
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="button" class="btn btn-goodYellow">Guardar</button>
+          <a href="/borrarProducto/{{$producto->id}}"><button type="button" class="btn btn-danger">Eliminar producto</button></a>
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  @endforeach
   @endforeach
 <div class="container">
     <div class="row">
@@ -164,16 +171,16 @@
 <div class="container border">
     <div class="row border">
         <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
-        <button class="btn" data-toggle="modal" data-target="#ModalEditarSeccion"><i class="fas fa-cog"></i></button>
+        <button class="btn" data-toggle="modal" data-target="#ModalEditarSeccion{{$seccion['id']}}"><i class="fas fa-cog"></i></button>
     </div>
     @foreach($seccion['productos'] as $producto)
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7">
             <div class="row bg-lightGray">
-               <button class="btn text-white" data-toggle="modal" data-target="#ModalEditarProducto"><i class="fas fa-cog"></i></button>
+               <button class="btn text-white" data-toggle="modal" data-target="#ModalEditarProducto{{$producto->id}}"><i class="fas fa-cog"></i></button>
             </div>
             <div class="row">
-                <img class="col-12" style="padding-top:6px;" src="/img/productos/{{$producto->imagen}}"  alt="Foto bocata">
+                <img class="col-12" style="padding-top:6px;" src="{{asset('storage/'.$producto->imagen)}}"  alt="Foto bocata">
             </div>
             <div class="row">
                 <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}}</h4>
