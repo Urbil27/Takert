@@ -50,6 +50,9 @@ class CartaController extends Controller
         }
         return view('cartaAdmin')->with('carta', $carta)->with('secciones',$seccionesToShow);
     }
+    public function showPublic(Request $request){
+        
+    }
 //Este metodo se usará para crear secciones
     public function crearSeccion(Request $request){
         $seccion = new Seccion;
@@ -70,17 +73,7 @@ class CartaController extends Controller
         $producto->save();
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
     }
-    public function editarProducto(Request $request){
-        
-        $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
-    
-        $producto->titulo = $request->titulo;
-        $producto->descripcion = $request->descripcion;
-        $producto->precio = $request->precio;
-        $producto->seccionId = $request->seccionId;
-        $producto->save();
-        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
-    }
+   
     public function borrarProducto($productoId){
         $producto = Producto::find($productoId);
         $fotoproducto = $producto->imagen;
@@ -109,7 +102,25 @@ class CartaController extends Controller
         $carta->delete();
         return redirect("/misEstablecimientos/".$establecimientoId);
     }
-    public function editarSeccion(Request $request){
-        
+    public function editarCarta(Request $request){
+        $carta = Carta::find($request->id);
+        $carta->nombre = $request->nombre;
+        $carta->save();
     }
+    public function editarSeccion(Request $request){
+        $seccion = Seccion::find($request->id);
+        $seccion->nombre = $request->nombre;
+        $seccion->save();
+    }
+    public function editarProducto(Request $request){
+        
+        $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
+    
+        $producto->titulo = $request->titulo;
+        $producto->descripcion = $request->descripcion;
+        $producto->precio = $request->precio;
+        $producto->seccionId = $request->seccionId;
+        $producto->save();
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
+    }   
 }

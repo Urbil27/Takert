@@ -91,7 +91,7 @@
        
            
           <div class="text-brown" style="font-size:100px;">
-              <img src="/img/establecimiento.png" alt=""style="height: 100px;">
+              <img src="/img/iconos_cartas/{{$carta->icono}}.png" alt=""style="height: 100px;">
           </div> 
           <div class="text-dark" style="font-size: 30px; padding-bottom:40px;">
               {{$carta->nombre}}

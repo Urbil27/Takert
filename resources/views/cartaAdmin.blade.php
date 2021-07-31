@@ -16,14 +16,16 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="">
+        <form action="/editarCarta" method="post">
+        @csrf
+        <input type="hidden" name="id" value="{{$carta->id}}">
         <div class="modal-body">
           <label for="nombre">Modificar el nombre de la carta</label>
-          <input type="text" class="form-control" name="nombre" value="Carta de comidas">
+          <input type="text" class="form-control" name="nombre" value="{{$carta->nombre}}">
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-goodYellow">Guardar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarCarta/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar carta</button></a>
           
         </div>
@@ -72,14 +74,15 @@
           </button>
         </div>
         <form action="/editarSeccion" method="post">
-        <input type="hidden" value="{{$seccion['id']}}" name="seccionId">
+        @csrf
+        <input type="hidden" value="{{$seccion['id']}}" name="id">
         <div class="modal-body">
           <label for="nombre">Modificar el nombre de la sección</label>
           <input type="text" class="form-control" name="nombre" value="{{$seccion['nombre']}}">
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-goodYellow">Guardar</button>
+          <button type="seccion" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarSeccion/{{$seccion['id']}}"><button type="button" class="btn btn-danger">Eliminar sección</button></a>
           
         </div>

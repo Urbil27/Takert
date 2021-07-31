@@ -37,3 +37,7 @@ Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crea
 Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProducto']);
 Route::get('/borrarSeccion/{seccionId}',[App\Http\Controllers\CartaController::class, 'borrarSeccion']);
 Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class, 'borrarCarta']);
+//Rutas de edición de objetos
+Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'editarCarta']);
+Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion']);
+Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto']);
