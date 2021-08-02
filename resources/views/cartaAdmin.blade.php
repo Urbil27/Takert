@@ -137,25 +137,24 @@
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="/actualizarProducto" >
-        <input type="hidden" name="seccionId" value="{{$seccion['id']}}">
-          <input type="hidden" name="id" value="{{$carta->id}}">
-          <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
+        <form action="/editarProducto" method="post" enctype="multipart/form-data">
+        @csrf
+          <input type="hidden" name="id" value="{{$producto->id}}">
         <div class="modal-body">
         <label for="imagen">Imagen</label>
         <br>
-        <input type="file" id="file" name="file"/>
+        <input type="file" id="file" name="imagen"/>
 
           <label for="nombre">Modificar el nombre del producto</label>
-          <input type="text" class="form-control" name="nombre" value="Vegetal">
+          <input type="text" class="form-control" name="nombre" value="{{$producto->titulo}}">
           <label for="">Descripcion</label>
-          <textarea name="" class="form-control" id="" cols="30" rows="10"></textarea>
+          <textarea name="descripcion" class="form-control" id="" cols="30" rows="10">{{$producto->descripcion}}</textarea>
           <label for="">Precio</label>
-          <input type="number" class="form-control">
+          <input name="precio" type="number" class="form-control" value="{{$producto->precio}}">
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
-          <button type="button" class="btn btn-goodYellow">Guardar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarProducto/{{$producto->id}}"><button type="button" class="btn btn-danger">Eliminar producto</button></a>
         </div>
         </form>

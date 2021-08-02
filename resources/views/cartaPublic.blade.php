@@ -36,12 +36,9 @@
             <div class="row">
                 <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
             </div>
-        </div>
-        
+        </div>  
     </div>
-    @endforeach
-    
+    @endforeach  
 </div>
 @endforeach
-
 @endsection
