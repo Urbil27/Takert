@@ -168,4 +168,9 @@ class CartaController extends Controller
         $producto->save();
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }   
+    public function showCartasPublic($establecimientoId){
+        $cartas = DB::table('cartas')->where('establecimientoId', $establecimientoId)->get();
+        $establecimiento = Establecimiento::find($establecimientoId);
+        return view('cartasPublic')->with('cartas', $cartas)->with('establecimiento', $establecimiento);
+    }
 }

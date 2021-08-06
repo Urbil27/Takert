@@ -43,5 +43,5 @@ Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class
 Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'editarCarta']);
 Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion']);
 Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto']);
-
+Route::get('/establecimiento/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
 Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic']);
