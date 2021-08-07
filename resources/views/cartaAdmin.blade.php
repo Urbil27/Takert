@@ -46,7 +46,7 @@
         </div>
         <form action="/crearSeccion" method="post">
           @csrf
-          <input type="hidden" name="id" value="{{$carta->id}}">
+          <input type="hidden" name="cartaId" value="{{$carta->id}}">
           <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
        
         <div class="modal-body">
@@ -75,7 +75,7 @@
         </div>
         <form action="/editarSeccion" method="post">
         @csrf
-        <input type="hidden" value="{{$seccion['id']}}" name="id">
+        <input type="hidden" value="{{$seccion['id']}}" name="seccionId">
         <div class="modal-body">
           <label for="nombre">Modificar el nombre de la sección</label>
           <input type="text" class="form-control" name="nombre" value="{{$seccion['nombre']}}">
@@ -112,11 +112,67 @@
             <br>
             <label for="nombre">Nombre</label>
             <input type="text" class="form-control" name="titulo" placeholder="Nombre del producto">
-            <label for="">Descripcion</label>
+            <label for="">Descripcion o ingredientes</label>
             <textarea name="descripcion" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
             <label for="">Precio</label>
             <input type="number" class="form-control" name="precio" placeholder="Precio">
             <!--checkboxes de alergenos aqui-->
+            <p>Información de alérgenos:</p>
+            <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="altramuz">
+                <label class="form-check-label" for="exampleCheck1">Altramuz</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="apio">
+                <label class="form-check-label" for="exampleCheck1">Apio</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="cacahuetes">
+                <label class="form-check-label" for="exampleCheck1">Cacahuetes</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="cereales">
+                <label class="form-check-label" for="exampleCheck1">Cereales</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="frutosSecos">
+                <label class="form-check-label" for="exampleCheck1">Frutos secos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="huevos">
+                <label class="form-check-label" for="exampleCheck1">Huevos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="lacteos">
+                <label class="form-check-label" for="exampleCheck1">Lacteos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="moluscos">
+                <label class="form-check-label" for="exampleCheck1">Moluscos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="mostaza">
+                <label class="form-check-label" for="exampleCheck1">Mostaza</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="sesamo">
+                <label class="form-check-label" for="exampleCheck1">Sesamo</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="soja">
+                <label class="form-check-label" for="exampleCheck1">Soja</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="sulfitos">
+                <label class="form-check-label" for="exampleCheck1">Sulfitos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="pescado">
+                <label class="form-check-label" for="exampleCheck1">Pescado</label>
+              </div>
+            </div>
+            
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
@@ -140,18 +196,74 @@
         </div>
         <form action="/editarProducto" method="post" enctype="multipart/form-data">
         @csrf
-          <input type="hidden" name="id" value="{{$producto->id}}">
+          <input type="hidden" name="productoId" value="{{$producto->id}}">
         <div class="modal-body">
         <label for="imagen">Imagen</label>
         <br>
         <input type="file" id="file" name="imagen"/>
-
-          <label for="nombre">Modificar el nombre del producto</label>
+          <br>
+          <label for="nombre">Nombre del producto</label>
           <input type="text" class="form-control" name="nombre" value="{{$producto->titulo}}">
           <label for="">Descripcion</label>
           <textarea name="descripcion" class="form-control" id="" cols="30" rows="10">{{$producto->descripcion}}</textarea>
           <label for="">Precio</label>
           <input name="precio" type="number" class="form-control" value="{{$producto->precio}}">
+          <p>Información de alérgenos</p>
+            <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="altramuz" @if($producto->altramuz == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Altramuz</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="apio" @if($producto->apio == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Apio</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="cacahuetes" @if($producto->cacahuetes == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Cacahuetes</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="cereales" @if($producto->cereales == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Cereales</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="frutosSecos" @if($producto->frutosSecos == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Frutos secos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="huevos" @if($producto->huevos == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Huevos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="lacteos" @if($producto->lacteos == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Lacteos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="moluscos" @if($producto->moluscos == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Moluscos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="mostaza" @if($producto->mostaza == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Mostaza</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="sesamo" @if($producto->sesamo == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Sesamo</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="soja" @if($producto->soja == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Soja</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="sulfitos" @if($producto->sulfitos == true) checked @endif> 
+                <label class="form-check-label" for="exampleCheck1">Sulfitos</label>
+              </div>
+              <div class="form-check">
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="pescado" @if($producto->pescado == true) checked @endif>
+                <label class="form-check-label" for="exampleCheck1">Pescado</label>
+              </div>
+            </div>
+            
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
@@ -189,6 +301,13 @@
                 <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}}</h4>
                
             </div>
+          
+            <div class="row">
+                <p class="col-12">
+                    {{$producto->descripcion}}
+
+                </p>
+            </div>
             @if($producto->altramuz==true || $producto->apio==true || $producto->cacahuetes==true || $producto->cereales==true || $producto->crustaceo==true || $producto->frutosSecos==true || $producto->huevos==true || $producto->lacteos==true || $producto->moluscos==true || $producto->mostaza==true || $producto->sesamo==true || $producto->soja==true || $producto->sulfitos==true || $producto->pescado==true)
             <div class="row">
               <p class="col-12">Información de alérgenos:</p>
@@ -196,57 +315,51 @@
             <div class="row">
               <div class="col-12">
                 @if($producto->altramuz==true)
-                  <img src="/img/alergenos/simbolo-alergeno-altramuz.png"  style="height: 45px;" alt="Altramuz">
+                  <img src="/img/alergenos/ALTRAMUZ.png"  style="height: 45px;" alt="Altramuz">
                 @endif
                 @if($producto->apio==true)
-                  <img src="/img/alergenos/simbolo-alergeno-apio.png" style="height: 45px;" alt="Apio">
+                  <img src="/img/alergenos/APIO.png" style="height: 45px;" alt="Apio">
                 @endif
                 @if($producto->cacahuetes==true)
-                  <img src="/img/alergenos/simbolo-alergeno-cacahuetes.png"  style="height: 45px;" altalt="Cacahuetes">
+                  <img src="/img/alergenos/CACAHUETES.png"  style="height: 45px;" altalt="Cacahuetes">
                 @endif
                 @if($producto->cereales==true)
-                  <img src="/img/alergenos/simbolo-alergeno-cereales.png"  style="height: 45px;" altalt="Cereales">
+                  <img src="/img/alergenos/CEREALES.png"  style="height: 45px;" altalt="Cereales">
                 @endif
                 @if($producto->crustaceo==true)
-                  <img src="/img/alergenos/simbolo-alergeno-crustaceo.png"  style="height: 45px;" altalt="Crustaceo">
+                  <img src="/img/alergenos/CRUSTACEOS.png"  style="height: 45px;" altalt="Crustaceo">
                 @endif
                 @if($producto->frutosSecos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-frutos-secos.png"  style="height: 45px;" altalt="Frutos secos">
+                  <img src="/img/alergenos/FRUTOS SECOS.png"  style="height: 45px;" altalt="Frutos secos">
                 @endif
                 @if($producto->huevos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-huevos.png"  style="height: 45px;" altalt="Huevos">
+                  <img src="/img/alergenos/HUEVOS.png"  style="height: 45px;" altalt="Huevos">
                 @endif
                 @if($producto->lacteos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-lacteos.png"  style="height: 45px;" altalt="Lacteos">
+                  <img src="/img/alergenos/LACTEOS.png"  style="height: 45px;" altalt="Lacteos">
                 @endif
                 @if($producto->moluscos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-moluscos.png"  style="height: 45px;" altalt="Moluscos">
+                  <img src="/img/alergenos/MOLUSCOS.png"  style="height: 45px;" altalt="Moluscos">
                 @endif
                 @if($producto->mostaza==true)
-                  <img src="/img/alergenos/simbolo-alergeno-mostaza.png"  style="height: 45px;" altalt="Mostaza">
+                  <img src="/img/alergenos/MOSTAZA.png"  style="height: 45px;" altalt="Mostaza">
                 @endif
                 @if($producto->sesamo==true)
-                  <img src="/img/alergenos/simbolo-alergeno-sesamopng.png"  style="height: 45px;" altalt="Sesamo">
+                  <img src="/img/alergenos/SESAMO.png"  style="height: 45px;" altalt="Sesamo">
                 @endif
                 @if($producto->soja==true)
-                  <img src="/img/alergenos/simbolo-alergeno-soja.png"  style="height: 45px;" altalt="Soja">
+                  <img src="/img/alergenos/SOJA.png"  style="height: 45px;" altalt="Soja">
                 @endif
                 @if($producto->sulfitos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-sulfitos.png"  style="height: 45px;" altalt="Sulfitos">
+                  <img src="/img/alergenos/SULFITOS.png"  style="height: 45px;" altalt="Sulfitos">
                 @endif
                 @if($producto->pescado==true)
-                <img src="/img/alergenos/simbolo-pescado-alergenos.png"  style="height: 45px;" altalt="Pescado">
+                <img src="/img/alergenos/PESCADO.png"  style="height: 45px;" altalt="Pescado">
                 @endif
             </div>
               </div>
                 
             @endif
-            <div class="row">
-                <p class="col-12">
-                    {{$producto->descripcion}}
-
-                </p>
-            </div>
             <div class="row">
                 <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
             </div>

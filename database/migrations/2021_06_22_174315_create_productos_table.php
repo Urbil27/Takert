@@ -17,9 +17,9 @@ class CreateProductosTable extends Migration
             $table->id();
             $table->unsignedBigInteger('seccionId');
             $table->foreign('seccionId')->references('id')->on('secciones');
-            $table->string('imagen')->unique();
+            $table->string('imagen')->unique()->nullable();
             $table->string('titulo');
-            $table->string('descripcion');
+            $table->string('descripcion')->nullable();
             $table->double('precio');
             $table->boolean('altramuz')->default(false);
             $table->boolean('apio')->default(false);

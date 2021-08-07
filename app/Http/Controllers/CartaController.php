@@ -29,13 +29,10 @@ class CartaController extends Controller
         $establecimiento = Establecimiento::find($establecimientoId);
         $userID = Auth::user()->id;
         $establecimientoUserID = Establecimiento::find($establecimientoId)->userId;
-        if($userID == $establecimientoUserID){
-            $cartas = DB::table('cartas')->where('establecimientoId', $establecimientoId)->get();
-            return view('misCartas')->with('cartas', $cartas)->with('establecimiento', $establecimiento);
-        }
-        else{
-            abort(404);
-        }
+        $cartas = DB::table('cartas')->where('establecimientoId', $establecimientoId)->get();
+        return view('misCartas')->with('cartas', $cartas)->with('establecimiento', $establecimiento);
+        
+      
     }
     public function showPublic(Request $request){
         $carta=Carta::find($request->cartaId);
@@ -66,9 +63,9 @@ class CartaController extends Controller
     public function crearSeccion(Request $request){
         $seccion = new Seccion;
         $seccion->nombre = $request->nombre;
-        $seccion->cartaId = $request->id;
+        $seccion->cartaId = $request->cartaId;
         $seccion->save();
-        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);      
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->cartaId);      
     }
     //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
@@ -79,6 +76,52 @@ class CartaController extends Controller
         $producto->descripcion = $request->descripcion;
         $producto->precio = $request->precio;
         $producto->seccionId = $request->seccionId;
+        if($request->altramuz=="on"){
+            $producto->altramuz=true;
+        }
+        if($request->altramuz=="on"){
+            $producto->altramuz=true;
+        }
+        if($request->apio=="on"){
+            $producto->apio=true;
+        }
+        if($request->cacahuetes=="on"){
+            $producto->cacahuetes=true;
+        }
+        if($request->cereales=="on"){
+            $producto->cereales=true;
+        }
+        if($request->crustaceo=="on"){
+            $producto->crustaceo=true;
+        }
+        if($request->frutosSecos=="on"){
+            $producto->frutosSecos=true;
+        }
+        if($request->huevos=="on"){
+            $producto->huevos=true;
+        }
+        if($request->lacteos=="on"){
+            $producto->lacteos=true;
+        }
+        if($request->moluscos=="on"){
+            $producto->moluscos=true;
+        }
+        if($request->mostaza=="on"){
+            $producto->mostaza=true;
+        }
+        if($request->sesamo=="on"){
+            $producto->sesamo=true;
+        }
+        if($request->soja=="on"){
+            $producto->soja=true;
+        }
+        if($request->sulfitos=="on"){
+            $producto->sulfitos=true;
+        }
+        if($request->pescado=="on"){
+            $producto->pescado=true;
+        }
+
         $producto->save();
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
     }
@@ -137,7 +180,7 @@ class CartaController extends Controller
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }
     public function editarSeccion(Request $request){
-        $seccion = Seccion::find($request->id);
+        $seccion = Seccion::find($request->seccionId);
         $carta = Carta::find($seccion->cartaId);
         $cartaId = $carta->id;
         $establecimientoId = $carta->establecimientoId;
@@ -146,7 +189,7 @@ class CartaController extends Controller
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }
     public function editarProducto(Request $request){
-        $producto = Producto::find($request->id);
+        $producto = Producto::find($request->productoId);
         $seccion = Seccion::find($producto->seccionId);
         $carta = Carta::find($seccion->cartaId);
         $cartaId = $carta->id;
@@ -165,6 +208,90 @@ class CartaController extends Controller
         $producto->descripcion = $request->descripcion;
         $producto->precio = $request->precio;
         $producto->seccionId = $producto->seccionId;
+        if($request->altramuz=="on"){
+            $producto->altramuz=true;
+        }
+        else{
+            $producto->altramuz=false;
+        }
+        if($request->apio=="on"){
+            $producto->apio=true;
+        }
+        else{
+            $producto->apio=false;
+        }
+        if($request->cacahuetes=="on"){
+            $producto->cacahuetes=true;
+        }
+        else{
+            $producto->cacahuetes=false;
+        }
+        if($request->cereales=="on"){
+            $producto->cereales=true;
+        }
+        else{
+            $producto->cereales=false;
+        }
+        if($request->crustaceo=="on"){
+            $producto->crustaceo=true;
+        }
+        else{
+            $producto->crustaceo=false;
+        }
+        if($request->frutosSecos=="on"){
+            $producto->frutosSecos=true;
+        }
+        else{
+            $producto->frutosSecos=false;
+        }
+        if($request->huevos=="on"){
+            $producto->huevos=true;
+        }
+        else{
+            $producto->huevos=false;
+        }
+        if($request->lacteos=="on"){
+            $producto->lacteos=true;
+        }
+        else{
+            $producto->lacteos=false;
+        }
+        if($request->moluscos=="on"){
+            $producto->moluscos=true;
+        }
+        else{
+            $producto->moluscos=false;
+        }
+        if($request->mostaza=="on"){
+            $producto->mostaza=true;
+        }
+        else{
+            $producto->mostaza=false;
+        }
+        if($request->sesamo=="on"){
+            $producto->sesamo=true;
+        }
+        else{
+            $producto->sesamo=false;
+        }
+        if($request->soja=="on"){
+            $producto->soja=true;
+        }
+        else{
+            $producto->soja=false;
+        }
+        if($request->sulfitos=="on"){
+            $producto->sulfitos=true;
+        }
+        else{
+            $producto->sulfitos=false;
+        }
+        if($request->pescado=="on"){
+            $producto->pescado=true;
+        }
+        else{
+            $producto->pescado=false;
+        }
         $producto->save();
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }   
