@@ -61,8 +61,25 @@
                                 <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-1">
 
-                        <div class="form-group row mb-0">
+                            </div>
+                            <div class="col-11 pl-2">
+                                {!! htmlFormSnippet(["theme" => "light","size" => "normal","tabindex" => "3","callback" => "callbackFunction","expired-callback" => "expiredCallbackFunction","error-callback" => "errorCallbackFunction",]) !!}
+                            </div>
+                            
+                        </div>
+                        <div class="row">
+                            <div class="col-12">
+                            <div class="form-check align-center">
+                                <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
+                                <label class="form-check-label" for="defaultCheck1">He leido y acepto los <a href="">términos y condiciones</a>.</label>
+                            </div>
+                            </div>
+                        </div>
+
+                       <div class="form-group row mb-0">
                             <div class="col-md-6 offset-md-4">
                                 <button type="submit" class="btn btn-goodYellow">
                                     Registrarse
