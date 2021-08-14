@@ -1,5 +1,41 @@
 @extends('layouts.app')
+@section('imports')
+<script>
+  
+  document.addEventListener("DOMContentLoaded", function() {
+        document.getElementById("formulario").addEventListener('submit', validarFormulario); 
+    });
+    function validarFormulario(evento) {
+  evento.preventDefault();
+  var usuario = document.getElementById("name").value;
+  if(usuario.length == 0) {
+    alert('No has escrito nada en el usuario');
+    return;
+  }
+  var clave = document.getElementById("password").value;
+  if (clave.length < 6) {
+    alert('La clave no es válida');
+    return;
+  }
+  var confirmarClave = document.getElementById("password-confirm").value;
+  if (confirmarClave != clave) {
+      alert('No has puesto la misma contraseña en el campo de confirmación');
+      return;
+  }
+  var check = document.getElementById("terminosYCondiciones").checked;
+  if(!check){
+    alert("Por favor acepta los terminos y condiciones");
+  }
+  var response = grecaptcha.getResponse();
 
+    if(response.length == 0){
+        alert("captcha mal");
+        return;
+    }
+  this.submit();
+}
+</script>
+@endsection
 @section('content')
 <div class="container">
     <div class="row justify-content-center">
@@ -8,7 +44,7 @@
                 <div class="card-header">Registrarse</div>
 
                 <div class="card-body">
-                    <form method="POST" action="{{ route('register') }}">
+                    <form id="formulario" method="POST" action="{{ route('register') }}">
                         @csrf
 
                         <div class="form-group row">
@@ -73,7 +109,7 @@
                         <div class="row">
                             <div class="col-12">
                             <div class="form-check align-center">
-                                <input class="form-check-input" type="checkbox" value="" id="defaultCheck1">
+                                <input class="form-check-input" type="checkbox" value="" id="terminosYCondiciones">
                                 <label class="form-check-label" for="defaultCheck1">He leido y acepto los <a href="">términos y condiciones</a>.</label>
                             </div>
                             </div>
