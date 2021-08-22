@@ -18,31 +18,28 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/testCarta', function () {
-    return view('cartaAdmin');
-});
-Auth::routes();
-Route::post('/crearCarta', [App\Http\Controllers\CartaController::class, 'create'])->middleware("Propietario")->name('crearCarta');
+Auth::routes(['verify' => true]);
+Route::post('/crearCarta', [App\Http\Controllers\CartaController::class, 'create'])->middleware("Propietario")->name('crearCarta')->middleware('verified');
 Route::get('/registrar-establecimiento', function () {
     return view('registrarEstablecimiento');
-});
+})->middleware('verified');
 //Mostrar carta publica
-Route::post('/editarProducto',[App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto");
-Route::post('/crearEstablecimiento',[App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento');//mirar mas terde
-Route::get('/misEstablecimientos',[App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->name('misEstablecimientos');
-Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'misCartas'])->middleware("Propietario");
-Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show'])->middleware("Propietario");
-Route::post('/crearSeccion',[App\Http\Controllers\CartaController::class, 'crearSeccion'])->middleware("PropietarioCarta");
-Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crearProducto'])->middleware("PropietarioSeccion");
+Route::post('/editarProducto',[App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
+Route::post('/crearEstablecimiento',[App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento')->middleware('verified');//mirar mas terde
+Route::get('/misEstablecimientos',[App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->name('misEstablecimientos')->middleware('verified');
+Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'misCartas'])->middleware("Propietario")->middleware('verified');
+Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show'])->middleware("Propietario")->middleware('verified');
+Route::post('/crearSeccion',[App\Http\Controllers\CartaController::class, 'crearSeccion'])->middleware("PropietarioCarta")->middleware('verified');
+Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crearProducto'])->middleware("PropietarioSeccion")->middleware('verified');
 
 //Rutas de eliminación de objetos
-Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProductoPub'])->middleware("PropietarioProducto");
-Route::get('/borrarSeccion/{seccionId}',[App\Http\Controllers\CartaController::class, 'borrarSeccionPub'])->middleware("PropietarioSeccion");
-Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class, 'borrarCarta'])->middleware("PropietarioCarta");
+Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProductoPub'])->middleware("PropietarioProducto")->middleware('verified');
+Route::get('/borrarSeccion/{seccionId}',[App\Http\Controllers\CartaController::class, 'borrarSeccionPub'])->middleware("PropietarioSeccion")->middleware('verified');
+Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class, 'borrarCarta'])->middleware("PropietarioCarta")->middleware('verified');
 //Rutas de edición de objetos
-Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'editarCarta'])->middleware("PropietarioCarta");
-Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion'])->middleware("PropietarioSeccion");
-Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto");
+Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'editarCarta'])->middleware("PropietarioCarta")->middleware('verified');
+Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion'])->middleware("PropietarioSeccion")->middleware('verified');
+Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
 //Enlaces publicos
 Route::get('/establecimiento/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
 Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic']);
