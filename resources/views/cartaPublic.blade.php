@@ -18,6 +18,7 @@
         <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
     </div>
     @foreach($seccion['productos'] as $producto)
+    @if($producto->activado == true)
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7">
            
@@ -25,7 +26,7 @@
                 <img class="col-12" style="padding-top:6px;" src="{{asset('storage/'.$producto->imagen)}}"  alt="Foto bocata">
             </div>
             <div class="row">
-                <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}}</h4>
+                <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true) <span class="text-danger">(Agotado)</span> @endif</h4>
             </div>
             <div class="row">
                 <p class="col-12">
@@ -90,6 +91,7 @@
             </div>
         </div>  
     </div>
+    @endif
     @endforeach  
 </div>
 @endforeach

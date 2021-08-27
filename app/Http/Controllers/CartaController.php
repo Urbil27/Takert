@@ -300,4 +300,49 @@ class CartaController extends Controller
         $establecimiento = Establecimiento::find($establecimientoId);
         return view('cartasPublic')->with('cartas', $cartas)->with('establecimiento', $establecimiento);
     }
+    public function ocultar(Request $request){
+        $productoId = $request->productoId;
+        $producto = Producto::find($productoId);
+        $seccion = Seccion::find($producto->seccionId);
+        $carta = Carta::find($seccion->cartaId);
+        $establecimiento = Establecimiento::find($carta->establecimientoId);
+
+        $producto->activado = false;
+        $producto->save();
+        return redirect('/misEstablecimientos/'.$establecimiento->id.'/'.$carta->id);
+    }
+    public function publicarProducto(Request $request){
+        $productoId = $request->productoId;
+        $producto = Producto::find($productoId);
+        $seccion = Seccion::find($producto->seccionId);
+        $carta = Carta::find($seccion->cartaId);
+        $establecimiento = Establecimiento::find($carta->establecimientoId);
+
+        $producto->activado = true;
+        $producto->save();
+        return redirect('/misEstablecimientos/'.$establecimiento->id.'/'.$carta->id);
+    }
+    public function marcarAgotado(Request $request){
+        $productoId = $request->productoId;
+        $producto = Producto::find($productoId);
+        $seccion = Seccion::find($producto->seccionId);
+        $carta = Carta::find($seccion->cartaId);
+        $establecimiento = Establecimiento::find($carta->establecimientoId);
+        $producto = Producto::find($productoId);
+        $producto->agotado = true;
+        $producto->save();
+        return redirect('/misEstablecimientos/'.$establecimiento->id.'/'.$carta->id);
+    }
+    public function marcarEnStock(Request $request){
+        $productoId = $request->productoId;
+        $producto = Producto::find($productoId);
+        $seccion = Seccion::find($producto->seccionId);
+        $carta = Carta::find($seccion->cartaId);
+        $establecimiento = Establecimiento::find($carta->establecimientoId);
+        $producto = Producto::find($productoId);
+        $producto->agotado = false;
+        $producto->save();
+        return redirect('/misEstablecimientos/'.$establecimiento->id.'/'.$carta->id);
+
+    }
 }

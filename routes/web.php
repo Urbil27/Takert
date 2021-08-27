@@ -36,6 +36,14 @@ Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crea
 Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProductoPub'])->middleware("PropietarioProducto")->middleware('verified');
 Route::get('/borrarSeccion/{seccionId}',[App\Http\Controllers\CartaController::class, 'borrarSeccionPub'])->middleware("PropietarioSeccion")->middleware('verified');
 Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class, 'borrarCarta'])->middleware("PropietarioCarta")->middleware('verified');
+//Rutas de desactivacion de objetos
+Route::get('/ocultar/{productoId}',[App\Http\Controllers\CartaController::class, 'ocultar'])->middleware("PropietarioProducto");
+Route::get('/publicarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'publicarProducto'])->middleware("PropietarioProducto");
+
+//Ruta de agotado y stock de productos
+Route::get('/agotado/{productoId}',[App\Http\Controllers\CartaController::class, 'marcarAgotado'])->middleware("PropietarioProducto");
+Route::get('/enStock/{productoId}',[App\Http\Controllers\CartaController::class, 'marcarEnStock'])->middleware("PropietarioProducto");
+
 //Rutas de edición de objetos
 Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'editarCarta'])->middleware("PropietarioCarta")->middleware('verified');
 Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion'])->middleware("PropietarioSeccion")->middleware('verified');

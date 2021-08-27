@@ -263,6 +263,20 @@
                 <label class="form-check-label" for="exampleCheck1">Pescado</label>
               </div>
             </div>
+            <div class="mt-2">
+              <p>Otros controles</p>
+              @if($producto->agotado == false)
+              <a href="/agotado/{{$producto->id}}"><button type="button" class="btn btn-danger">Agotado</button></a>
+              @else
+              <a href="/enStock/{{$producto->id}}"><button type="button" class="btn btn-success">En stock</button></a>
+              @endif
+              @if($producto->activado == true)
+              <a href="/ocultar/{{$producto->id}}"><button type="button" class="btn btn-danger">Ocultar</button></a>
+              @else
+              <a href="/publicarProducto/{{$producto->id}}"><button type="button" class="btn btn-success">Publicar</button></a>
+
+              @endif
+            </div>
             
         </div>
         <div class="modal-footer">
@@ -291,14 +305,17 @@
     @foreach($seccion['productos'] as $producto)
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7">
-            <div class="row bg-lightGray">
-               <button class="btn text-white" data-toggle="modal" data-target="#ModalEditarProducto{{$producto->id}}"><i class="fas fa-cog"></i></button>
+            <div class="row @if($producto->activado == true) bg-lightGray @else bg-danger @endif ">
+               <button class="btn text-white col-1" data-toggle="modal" data-target="#ModalEditarProducto{{$producto->id}}"><i class="fas fa-cog"></i></button>
+               @if($producto->activado == false)
+                <p class="text-white col-5 " style="margin-button:0px!important;">Producto oculto</p>
+                @endif
             </div>
             <div class="row">
                 <img class="col-12" style="padding-top:6px;" src="{{asset('storage/'.$producto->imagen)}}"  alt="Foto bocata">
             </div>
             <div class="row">
-                <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}}</h4>
+                <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true) <span class="text-danger">(Agotado)</span> @endif</h4>
                
             </div>
           
