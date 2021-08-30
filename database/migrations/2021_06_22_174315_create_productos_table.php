@@ -20,7 +20,7 @@ class CreateProductosTable extends Migration
             $table->string('imagen')->unique()->nullable();
             $table->string('titulo');
             $table->string('descripcion')->nullable();
-            $table->double('precio');
+            $table->double('precio')->nullable();
             $table->boolean('altramuz')->default(false);
             $table->boolean('apio')->default(false);
             $table->boolean('cacahuetes')->default(false);

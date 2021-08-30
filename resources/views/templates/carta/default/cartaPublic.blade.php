@@ -39,48 +39,48 @@
               <p class="col-12">Información de alérgenos:</p>
             </div>
             <div class="row">
-              <div class="col-12">
+            <div class="col-12">
                 @if($producto->altramuz==true)
-                  <img src="/img/alergenos/simbolo-alergeno-altramuz.png"  style="height: 45px;" alt="Altramuz">
+                  <img src="/img/alergenos/ALTRAMUZ.png"  style="height: 45px;" alt="Altramuz">
                 @endif
                 @if($producto->apio==true)
-                  <img src="/img/alergenos/simbolo-alergeno-apio.png" style="height: 45px;" alt="Apio">
+                  <img src="/img/alergenos/APIO.png" style="height: 45px;" alt="Apio">
                 @endif
                 @if($producto->cacahuetes==true)
-                  <img src="/img/alergenos/simbolo-alergeno-cacahuetes.png"  style="height: 45px;" altalt="Cacahuetes">
+                  <img src="/img/alergenos/CACAHUETES.png"  style="height: 45px;" altalt="Cacahuetes">
                 @endif
                 @if($producto->cereales==true)
-                  <img src="/img/alergenos/simbolo-alergeno-cereales.png"  style="height: 45px;" altalt="Cereales">
+                  <img src="/img/alergenos/CEREALES.png"  style="height: 45px;" altalt="Cereales">
                 @endif
                 @if($producto->crustaceo==true)
-                  <img src="/img/alergenos/simbolo-alergeno-crustaceo.png"  style="height: 45px;" altalt="Crustaceo">
+                  <img src="/img/alergenos/CRUSTACEOS.png"  style="height: 45px;" altalt="Crustaceo">
                 @endif
                 @if($producto->frutosSecos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-frutos-secos.png"  style="height: 45px;" altalt="Frutos secos">
+                  <img src="/img/alergenos/FRUTOS SECOS.png"  style="height: 45px;" altalt="Frutos secos">
                 @endif
                 @if($producto->huevos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-huevos.png"  style="height: 45px;" altalt="Huevos">
+                  <img src="/img/alergenos/HUEVOS.png"  style="height: 45px;" altalt="Huevos">
                 @endif
                 @if($producto->lacteos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-lacteos.png"  style="height: 45px;" altalt="Lacteos">
+                  <img src="/img/alergenos/LACTEOS.png"  style="height: 45px;" altalt="Lacteos">
                 @endif
                 @if($producto->moluscos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-moluscos.png"  style="height: 45px;" altalt="Moluscos">
+                  <img src="/img/alergenos/MOLUSCOS.png"  style="height: 45px;" altalt="Moluscos">
                 @endif
                 @if($producto->mostaza==true)
-                  <img src="/img/alergenos/simbolo-alergeno-mostaza.png"  style="height: 45px;" altalt="Mostaza">
+                  <img src="/img/alergenos/MOSTAZA.png"  style="height: 45px;" altalt="Mostaza">
                 @endif
                 @if($producto->sesamo==true)
-                  <img src="/img/alergenos/simbolo-alergeno-sesamopng.png"  style="height: 45px;" altalt="Sesamo">
+                  <img src="/img/alergenos/SESAMO.png"  style="height: 45px;" altalt="Sesamo">
                 @endif
                 @if($producto->soja==true)
-                  <img src="/img/alergenos/simbolo-alergeno-soja.png"  style="height: 45px;" altalt="Soja">
+                  <img src="/img/alergenos/SOJA.png"  style="height: 45px;" altalt="Soja">
                 @endif
                 @if($producto->sulfitos==true)
-                  <img src="/img/alergenos/simbolo-alergeno-sulfitos.png"  style="height: 45px;" altalt="Sulfitos">
+                  <img src="/img/alergenos/SULFITOS.png"  style="height: 45px;" altalt="Sulfitos">
                 @endif
                 @if($producto->pescado==true)
-                <img src="/img/alergenos/simbolo-pescado-alergenos.png"  style="height: 45px;" altalt="Pescado">
+                <img src="/img/alergenos/PESCADO.png"  style="height: 45px;" altalt="Pescado">
                 @endif
             </div>
               </div>

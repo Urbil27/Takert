@@ -7,6 +7,7 @@
 @endsection
 @section('content')
 <!-- Modal Editar carta-->
+
 <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -114,8 +115,6 @@
             <input type="text" class="form-control" name="titulo" placeholder="Nombre del producto">
             <label for="">Descripcion o ingredientes</label>
             <textarea name="descripcion" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
-            <label for="">Precio</label>
-            <input type="number" class="form-control" name="precio" placeholder="Precio">
             <!--checkboxes de alergenos aqui-->
             <p>Información de alérgenos:</p>
             <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
@@ -206,8 +205,6 @@
           <input type="text" class="form-control" name="nombre" value="{{$producto->titulo}}">
           <label for="">Descripcion</label>
           <textarea name="descripcion" class="form-control" id="" cols="30" rows="10">{{$producto->descripcion}}</textarea>
-          <label for="">Precio</label>
-          <input name="precio" type="number" class="form-control" value="{{$producto->precio}}">
           <p>Información de alérgenos</p>
             <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
               <div class="form-check">
@@ -311,9 +308,11 @@
                 <p class="text-white col-5 " style="margin-button:0px!important;">Producto oculto</p>
                 @endif
             </div>
+            @if($producto->imagen != null)
             <div class="row">
                 <img class="col-12" style="padding-top:6px;" src="{{asset('storage/'.$producto->imagen)}}"  alt="Foto bocata">
             </div>
+            @endif
             <div class="row">
                 <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true) <span class="text-danger">(Agotado)</span> @endif</h4>
                
@@ -377,9 +376,6 @@
               </div>
                 
             @endif
-            <div class="row">
-                <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
-            </div>
         </div>
         
     </div>

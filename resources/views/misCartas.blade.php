@@ -49,6 +49,12 @@
                     <option value="3">Postre</option>
                   </select>
             </div>
+            <div class="row">
+              <div class="custom-control custom-switch ml-3 mt-2">
+                <input type="checkbox" name="menu" class="custom-control-input" id="customSwitch1">
+                <label class="custom-control-label" for="customSwitch1">Carta tipo menú.</label>
+              </div>
+            </div>
           
         </div>
         <div class="modal-footer">

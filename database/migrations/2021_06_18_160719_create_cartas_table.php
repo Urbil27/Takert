@@ -20,6 +20,9 @@ class CreateCartasTable extends Migration
             $table->string('nombre');
             $table->integer('icono');
             $table->boolean('activado')->default(true);
+            $table->boolean('menu')->default(false);
+            $table->double('precioMenu')->nullable();
+            $table->string('plantilla')->default('default');
             $table->timestamps();
         });
     }

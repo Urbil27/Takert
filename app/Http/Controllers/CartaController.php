@@ -21,6 +21,9 @@ class CartaController extends Controller
          $carta->nombre = $request->nombre;
          $carta->icono = $request->icono;
          $carta->establecimientoId = $request->establecimientoId;
+         if($request->menu=="on"){
+            $carta->menu=true;
+        }
          $carta->save();
          return redirect('/misEstablecimientos/'.$request->establecimientoId);
     }
@@ -44,7 +47,10 @@ class CartaController extends Controller
             $seccionToPush = array("nombre"=>$seccion->nombre,"id"=>$seccion->id,"productos"=>$productosToPush);
             array_push($seccionesToShow, $seccionToPush);
         }
-        return view('cartaPublic')->with('carta', $carta)->with('secciones',$seccionesToShow);
+        if($carta->menu == true){
+            return view('templates.menu.default.menuPublic')->with('carta', $carta)->with('secciones', $seccionesToShow);
+        }
+        return view('templates.carta.default.cartaPublic')->with('carta', $carta)->with('secciones',$seccionesToShow);
     }
     //Este metodo mostrará el usuario todo el contenido de la carta
     public function show(Request $request){
@@ -57,7 +63,10 @@ class CartaController extends Controller
             $seccionToPush = array("nombre"=>$seccion->nombre,"id"=>$seccion->id,"productos"=>$productosToPush);
             array_push($seccionesToShow, $seccionToPush);
         }
-        return view('cartaAdmin')->with('carta', $carta)->with('secciones',$seccionesToShow);
+        if($carta->menu == true){
+            return view('templates.menu.default.menuAdmin')->with('carta', $carta)->with('secciones', $seccionesToShow);
+        }
+        return view('templates.carta.default.cartaAdmin')->with('carta', $carta)->with('secciones',$seccionesToShow);
     }
 //Este metodo se usará para crear secciones
     public function crearSeccion(Request $request){
@@ -70,8 +79,10 @@ class CartaController extends Controller
     //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
         $producto = new Producto;
-        $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
-        $producto->imagen = $ruta;
+        if($request->imagen != null){
+            $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
+            $producto->imagen = $ruta;
+        }
         $producto->titulo = $request->titulo;
         $producto->descripcion = $request->descripcion;
         $producto->precio = $request->precio;
