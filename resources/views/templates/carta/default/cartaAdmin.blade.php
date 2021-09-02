@@ -108,14 +108,17 @@
           <div class="modal-body">
           <label for="imagen">Imagen</label>
           <br>
-          <input type="file" name="imagen">  
+          <div class="custom-file">
+            <input type="file" class="custom-file-input" name="imagen" id="customFileLang" lang="es">
+            <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
+          </div>  
             <br>
             <label for="nombre">Nombre</label>
             <input type="text" class="form-control" name="titulo" placeholder="Nombre del producto">
             <label for="">Descripcion o ingredientes</label>
-            <textarea name="descripcion" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
+            <textarea name="descripcion" class="form-control" id="" cols="30" rows="5" placeholder="Descripción"></textarea>
             <label for="">Precio</label>
-            <input type="number" class="form-control" name="precio" placeholder="Precio">
+            <input type="number" class="form-control" name="precio" step="0.01" placeholder="Precio">
             <!--checkboxes de alergenos aqui-->
             <p>Información de alérgenos:</p>
             <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
@@ -200,14 +203,17 @@
         <div class="modal-body">
         <label for="imagen">Imagen</label>
         <br>
-        <input type="file" id="file" name="imagen"/>
+        <div class="custom-file">
+            <input type="file" class="custom-file-input" name="imagen" id="customFileLang" lang="es">
+            <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
+          </div>
           <br>
           <label for="nombre">Nombre del producto</label>
           <input type="text" class="form-control" name="nombre" value="{{$producto->titulo}}">
           <label for="">Descripcion</label>
-          <textarea name="descripcion" class="form-control" id="" cols="30" rows="10">{{$producto->descripcion}}</textarea>
+          <textarea name="descripcion" class="form-control" id="" cols="30" rows="5">{{$producto->descripcion}}</textarea>
           <label for="">Precio</label>
-          <input name="precio" type="number" class="form-control" value="{{$producto->precio}}">
+          <input name="precio" type="number" class="form-control" step="0.01" value="{{$producto->precio}}">
           <p>Información de alérgenos</p>
             <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
               <div class="form-check">

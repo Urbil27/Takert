@@ -37,7 +37,7 @@
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-dark bg-transparentDark shadow-sm" style="height:100px;">
             <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
+                <a class="navbar-brand" href="@guest {{ url('/') }} @else {{ url('/misEstablecimientos') }} @endguest">
                     <h1 style="font-size:1.125rem;">Cartarium</h1>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
@@ -47,7 +47,12 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <!-- Left Side Of Navbar -->
                     <ul class="navbar-nav mr-auto">
-
+                    @guest
+                    @else
+                    <li class="nav-item">
+                                    <a class="nav-link" href="{{ url('/misEstablecimientos') }}">Mis establecimientos</a>
+                                </li>
+                    @endguest
                     </ul>
 
                     <!-- Right Side Of Navbar -->
@@ -98,7 +103,7 @@
                     <div class="col-xl-9 bg-transparentDark p-5" style="margin-left: 150px;">
                         <p class="text-light" style="font-size:20px;">
                             Debido a la pandemia de la COVID-19 los comercios hosteleros se han 
-                            visto obligados a adoptar ciertas medidasde digitalización como la 
+                            visto obligados a adoptar ciertas medidas de digitalización como la 
                             carta electrónica, nosotros creemos que este tipo de cosas pueden
                             suponer un progreso y no tienen porque irse cuando se termine la 
                             pandemia, por eso ofrecemos una innovadora solución de carta 
@@ -117,7 +122,7 @@
                     <div class="col-xl-9 bg-transparentDark p-5" style="margin-right: 150px; ">
                         <p class="text-light" style="font-size:20px;">
                             La digitalización ha venido para quedarse y debes adaptar tu
-                            negocio a los nuevos tiempos, con HosteCartas tus potenciales
+                            negocio a los nuevos tiempos, con Cartarium tus potenciales
                             clientes podrán ver la carta de tu restaurante totalmente 
                             actualizada desde la comodidad de su casa y con esto 
                             conseguirás atraer a más clientes que no hayan estado nunca

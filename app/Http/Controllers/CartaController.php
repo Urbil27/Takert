@@ -24,6 +24,9 @@ class CartaController extends Controller
          if($request->menu=="on"){
             $carta->menu=true;
         }
+        if($request->precio!= null){
+            $carta->precioMenu = $request->precio;
+        }
          $carta->save();
          return redirect('/misEstablecimientos/'.$request->establecimientoId);
     }

@@ -10,16 +10,48 @@
 	  ventimp.close();
 	}
 	</script>
+
 <style>
-    .button{
-       
+    #iconoSelect{
+       margin-top: 50px;
 
     }
+    @media (max-width: 1191px) {
+      #iconoSelect{
+       margin-top: 0px;
+
+    }
+}
 </style>
 @endsection
 @section('content')
 <!-- Modal crear carta -->
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+
+<script>
+function mostrarPrecio(){
+  var checkbox = document.getElementById('customSwitch1');
+  var labelCampoPrecio = document.createElement('label');
+  labelCampoPrecio.appendChild(document.createTextNode("Precio del menú"))
+  var campoPrecio = document.createElement('input');
+  labelCampoPrecio.setAttribute("class","ml-3");
+  campoPrecio.setAttribute("type", "number");
+  campoPrecio.setAttribute("step", "0.01");
+  campoPrecio.setAttribute("name", "precio");
+  campoPrecio.setAttribute("class", "col-10 ml-3 form-control");
+  var precioMenu = document.getElementById("precioMenu");
+
+  if (checkbox.checked) {
+    precioMenu.appendChild(labelCampoPrecio);
+    precioMenu.appendChild(campoPrecio);
+
+  } else {
+    while (precioMenu.firstChild) {
+    precioMenu.removeChild(precioMenu.lastChild);
+  }
+  }  
+    } 
+  </script>
     <div class="modal-dialog" role="document">
       <div class="modal-content">
         <div class="modal-header">
@@ -37,23 +69,33 @@
                 <label for="" placeholder="Nombre de la carta" class="col-10">Nombre de la carta:</label>
             </div>
             <div class="row">
-                <input class="col-10 ml-3" name="nombre" type="text">
+                <input class="col-10 ml-3 form-control"  name="nombre" type="text">
             </div>
             <div class="row mt-2">
                 <label class="col-xl-12" for="">Icono</label>
             </div>
             <div class="row">
-                <select name="icono" class="col-xl-6 ml-3" id="">
+                <select name="icono" class="col-xl-6 col-sm-10 ml-3 form-control" id="iconoSelect">
                     <option value="1">Comida</option>
                     <option value="2">Vino</option>
                     <option value="3">Postre</option>
                   </select>
+                  <img src="/img/iconos_cartas/1.png" class="col-4" id="icono" alt="prueba">
             </div>
+            <script>
+              var icono = document.getElementById("icono");
+              var iconoSelect = document.getElementById("iconoSelect");
+              iconoSelect.addEventListener("change",()=>{
+                icono.setAttribute("src","/img/iconos_cartas/" + iconoSelect.selectedOptions[0].value + ".png");
+              });
+            </script>
             <div class="row">
               <div class="custom-control custom-switch ml-3 mt-2">
-                <input type="checkbox" name="menu" class="custom-control-input" id="customSwitch1">
+                <input type="checkbox" onchange="mostrarPrecio()" name="menu" class="custom-control-input" id="customSwitch1">
                 <label class="custom-control-label" for="customSwitch1">Carta tipo menú.</label>
               </div>
+            </div>
+            <div class="row" id="precioMenu">
             </div>
           
         </div>

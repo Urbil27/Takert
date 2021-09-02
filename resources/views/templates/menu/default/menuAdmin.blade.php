@@ -2,12 +2,9 @@
 @section('imports')
 <link rel="stylesheet" href="/dropzone/dist/dropzone.css">
 <script src="dropzone/dist/dropzone.js"></script>
-
-
 @endsection
 @section('content')
 <!-- Modal Editar carta-->
-
 <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -28,13 +25,11 @@
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="submit" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarCarta/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar carta</button></a>
-          
         </div>
         </form>
       </div>
     </div>
   </div>
-
   <!-- Modal Crear Sección -->
 <div class="modal fade" id="ModalCrearSeccion" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -85,7 +80,6 @@
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="seccion" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarSeccion/{{$seccion['id']}}"><button type="button" class="btn btn-danger">Eliminar sección</button></a>
-          
         </div>
         </form>
       </div>
@@ -109,12 +103,15 @@
           <div class="modal-body">
           <label for="imagen">Imagen</label>
           <br>
-          <input type="file" name="imagen">  
+          <div class="custom-file">
+            <input type="file" class="custom-file-input" name="imagen" id="customFileLang" lang="es">
+            <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
+          </div>
             <br>
             <label for="nombre">Nombre</label>
             <input type="text" class="form-control" name="titulo" placeholder="Nombre del producto">
             <label for="">Descripcion o ingredientes</label>
-            <textarea name="descripcion" class="form-control" id="" cols="30" rows="10" placeholder="Descripción"></textarea>
+            <textarea name="descripcion" class="form-control" id="" cols="30" rows=5" placeholder="Descripción"></textarea>
             <!--checkboxes de alergenos aqui-->
             <p>Información de alérgenos:</p>
             <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
@@ -171,12 +168,10 @@
                 <label class="form-check-label" for="exampleCheck1">Pescado</label>
               </div>
             </div>
-            
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
             <button type="submit" class="btn btn-goodYellow">Guardar</button>
-            
           </div>
           </form>
       </div>
@@ -199,12 +194,15 @@
         <div class="modal-body">
         <label for="imagen">Imagen</label>
         <br>
-        <input type="file" id="file" name="imagen"/>
+        <div class="custom-file">
+            <input type="file" class="custom-file-input" name="imagen" id="customFileLang" lang="es">
+            <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
+        </div>
           <br>
           <label for="nombre">Nombre del producto</label>
           <input type="text" class="form-control" name="nombre" value="{{$producto->titulo}}">
           <label for="">Descripcion</label>
-          <textarea name="descripcion" class="form-control" id="" cols="30" rows="10">{{$producto->descripcion}}</textarea>
+          <textarea name="descripcion" class="form-control" id="" cols="30" rows="5">{{$producto->descripcion}}</textarea>
           <p>Información de alérgenos</p>
             <div class="overflow-auto" style="height: 100px; background-color: #f0f0f0;">
               <div class="form-check">
@@ -271,10 +269,8 @@
               <a href="/ocultar/{{$producto->id}}"><button type="button" class="btn btn-danger">Ocultar</button></a>
               @else
               <a href="/publicarProducto/{{$producto->id}}"><button type="button" class="btn btn-success">Publicar</button></a>
-
               @endif
-            </div>
-            
+            </div> 
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
@@ -289,7 +285,7 @@
   @endforeach
 <div class="container">
     <div class="row">
-<h3 style="padding-top: 6px;">{{$carta->nombre}}</h3>
+<h3 style="padding-top: 6px;">{{$carta->nombre}} {{$carta->precioMenu}}€</h3>
 <button class="btn" data-toggle="modal" data-target="#ModalEditarCarta"><i class="fas fa-cog"></i></button>
     </div>
 </div>
@@ -315,13 +311,10 @@
             @endif
             <div class="row">
                 <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true) <span class="text-danger">(Agotado)</span> @endif</h4>
-               
             </div>
-          
             <div class="row">
                 <p class="col-12">
                     {{$producto->descripcion}}
-
                 </p>
             </div>
             @if($producto->altramuz==true || $producto->apio==true || $producto->cacahuetes==true || $producto->cereales==true || $producto->crustaceo==true || $producto->frutosSecos==true || $producto->huevos==true || $producto->lacteos==true || $producto->moluscos==true || $producto->mostaza==true || $producto->sesamo==true || $producto->soja==true || $producto->sulfitos==true || $producto->pescado==true)
@@ -374,16 +367,13 @@
                 @endif
             </div>
               </div>
-                
             @endif
         </div>
-        
     </div>
     @endforeach
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7 pt-xl-3 pb-xl-3 pt-2 pb-2">
             <button class="col-12 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#ModalCrearProducto{{$seccion['id']}}">
-           
                 <div class="text-brown" style="font-size:100px;">
                     +
                 </div> 
@@ -397,7 +387,6 @@
 @endforeach
 <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
     <button class="col-12 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#ModalCrearSeccion">
-           
         <div class="text-brown" style="font-size:100px;">
             +
         </div> 
