@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
-    <title>Cartarium</title>
+    <title>{{config("app.name")}}</title>
 
     <!-- Scripts -->
     <script src="{{ asset('js/app.js') }}" defer></script>
@@ -38,7 +38,7 @@
         <nav class="navbar navbar-expand-md navbar-dark bg-transparentDark shadow-sm" style="height:100px;">
             <div class="container">
                 <a class="navbar-brand" href="@guest {{ url('/') }} @else {{ url('/misEstablecimientos') }} @endguest">
-                    <h1 style="font-size:1.125rem;">Cartarium</h1>
+                    <h1 style="font-size:1.125rem;">{{config("app.name")}}</h1>
                 </a>
                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
                     <span class="navbar-toggler-icon"></span>
@@ -110,7 +110,7 @@
                             electrónica en la que puedes marcar como agotados ciertos platos 
                             y asi al cliente le aparecerán como tal y no los pedirá, tambien 
                             podemos eliminar y crear productos nuevos de una carta 
-                            dinamicamente, evitando volver a enviar a imprimir la carta, el qr 
+                            dinamicamente, evitando volver a enviar a imprimir la carta, el QR 
                             o volver a enviar a diseñar la carta.
                         </p>
                     </div>
@@ -122,7 +122,7 @@
                     <div class="col-xl-9 bg-transparentDark p-5" style="margin-right: 150px; ">
                         <p class="text-light" style="font-size:20px;">
                             La digitalización ha venido para quedarse y debes adaptar tu
-                            negocio a los nuevos tiempos, con Cartarium tus potenciales
+                            negocio a los nuevos tiempos, con Takert tus potenciales
                             clientes podrán ver la carta de tu restaurante totalmente 
                             actualizada desde la comodidad de su casa y con esto 
                             conseguirás atraer a más clientes que no hayan estado nunca
