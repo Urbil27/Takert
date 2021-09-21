@@ -3,6 +3,9 @@
 <link rel="stylesheet" href="/dropzone/dist/dropzone.css">
 <script src="dropzone/dist/dropzone.js"></script>
 @endsection
+@section('navAttrb')
+navbar-light bg-white mb-0 shadow-sm
+@endsection
 @section('content')
 <div class="container">
     <div class="row">

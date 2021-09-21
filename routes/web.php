@@ -51,3 +51,6 @@ Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'ed
 //Enlaces publicos
 Route::get('/establecimiento/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
 Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic']);
+Route::get('/find', function () {
+    return view('finder');
+});

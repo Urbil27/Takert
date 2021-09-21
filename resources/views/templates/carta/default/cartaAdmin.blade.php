@@ -5,6 +5,9 @@
 
 
 @endsection
+@section('navAttrb')
+navbar-light bg-white mb-0 shadow-sm
+@endsection
 @section('content')
 <!-- Modal Editar carta-->
 <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">

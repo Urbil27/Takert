@@ -1,4 +1,7 @@
 @extends('layouts.app')
+@section('navAttrb')
+navbar-light bg-white mb-0 shadow-sm
+@endsection
 @section('imports')
 <script>
   

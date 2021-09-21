@@ -163,6 +163,9 @@ function validar(){
 }
 </script>
 @endsection
+@section('navAttrb')
+navbar-light bg-white mb-0 shadow-sm
+@endsection
 @section('content')
 <!-- Modal crear establecimiento -->
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
