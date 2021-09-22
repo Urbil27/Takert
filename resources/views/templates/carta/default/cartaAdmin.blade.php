@@ -21,7 +21,7 @@ navbar-light bg-white mb-0 shadow-sm
         </div>
         <form action="/editarCarta" method="post">
         @csrf
-        <input type="hidden" name="id" value="{{$carta->id}}">
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
         <div class="modal-body">
           <label for="nombre">Modificar el nombre de la carta</label>
           <input type="text" class="form-control" name="nombre" value="{{$carta->nombre}}">
