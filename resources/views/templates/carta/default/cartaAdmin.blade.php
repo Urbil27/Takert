@@ -5,6 +5,9 @@
 
 
 @endsection
+@section('navAttrb')
+navbar-light bg-white mb-0 shadow-sm
+@endsection
 @section('content')
 <!-- Modal Editar carta-->
 <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -18,7 +21,7 @@
         </div>
         <form action="/editarCarta" method="post">
         @csrf
-        <input type="hidden" name="id" value="{{$carta->id}}">
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
         <div class="modal-body">
           <label for="nombre">Modificar el nombre de la carta</label>
           <input type="text" class="form-control" name="nombre" value="{{$carta->nombre}}">

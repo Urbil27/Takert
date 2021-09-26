@@ -54,3 +54,5 @@ Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controller
 Route::get('/find', function () {
     return view('finder');
 });
+Route::post('/find',[App\Http\Controllers\FinderController::class, 'buscarRestaurante']);
+
