@@ -167,6 +167,7 @@ function validar(){
 navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
+@if(count($establecimientos) < 1)
 <!-- Modal crear establecimiento -->
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -248,6 +249,7 @@ navbar-light bg-white mb-0 shadow-sm
       </div>
     </div>
   </div>
+  @endif
 <div class="container">
     <div class="row">
         <h3 class="col-12">Establecimientos</h3>
@@ -266,6 +268,7 @@ navbar-light bg-white mb-0 shadow-sm
         
     </a>
         @endforeach
+        @if(count($establecimientos) < 1)
         <button class="col-xl-4 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#exampleModal">
            
             <div class="text-brown" style="font-size:100px;">
@@ -275,6 +278,7 @@ navbar-light bg-white mb-0 shadow-sm
                 Nuevo establecimiento
             </div>
         </button>
+        @endif
         <div>
 
         </div>
