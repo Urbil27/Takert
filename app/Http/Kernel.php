@@ -67,5 +67,7 @@ class Kernel extends HttpKernel
         'PropietarioSeccion' => \App\Http\Middleware\PropietarioSeccion::class,
         'PropietarioProducto' => \App\Http\Middleware\PropietarioProducto::class,
         'PropietarioCarta' => \App\Http\Middleware\PropietarioCarta::class,
+        'BetaActive' => \App\Http\Middleware\BetaActive::class,
+
     ];
 }

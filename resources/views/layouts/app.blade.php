@@ -76,7 +76,7 @@
                                     <a class="dropdown-item" href="{{ route('logout') }}"
                                        onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">
-                                        {{ __('Logout') }}
+                                        Cerrar sesión
                                     </a>
 
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
@@ -94,43 +94,54 @@
             @yield('content')
         </main>
     </div>
-    <footer class="bg-goodYellow text-white" style="min-height: 320px; padding-top:100px;">
+    <footer class="bg-goodYellow text-white" style="min-height: 270px; padding-top:50px;">
         <div class="container">
             <div class="row">
-                <div class="col-xl-4 col-sm-12">
+                <div class="col-md-4 col-sm-12">
                     <div class="container">
                         <div class="row">
                             <h4 class="col-12" >Redes sociales</h4>
                         </div>
                         <div class="row">
-                            <div class="col-12">
-                                <img style="height: 30px;" src="{{ asset('img/instagram.png') }}" alt="">
+                            <div class="col-4" >
+                                <a href="https://instagram.com">
+                                    <img style="height: 30px;" src="{{ asset('img/instagram.png') }}" alt="">
+                                </a>
                             
-                           
-                                <img style="height: 30px;" src="{{ asset('img/facebook-f.png') }}" alt="">
-                           
-                                <img style="height: 30px;" src="{{ asset('img/twitter.png') }}" alt="">
                             </div> 
+                            <div class="col-4" style="margin-left:-60px;">
+                                <a href="https://facebook.com">
+                                    <img style="height: 30px;" src="{{ asset('img/facebook-f.png') }}" alt="">
+                                </a>
+                            </div>
+                               
+                           <div class="col-4" style="margin-left:-60px;">
+                               <a href="twitter.com">
+                                <img style="height: 30px;" src="{{ asset('img/twitter.png') }}" alt="">
+                               </a>
+                           </div>
+                               
+                            
                         </div>
                     </div>
                    
                    
                 </div>
-                <div class="col-xl-4 col-sm-12">
+                <div class="col-md-4 col-sm-12">
                     <div class="container">
                         <div class="row">
-                            <h4 class="col-12">Legal</h4>
+                            <h4 class="col-12"><!--Legal--></h4>
                         </div>
                         <div class="row">
-                            <a href="" class="col-12 text-white">Politica de privacidad</a>
+                            <a href="" class="col-12 text-white"><!--Politica de privacidad--></a>
                         </div>
                         <div class="row" >
-                            <a href="" class="col-12 text-white">Términos y condiciones</a>
+                            <a href="" class="col-12 text-white"><!--Términos y condiciones--></a>
                         </div>
                        
                     </div>
                 </div>
-                <div class="col-xl-4 col-sm-12">
+                <div class="col-md-4 col-sm-12">
                     <div class="container">
                         <div class="row">
                             <h4 class="col-12">Enlaces de interés</h4>
@@ -148,7 +159,11 @@
                 </div>
             </div>
         </div>
-        
+        <div class="text-center bg-darkYellow" style="margin-top: 30px; height: 88px; padding-top: 35px;">
+        <p> Copyright 2021 Urbil Melin</p>
+           
+        </div>
     </footer>
+
 </body>
 </html>
