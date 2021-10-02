@@ -19,7 +19,7 @@
     <!-- Styles -->
     <style>
         main{
-            min-height: calc(100vh - 55px - 320px);
+            min-height: calc(100vh - 0px - 325px);
         }
     </style>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">

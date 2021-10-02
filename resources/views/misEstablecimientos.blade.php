@@ -162,6 +162,7 @@ function validar(){
     }
 }
 </script>
+
 @endsection
 @section('navAttrb')
 navbar-light bg-white mb-0 shadow-sm

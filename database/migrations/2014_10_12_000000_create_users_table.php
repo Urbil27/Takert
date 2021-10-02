@@ -21,6 +21,7 @@ class CreateUsersTable extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->boolean('beta_active')->default(false);
+            $table->timestamps();
         });
     }
 

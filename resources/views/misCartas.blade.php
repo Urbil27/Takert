@@ -13,7 +13,9 @@ navbar-light bg-white mb-0 shadow-sm
 	  ventimp.close();
 	}
 	</script>
+   
 
+</script>
 <style>
     #iconoSelect{
        margin-top: 50px;
@@ -26,6 +28,35 @@ navbar-light bg-white mb-0 shadow-sm
     }
 }
 </style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
+crossorigin=""/>
+ 	<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
+   integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
+   crossorigin=""></script>
+<style>
+  #mapid { 
+    height: 180px; 
+  }
+  #createmap { 
+    height: 500px; 
+    }
+</style> 
+@if($establecimiento->latitud != null && $establecimiento->longitud != null)
+<script>
+  var latitud = {{$establecimiento->latitud}};
+  var longitud = {{$establecimiento->longitud}};
+  var map;
+  var marker =  new L.Marker([latitud, longitud]);
+  window.onload = function(){
+  map = L.map('mapid').setView([latitud, longitud], 17);
+  L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
+    maxZoom: 20,
+    subdomains:['mt0','mt1','mt2','mt3']
+  }).addTo(map);	
+  marker.addTo(map);
+  }	
+</script>
+@endif
 @endsection
 @section('content')
 <!-- Modal crear carta -->
@@ -54,6 +85,13 @@ function mostrarPrecio(){
   }
   }  
     } 
+  </script>
+  <script>
+    function redireccionar(){
+
+      location.href ='/misEstablecimientos/{{$establecimiento->id}}/add-map';
+
+    }
   </script>
     <div class="modal-dialog" role="document">
       <div class="modal-content">
@@ -110,6 +148,7 @@ function mostrarPrecio(){
       </div>
     </div>
   </div>
+  
   <!-- Modal QR -->
 <div class="modal fade" id="QRModal" tabindex="-1" role="dialog" aria-labelledby="QRModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
@@ -120,8 +159,18 @@ function mostrarPrecio(){
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
-      <div class="modal-body" id="CodigoQR">
-        {!!QrCode::size(300)->generate('https://cartarium.com/establecimientos/'.$establecimiento->id)!!}
+      <div class="modal-body " >
+        <p>Desde este codigo QR tus clientes podrán acceder a tus cartas e información sobre tu establecimiento:</p>
+        <div class="text-center">
+          <div class="" style="padding: 50px;">
+            <div id="CodigoQR">
+            {!!QrCode::size(300)->generate('https://cartarium.com/establecimientos/'.$establecimiento->id)!!}
+
+            </div>
+
+          </div>
+
+        </div>
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
@@ -133,8 +182,37 @@ function mostrarPrecio(){
 </div>
 <div class="container">
     <div class="row">
-        <h3 class="col-10">{{$establecimiento->nombre}} - Cartas</h3>
+        <h3 class="col-10">{{$establecimiento->nombre}}</h3>
         <button class=" col-2 btn btn-outline-brown" data-toggle="modal" data-target="#QRModal">Obtener QR</button>
+    </div>
+    <div class="row">
+    @if($establecimiento->latitud != null && $establecimiento->longitud != null)
+              <div class="@if($establecimiento->telefono != null || $establecimiento->direccion != null) col-6 @else col-12 @endif" id="mapid">
+
+              </div>
+              @else
+              <button class="col-xl-4 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" onclick="redireccionar()">
+           
+            <div class="text-brown" style="font-size:100px;">
+            <i class="fas fa-map-marked-alt"></i>
+            </div> 
+            <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
+                Añadir mapa
+            </div>
+        </button>
+              @endif
+              <div class="col-6">
+                @if($establecimiento->telefono != null)
+                <p>Telefono: <a href="tel:{{$establecimiento->telefono}}">{{$establecimiento->telefono}}</a></p>
+                @endif
+                @if($establecimiento->direccion != null)
+                <p>Dirección:</p>
+                <p>{{$establecimiento->direccion}}</p>
+                @endif
+              </div>
+    </div>
+    <div class="row mt-3">
+        <h3 class="col-12">Cartas</h3>
     </div>
     <div class="row">
         @foreach($cartas as $carta)

@@ -5,6 +5,22 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fjalla+One&display=swap" rel="stylesheet">
+<style>
+
+
+    @media(max-width: 766px){
+    #fotoApp{
+      width:70vw!important;
+    }
+  }
+  @media(min-width: 766px){
+    #fotoApp{
+      max-height: 500px; 
+    max-width: 40vw;
+    }
+  }
+</style>
+
 @endsection
 @section('navAttrb')
 navbar-dark bg-goodYellow mb-0
@@ -22,8 +38,8 @@ navbar-dark bg-goodYellow mb-0
           @csrf
             <div class="container">
                 <div class="row">
-                <select name="provincia" id="ps-prov" class="form-control col-md-4 col-sm-12"></select>
-                <select name="municipio" id="ps-mun" class="ml-1 form-control col-md-4 col-sm-12"></select>
+                <select name="provincia" id="ps-prov" class="form-control col-md-4 col-12"></select>
+                <select name="municipio" id="ps-mun" class="ml-1 form-control col-md-4 col-12"></select>
                 <button class="ml-2 btn btn-light" type="submit">Buscar</button>
                 </div>
             </div>
@@ -54,10 +70,10 @@ navbar-dark bg-goodYellow mb-0
       <p style="font-size: 1em;">Takert es una herramienta que te permite tener todo lo que tiene que ver con las cartas de tu restaurante centralizado en un solo lugar, al cual podrán acceder los clientes mediante código QR.</p>
       <p style="font-size: 1em;">Aparte de esta tiene muchas más funciones, como por ejemplo la de avisar de que productos tenemos agotados o incluso ocultarlos para que el cliente no pueda verlos.</p>
       <p style="font-size: 1em;">Además con Takert puedes tener más de una cárta para el mismo codigo QR pudiendo asi tener tus productos más ordenados</p>
-      <p class="text-right " style="font-weight: bold;"><a href="#" style="color: black!important;">Ver más funciones</a></p>
+      <p class="text-right " style="font-weight: bold;"><a href="#funciones" style="color: black!important;">Ver más funciones</a></p>
     </div>
     <div class="col-md-6 col-sm-12">
-        <img src="img/fotos-landing/EditorLanding.png" alt="Foto applicación" style="height: 500px; max-width:90vw;">
+        <img src="img/fotos-landing/EditorLanding.png" alt="Foto applicación" id="fotoApp">
     </div>
   </div>
 
@@ -69,12 +85,12 @@ navbar-dark bg-goodYellow mb-0
   <div class="row">
     <div class="container conl-12">
       <div class="row">
-        <h2 class="text-white">
-          Funciones más ineresantes
+        <h2 class="text-white" id="funciones">
+          Funciones diferenciadoras
         </h2>
       </div>
       <div class="row">
-        <div class="card col-4">
+        <div class="card col-md-4 col-sm-12">
                 <img src="/img/agotado.png" class="card-img-top" alt="...">
                 <div class="card-body">
                 <h5 class="card-title">Marcar productos como agotados</h5>
@@ -85,7 +101,7 @@ navbar-dark bg-goodYellow mb-0
             </div>
             
         </div>
-        <div class="card col-4">
+        <div class="card col-md-4 col-sm-12">
                 <img src="/img/tipos-alergenos.png" style="padding-top: 60px; padding-bottom: 50px;" class="card-img-top" alt="...">
                 <div class="card-body">
                 <h5 class="card-title">¡Informa de los alérgenos!</h5>
@@ -94,7 +110,7 @@ navbar-dark bg-goodYellow mb-0
             </div>
             
         </div>
-        <div class="card col-4">
+        <div class="card col-md-4 col-sm-12">
           <div class="text-center">
           <img src="/img/nota2.png" class="card-img-top" style=" width:205px; " alt="...">
 
@@ -117,7 +133,7 @@ navbar-dark bg-goodYellow mb-0
     <div class="container conl-12">
       <div class="row">
         <h2 class="text-black col-12">
-          ¡Registrate a la beta publica por 7€ al mes!
+          ¡Registrate a la beta por 7€ al mes!
         </h2>
       </div>
       <div class="col-12">

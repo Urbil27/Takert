@@ -26,4 +26,17 @@ class EstablecimientoController extends Controller
         $establecimiento->save();
         return redirect('/misEstablecimientos');
     }
+    public function showMap(Request $request){
+        $establecimiento = Establecimiento::find($request->establecimientoId);
+        return view('addMap')->with('establecimiento', $establecimiento);
+    }
+    public function addMap(Request $request){
+     
+        $establecimiento = Establecimiento::find($request->id);
+        
+        $establecimiento->latitud = $request->lat;
+        $establecimiento->longitud = $request->long;
+        $establecimiento->save();
+        return redirect('/misEstablecimientos/'.$establecimiento->id);
+    }
 }

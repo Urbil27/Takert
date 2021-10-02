@@ -20,6 +20,9 @@ class CreateEstablecimientosTable extends Migration
             $table->string('direccion');
             $table->integer('provincia');
             $table->integer('municipio');
+            $table->double("latitud")->nullable();
+            $table->double("longitud")->nullable();
+            $table->string("telefono");
             $table->unsignedBigInteger('userId');
             $table->foreign('userId')->references('id')->on('users');
             $table->timestamps();

@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class BetaActive
 {
@@ -16,11 +17,12 @@ class BetaActive
      */
     public function handle(Request $request, Closure $next)
     {
-        if(Auth::user->beta_active){
+        if(Auth::user()->beta_active){
             return $next($request);
         }
         else{
-            return view('BetaNotActive');
+            
+            return redirect('/como-contratar');
         }
     }
 }
