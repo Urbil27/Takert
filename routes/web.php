@@ -57,7 +57,9 @@ Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controller
 Route::post('/find',[App\Http\Controllers\FinderController::class, 'buscarRestaurante']);
 Route::post('/add-map',[App\Http\Controllers\EstablecimientoController::class, 'addMap'])->name("addMap");
 
-
+Route::get('/cartaPDF', function () {
+    return view('cartaPDF');
+});
 Route::get('/como-contratar', function () {
     return view('comoContratar');
 });

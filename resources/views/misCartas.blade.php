@@ -3,6 +3,35 @@
 navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('imports')
+<script>
+  function mostrarInputPDF(){
+    var principal = document.getElementById('cartaPDF')
+  var checkbox2 = document.getElementById('customSwitches');
+  var div = document.createElement('div');
+  div.setAttribute('class','custom-file ml-3 mr-3 mt-3');
+  var input = document.createElement('input');
+  input.setAttribute('type','file');
+  input.setAttribute('class','custom-file-input');
+  input.setAttribute('name','PDFFile');
+ var label = document.createElement('label');
+ label.setAttribute('class','custom-file-label');
+ var textoLabel = document.createTextNode('Seleccionar PDF');
+ label.appendChild(textoLabel);
+ div.appendChild(input);
+ div.appendChild(label);
+ 
+
+
+  if (checkbox2.checked) {
+    principal.appendChild(div);
+
+  } else {
+    while (principal.firstChild) {
+    principal.removeChild(principal.lastChild);
+  }
+  }  
+  }
+</script>
 <script language="Javascript">
 	function imprSelec(nombre) {
 	  var ficha = document.getElementById(nombre);
@@ -101,7 +130,7 @@ function mostrarPrecio(){
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
-        <form action="{{route('crearCarta')}}" method="post">
+        <form action="{{route('crearCarta')}}" method="post" enctype="multipart/form-data">
           @csrf
           <input type="hidden" value="{{$establecimiento->id}}" name="establecimientoId">
 
@@ -131,10 +160,22 @@ function mostrarPrecio(){
               });
             </script>
             <div class="row">
+          <!-- Default switch -->
+<div class="custom-control custom-switch  ml-3 mt-2">
+  <input type="checkbox" onchange="mostrarInputPDF()" class="custom-control-input" name="PDF" id="customSwitches">
+  <label class="custom-control-label" for="customSwitches">Carta PDF</label>
+</div>
+            </div>
+            <div class="row" id="cartaPDF">
+
+            </div>
+            <div class="row">
+           
               <div class="custom-control custom-switch ml-3 mt-2">
                 <input type="checkbox" onchange="mostrarPrecio()" name="menu" class="custom-control-input" id="customSwitch1">
                 <label class="custom-control-label" for="customSwitch1">Carta tipo menú.</label>
               </div>
+              
             </div>
             <div class="row" id="precioMenu">
             </div>

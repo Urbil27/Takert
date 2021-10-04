@@ -192,6 +192,17 @@ navbar-light bg-white mb-0 shadow-sm
   
                 </div>
             </div>
+            <div class="form-group row">
+                <label for="telefono" class="col-md-4 col-form-label text-md-right">Teléfono</label>
+
+                <div class="col-md-6">
+                    <input id="telefono" type="text"  name="telefono" class="form-control">
+
+                        
+  
+                </div>
+            </div>
+            
 
             <div class="form-group row">
                 <label for="cif" class="col-md-4 col-form-label text-md-right">CIF</label>

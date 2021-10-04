@@ -24,6 +24,12 @@ class CartaController extends Controller
          if($request->menu=="on"){
             $carta->menu=true;
         }
+        if($request->PDF=="on"){
+            $carta->PDF=true;
+            $ruta = Storage::disk('public')->putFile('pdf', $request->PDFFile);
+            $carta->URLPDF = $ruta;
+            
+        }
         if($request->precio!= null){
             $carta->precioMenu = $request->precio;
         }
@@ -50,6 +56,9 @@ class CartaController extends Controller
             $seccionToPush = array("nombre"=>$seccion->nombre,"id"=>$seccion->id,"productos"=>$productosToPush);
             array_push($seccionesToShow, $seccionToPush);
         }
+        if($carta->PDF == true){
+            return view('cartaPDF')->with('carta', $carta);
+        }
         if($carta->menu == true){
             return view('templates.menu.default.menuPublic')->with('carta', $carta)->with('secciones', $seccionesToShow);
         }
@@ -65,6 +74,9 @@ class CartaController extends Controller
             $productosToPush = DB::table('productos')->where('seccionId', $seccion->id)->get();
             $seccionToPush = array("nombre"=>$seccion->nombre,"id"=>$seccion->id,"productos"=>$productosToPush);
             array_push($seccionesToShow, $seccionToPush);
+        }
+        if($carta->PDF == true){
+            return view('cartaPDFAdmin')->with('carta', $carta);
         }
         if($carta->menu == true){
             return view('templates.menu.default.menuAdmin')->with('carta', $carta)->with('secciones', $seccionesToShow);
