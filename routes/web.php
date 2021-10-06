@@ -64,4 +64,7 @@ Route::get('/cartaPDF', function () {
 Route::get('/como-contratar', function () {
     return view('comoContratar');
 });
+Route::get('/privacy-policy', function () {
+    return view('privacyPolicy');
+});
 
