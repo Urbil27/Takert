@@ -24,6 +24,8 @@ class CreateCartasTable extends Migration
             $table->double('precioMenu')->nullable();
             $table->boolean('PDF')->default(false);
             $table->string('URLPDF')->nullable();
+            $table->string('topNotes')->nullable();
+            $table->string('bottomNotes')->nullable();
             $table->string('plantilla')->default('default');
             $table->timestamps();
         });
