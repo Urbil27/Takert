@@ -20,6 +20,7 @@ Route::get('/', function () {
 
 Auth::routes(['verify' => true]);
 Route::post('/crearCarta', [App\Http\Controllers\CartaController::class, 'create'])->middleware("Propietario")->name('crearCarta')->middleware('verified');
+
 Route::get('/registrar-establecimiento', function () {
     return view('registrarEstablecimiento');
 })->middleware('verified');
