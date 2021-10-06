@@ -91,6 +91,20 @@ class CartaController extends Controller
         $seccion->save();
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->cartaId);      
     }
+    //Gestión de notas
+    public function createTopNote(Request $request){
+            $carta = Carta::find($request->cartaId);
+            $carta->topNotes = $request->note;
+            $carta->save();
+            return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
+
+    }
+    public function createBottomNote(Request $request){
+        $carta = Carta::find($request->cartaId);
+        $carta->bottomNotes = $request->note;
+        $carta->save();
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
+    }
     //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
         $producto = new Producto;

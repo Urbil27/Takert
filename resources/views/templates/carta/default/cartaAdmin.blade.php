@@ -9,6 +9,62 @@
 navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
+<!--Modal notas top-->
+<div class="modal fade" id="TopNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/add-top-note" method="post">
+        @csrf
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
+        <div class="modal-body">
+        <label for="nombre">Escribe el texto que deseas mostrar en la nota</label>
+          <textarea name="note" id="" cols="30" rows="10" class="form-control"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
+          <a href="/borrarCarta/{{$carta->id}}"><button type="button" class="btn btn-danger">Borrar nota</button></a>
+          
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!--Modal notas bottom-->
+<div class="modal fade" id="BottomNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Añadir nota al pie</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/add-bottom-note" method="post">
+        @csrf
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
+        <div class="modal-body">
+          <label for="nombre">Escribe el texto que deseas mostrar en la nota</label>
+          <textarea name="note" id="" cols="30" rows="10" class="form-control"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
+          <a href="/borrarCarta/{{$carta->id}}"><button type="button" class="btn btn-danger">Borrar nota</button></a>
+          
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
 <!-- Modal Editar carta-->
 <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
