@@ -113,7 +113,7 @@ navbar-light bg-white mb-0 shadow-sm
                             <div class="col-12">
                             <div class="form-check align-center">
                                 <input class="form-check-input" type="checkbox" value="" id="terminosYCondiciones">
-                                <label class="form-check-label" for="defaultCheck1">He leido y acepto los <a href="">términos y condiciones</a>.</label>
+                                <label class="form-check-label" for="defaultCheck1">He leido y acepto la <a href="/privacy-policy">politica de privacidad</a>.</label>
                             </div>
                             </div>
                         </div>

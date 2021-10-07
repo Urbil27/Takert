@@ -46,6 +46,7 @@ class CartaController extends Controller
         
       
     }
+
     public function showPublic(Request $request){
         $carta=Carta::find($request->cartaId);
         $secciones = DB::table('secciones')->where('cartaId',$carta->id)->get();
@@ -90,6 +91,35 @@ class CartaController extends Controller
         $seccion->cartaId = $request->cartaId;
         $seccion->save();
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->cartaId);      
+    }
+    //Gestión de notas
+    public function createTopNote(Request $request){
+            $carta = Carta::find($request->cartaId);
+            $carta->topNotes = $request->note;
+            $carta->save();
+            return redirect("/misEstablecimientos/".$carta->establecimientoId."/".$carta->id);
+
+    }
+    public function createBottomNote(Request $request){
+        $carta = Carta::find($request->cartaId);
+        $carta->bottomNotes = $request->note;
+        $carta->save();
+        return redirect("/misEstablecimientos/".$carta->establecimientoId."/".$carta->id);
+    }
+    //Eliminacion de notas
+    public function deleteTopNotes($cartaId){
+        $carta = Carta::find($cartaId);
+        $carta->topNotes = null;
+        $carta->save();
+        return redirect("/misEstablecimientos/".$carta->establecimientoId."/".$carta->id);
+
+    }
+    public function deleteBottomNotes($cartaId){
+        $carta = Carta::find($cartaId);
+        $carta->bottomNotes = null;
+        $carta->save();
+        return redirect("/misEstablecimientos/".$carta->establecimientoId."/".$carta->id);
+
     }
     //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
