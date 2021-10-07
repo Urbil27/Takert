@@ -34,8 +34,10 @@ Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\Cart
 Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show'])->middleware("Propietario")->middleware('verified')->middleware('BetaActive');
 Route::post('/crearSeccion',[App\Http\Controllers\CartaController::class, 'crearSeccion'])->middleware("PropietarioCarta")->middleware('verified')->middleware('BetaActive');
 Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crearProducto'])->middleware("PropietarioSeccion")->middleware('verified')->middleware('BetaActive');
-Route::post('/create-top-note',[App\Http\Controllers\CartaController::class, 'createTopNote'])->middleware("PropietarioSeccion")->middleware('verified')->middleware('BetaActive');
-Route::post('/create-bottom-note',[App\Http\Controllers\CartaController::class, 'createBottomNote'])->middleware("PropietarioSeccion")->middleware('verified')->middleware('BetaActive');
+Route::post('/add-top-note',[App\Http\Controllers\CartaController::class, 'createTopNote'])->middleware('verified')->middleware('BetaActive');
+Route::post('/add-bottom-note',[App\Http\Controllers\CartaController::class, 'createBottomNote'])->middleware('verified')->middleware('BetaActive');
+Route::get('/delete-top-notes/{cartaId}',[App\Http\Controllers\CartaController::class, 'deleteTopNotes'])->middleware('verified')->middleware('BetaActive');
+Route::get('/delete-bottom-notes/{cartaId}',[App\Http\Controllers\CartaController::class, 'deleteBottomNotes'])->middleware('verified')->middleware('BetaActive');
 
 //Rutas de eliminación de objetos
 Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProductoPub'])->middleware("PropietarioProducto")->middleware('verified')->middleware('BetaActive');
