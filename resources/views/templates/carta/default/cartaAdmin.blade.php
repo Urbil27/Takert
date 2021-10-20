@@ -541,7 +541,7 @@ navbar-light bg-white mb-0 shadow-sm
 </div>
 @endforeach
 <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
-    <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal" data-target="#ModalCrearSeccion">
+    <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px; margin-top: 50px;" data-toggle="modal" data-target="#ModalCrearSeccion">
            
         <div class="text-brown" style="font-size:100px;">
             +
@@ -551,7 +551,7 @@ navbar-light bg-white mb-0 shadow-sm
         </div>
     </button>
 </div>
-<div class="container">
+<div class="container" style="margin-top: 50px;">
   <div class="row">
   @if($carta->bottomNotes != null)
   <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px;">
