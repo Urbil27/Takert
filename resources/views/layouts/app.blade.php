@@ -96,72 +96,29 @@
     </div>
     <footer class="bg-goodYellow text-white" style="min-height: 270px; padding-top:50px;">
         <div class="container">
-            <div class="row">
-                <div class="col-md-4 col-sm-12">
-                    <div class="container">
-                        <div class="row">
-                            <h4 class="col-12" >Redes sociales</h4>
-                        </div>
-                        <div class="row">
-                            <div class="col-4" >
-                                <a href="https://instagram.com">
-                                    <img style="height: 30px;" src="{{ asset('img/instagram.png') }}" alt="">
-                                </a>
-                            
-                            </div> 
-                            <div class="col-4" style="margin-left:-60px;">
-                                <a href="https://facebook.com">
-                                    <img style="height: 30px;" src="{{ asset('img/facebook-f.png') }}" alt="">
-                                </a>
-                            </div>
-                               
-                           <div class="col-4" style="margin-left:-60px;">
-                               <a href="twitter.com">
-                                <img style="height: 30px;" src="{{ asset('img/twitter.png') }}" alt="">
-                               </a>
-                           </div>
-                               
-                            
-                        </div>
-                    </div>
-                   
-                   
-                </div>
-                <div class="col-md-4 col-sm-12">
-                    <div class="container">
-                        <div class="row">
-                            <h4 class="col-12"><!--Legal--></h4>
-                        </div>
-                        <div class="row">
-                            <a href="" class="col-12 text-white"><!--Politica de privacidad--></a>
-                        </div>
-                        <div class="row" >
-                            <a href="" class="col-12 text-white"><!--Términos y condiciones--></a>
-                        </div>
-                       
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-12">
-                    <div class="container">
-                        <div class="row">
-                            <h4 class="col-12">Enlaces de interés</h4>
-                        </div>
-                        <div class="row">
-                            <a href="" class="col-12 text-white">Contacto</a>
-                        </div>
-                        <div class="row" >
-                            <a href="" class="col-12 text-white">Documentación</a>
-                        </div>
-                        <div class="row">
-                            <a href="" class="col-12 text-white">Web del desarrollador</a>
-                        </div>    
-                    </div>
+           <div class="row " style="width: 100%;">
+                <h4 class="col-12 text-center">Redes sociales</h4>
+           </div>
+            <div class="row text-center" style="margin-top: 40px;">
+                <div class="col-4" >
+                    <a href="https://www.instagram.com/takert_platform/">
+                        <img style="height: 30px;" src="{{ asset('img/instagram.png') }}" alt="">
+                    </a>        
+                    </div> 
+                <div class="col-4" style="margin-left:-60px;">
+                    <a href="https://facebook.com">
+                        <img style="height: 30px;" src="{{ asset('img/facebook-f.png') }}" alt="">
+                    </a>
+                </div>               
+                <div class="col-4" style="margin-left:-60px;">
+                    <a href="twitter.com">
+                        <img style="height: 30px;" src="{{ asset('img/twitter.png') }}" alt="">
+                    </a>
                 </div>
             </div>
-        </div>
-        <div class="text-center bg-darkYellow" style="margin-top: 30px; height: 88px; padding-top: 35px;">
-        <p> Copyright 2021 Urbil Melin</p>
-           
+            <div class="row text-center" style="margin-top: 50px;">
+                <h6 class="col-12">Copyright 2021 &copy; Urbil Melin</h6>
+            </div>
         </div>
     </footer>
 

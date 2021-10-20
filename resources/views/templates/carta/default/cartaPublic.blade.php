@@ -22,7 +22,6 @@ navbar-light bg-white mb-0 shadow-sm
   {{$carta->topNotes}}
  
   </div>
-  <button class="btn col-1" data-toggle="modal" data-target="#EditTopNotesModal"><i class="fas fa-cog"></i></button>
 
 @endif
     </div>
@@ -119,7 +118,7 @@ navbar-light bg-white mb-0 shadow-sm
 <div class="container" style="margin-top: 50px;">
   <div class="row">
   @if($carta->bottomNotes != null)
-  <div class="col-12 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px;">
+  <div class="col-12 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px; margin-bottom: 50px;">
   {{$carta->bottomNotes}}
  
   </div>
