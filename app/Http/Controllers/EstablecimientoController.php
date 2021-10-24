@@ -40,4 +40,12 @@ class EstablecimientoController extends Controller
         $establecimiento->save();
         return redirect('/misEstablecimientos/'.$establecimiento->id);
     }
+    public function deleteEstablishment($establishmentId){
+        $establishment = Establecimiento::find($establishmentId);
+        $cartas = DB::table('cartas')->where('establecimientoId',$establishmentId);
+        foreach($cartas as $carta){
+            CartaController::borrarCarta($carta->id);
+        }
+        $establishment->delete();
+    }
 }

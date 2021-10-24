@@ -61,14 +61,21 @@ Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controller
 
 Route::post('/find',[App\Http\Controllers\FinderController::class, 'buscarRestaurante']);
 Route::post('/add-map',[App\Http\Controllers\EstablecimientoController::class, 'addMap'])->name("addMap");
+//Config de usuarios
+Route::get('/profile-configuration',[App\Http\Controllers\UserController::class, 'showConfigurator'])->middleware('verified');
+Route::post('/change-user-name',[App\Http\Controllers\UserController::class, 'updateName']);
+Route::post('/change-user-email',[App\Http\Controllers\UserController::class, 'updateEmail']);
+Route::post('/change-user-password',[App\Http\Controllers\UserController::class, 'updatePassword']);
+Route::post('/delete-user',[App\Http\Controllers\UserController::class, 'deleteMyAccount']);
 
-Route::get('/cartaPDF', function () {
-    return view('cartaPDF');
-});
 Route::get('/como-contratar', function () {
     return view('comoContratar');
 });
 Route::get('/privacy-policy', function () {
     return view('privacyPolicy');
 });
+Route::get('/profile-configuration', function () {
+    return view('profileConfiguration');
+});
+
 

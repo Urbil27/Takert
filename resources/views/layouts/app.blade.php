@@ -78,6 +78,9 @@
                                                      document.getElementById('logout-form').submit();">
                                         Cerrar sesión
                                     </a>
+                                    <a class="dropdown-item" href="/profile-configuration">
+                                        Configuración de la cuenta
+                                    </a>
 
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                         @csrf
@@ -96,7 +99,7 @@
     </div>
     <footer class="bg-goodYellow text-white" style="min-height: 270px; padding-top:50px;">
         <div class="container">
-           <div class="row " style="width: 100%;">
+           <div class="row " style="margin-right: -30px!important;">
                 <h4 class="col-12 text-center">Redes sociales</h4>
            </div>
             <div class="row text-center" style="margin-top: 40px;">
