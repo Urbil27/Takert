@@ -26,11 +26,11 @@ navbar-light bg-white mb-0 shadow-sm
             <label for="">Contraseña de tu cuenta</label>
           </div>
           <div class="row">
-            <input type="password" class="form-control" name="password">
+            <input type="password" class="form-control col-12" name="password">
           </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
         <button type="submit" class="btn btn-danger">Eliminar cuenta</button>
       </div>
       </form>
@@ -43,7 +43,7 @@ navbar-light bg-white mb-0 shadow-sm
     </div>
 
 </div>
-<div class="container">
+<div class="container shadow-lg bg-white" style="padding:30px; border-radius: 30px;">
     <div class="row" style="margin-top: 20px;">
         <h3>Cambiar información de tu cuenta</h3>
     </div>

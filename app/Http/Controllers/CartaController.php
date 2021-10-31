@@ -213,6 +213,7 @@ class CartaController extends Controller
         $this->borrarSeccion($seccionId);
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }
+    
     public function borrarCarta($cartaId){
         $carta = Carta::find($cartaId);
         $establecimientoId = $carta->establecimientoId;
@@ -226,8 +227,9 @@ class CartaController extends Controller
         }
         $carta->delete();
         return redirect("/misEstablecimientos/".$establecimientoId);
+      
     }
-    public function editarCarta(Request $request){
+    ction editarCarta(Request $request){
         $carta = Carta::find($request->cartaId);
         $cartaId = $carta->id;
         $establecimientoId = $carta->establecimientoId;

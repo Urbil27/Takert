@@ -5,6 +5,11 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\DB;
+use App\Models\Carta;
+use App\Models\Seccion;
+use App\Models\Producto;
+use App\Models\Establecimiento;
 
 class UserController extends Controller
 {
@@ -21,11 +26,15 @@ class UserController extends Controller
         $user = Auth::user();
         $user->name = $request->name;
         $user->save();
+        return redirect("/profile-configuration");
+
     }
     public function updateEmail(Request $request){
         $user = Auth::user();
         $user->email = $request->email;
         $user->save();
+        return redirect("/profile-configuration");
+
     }
     public function updatePassword(Request $request){
         $oldPassword = $request->oldPassword;
@@ -37,6 +46,8 @@ class UserController extends Controller
             $user = Auth::user();
             $user->password = $newPasswordHash;
             $user->save();
+            return redirect("/profile-configuration");
+
         }
         else{
             dd($oldPasswordHash);
@@ -49,20 +60,59 @@ class UserController extends Controller
         
         $passwordHash = Hash::make($password);
         $userPasswordHash = $user->password;
-        dd(Hash::check($userPasswordHash,$passwordHash));
-        if(Hash::check($userPasswordHash,$passwordHash)){
-            dd("entro");
-            deleteAccount($user->id);
+       
+        if(Hash::check($password,$userPasswordHash)){
+            $this->deleteAccount($user->id);
             return redirect("/goodbye");
         }
     }
 
     public function deleteAccount($userId){
         $user = DB::table('users')->where('id', $userId);
-        $establishments = DB::table('establecimientos')->where('userId',$userId);
-        foreach($establishments as $establishment){
-            EstablecimientosController::deleteEstablishment($establishment->id);
-        }
+        $establishments = DB::table('establecimientos')->where('userId',$userId)->get();
+      
+            foreach($establishments as $establishment){
+                $this->deleteEstablishment($establishment->id);     
+            }
+        
+       
         $user->delete();
+    }
+    public function deleteEstablishment($establishmentId){
+        $establishment = Establecimiento::find($establishmentId);
+        $cartas = DB::table('cartas')->where('establecimientoId',$establishmentId)->get();
+        foreach($cartas as $carta){
+            $this->borrarCarta($carta->id);    
+        }
+        $establishment->delete();
+    }
+    public function borrarCarta($cartaId){
+        $carta = Carta::find($cartaId);
+        $establecimientoId = $carta->establecimientoId;
+        $seccionesCarta = DB::table('secciones')->where('cartaId', $cartaId)->get();
+        foreach($seccionesCarta as $seccion){
+            $productosSeccion = DB::table('productos')->where('seccionId', $seccion->id)->get();
+            foreach($productosSeccion as $producto){
+                $this->borrarProducto($producto->id);
+            }
+            $this->borrarSeccion($seccion->id);
+        }
+        $carta->delete();
+        return redirect("/misEstablecimientos/".$establecimientoId);
+      
+    }
+    public function borrarSeccion($seccionId){
+        $seccion = Seccion::find($seccionId);
+        $productosSeccion = DB::table('productos')->where('seccionId', $seccionId)->get();
+        foreach($productosSeccion as $producto){
+            $this->borrarProducto($producto->id);
+        }
+        $seccion->delete();
+    }
+    public function borrarProducto($productoId){
+        $producto = Producto::find($productoId);
+        $fotoproducto = $producto->imagen;
+       Storage::disk('public')->delete($fotoproducto);
+        $producto->delete();
     }
 }
