@@ -229,7 +229,7 @@ class CartaController extends Controller
         return redirect("/misEstablecimientos/".$establecimientoId);
       
     }
-    ction editarCarta(Request $request){
+    function editarCarta(Request $request){
         $carta = Carta::find($request->cartaId);
         $cartaId = $carta->id;
         $establecimientoId = $carta->establecimientoId;
