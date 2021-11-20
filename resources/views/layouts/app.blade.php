@@ -19,7 +19,7 @@
     <!-- Styles -->
     <style>
         main{
-            min-height: calc(100vh - 0px - 325px);
+            min-height: calc(100vh - 0px - 273px);
         }
     </style>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
@@ -98,33 +98,42 @@
             @yield('content')
         </main>
     </div>
-    <footer class="bg-goodYellow text-white" style="min-height: 270px; padding-top:50px;">
-        <div class="container">
-           <div class="row " style="margin-right: -30px!important;">
-                <h4 class="col-12 text-center">Redes sociales</h4>
-           </div>
-            <div class="row text-center" style="margin-top: 40px;">
-                <div class="col-4" >
-                    <a href="https://www.instagram.com/takert_platform/">
-                        <img style="height: 30px;" src="{{ asset('img/instagram.png') }}" alt="">
-                    </a>        
-                    </div> 
-                <div class="col-4" style="margin-left:-60px;">
-                    <a href="https://facebook.com">
-                        <img style="height: 30px;" src="{{ asset('img/facebook-f.png') }}" alt="">
-                    </a>
-                </div>               
-                <div class="col-4" style="margin-left:-60px;">
-                    <a href="twitter.com">
-                        <img style="height: 30px;" src="{{ asset('img/twitter.png') }}" alt="">
-                    </a>
-                </div>
-            </div>
-            <div class="row text-center" style="margin-top: 50px;">
-                <h6 class="col-12">Copyright 2021 &copy; Urbil Melin</h6>
-            </div>
-        </div>
-    </footer>
+    <footer class="bg-goodYellow text-center text-lg-start">
+  <!-- Grid container -->
+  <div class="container p-4">
+    <!--Grid row-->
+    <div class="row">
+      <!--Grid column-->
+      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+        <h5 class="text-uppercase">QUIENES SOMOS</h5>
+
+        <p>
+          Takert es una plataforma para crear cartas dinámicas muy sencilla de usar, ofrecemos actualización de stock en tiempo real y muchas opciones más.
+        </p>
+      </div>
+      <!--Grid column-->
+
+      <!--Grid column-->
+      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+        <h5 class="text-uppercase">EN QUE  PODEMOS AYUDARTE</h5>
+
+        <p>
+         Takert te ayuda muchisimo con la gestion de tu carta electrónica y con tu marketing, ya que si alguien busca tu ciudad en el buscador de takert ahi saldrá tu negocio.
+        </p>
+      </div>
+      <!--Grid column-->
+    </div>
+    <!--Grid row-->
+  </div>
+  <!-- Grid container -->
+
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+    © 2021 Copyright:
+    <a class="text-dark" href="https://takert.com/">Takert.com</a>
+  </div>
+  <!-- Copyright -->
+</footer>
 
 </body>
 </html>

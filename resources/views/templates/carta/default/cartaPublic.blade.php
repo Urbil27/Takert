@@ -12,9 +12,7 @@ navbar-light bg-white mb-0 shadow-sm
 
 <div class="container">
     <div class="row">
-<h3 style="padding-top: 6px;">{{$carta->nombre}}</h3>
-
-
+      <h3 style="padding-top: 6px;">{{$carta->nombre}}</h3>
     </div>
     <div class="row">
     @if($carta->topNotes != null)
@@ -28,7 +26,7 @@ navbar-light bg-white mb-0 shadow-sm
 </div>
 @foreach($secciones as $seccion)
 <div class="container shadow-lg bg-white" style="margin-top: 50px; border-radius: 30px; padding:30px;">
-    <div class="row ">
+    <div class="row">
         <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
     </div>
     @foreach($seccion['productos'] as $producto)
