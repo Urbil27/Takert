@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Establecimiento extends Model
 {
+  
     use HasFactory;
     public function cartas(){
         return $this->hasMany(Carta::class);

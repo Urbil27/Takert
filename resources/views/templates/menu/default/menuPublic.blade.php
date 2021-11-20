@@ -9,12 +9,20 @@ navbar-light bg-white mb-0 shadow-sm
 @section('content')
 <div class="container">
     <div class="row">
-<h3 style="padding-top: 6px;">{{$carta->nombre}} {{$carta->precioMenu}}€</h3>
+      <h3 style="padding-top: 6px;">{{$carta->nombre}} {{$carta->precioMenu}}€</h3>
+    </div>
+
+    <div class="row">
+    @if($carta->topNotes != null)
+  <div class="col-12 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px; margin-top: 20px;">
+  {{$carta->topNotes}}
+  </div>
+    @endif
     </div>
 </div>
 @foreach($secciones as $seccion)
-<div class="container border">
-    <div class="row border">
+<div class="container shadow-lg bg-white" style="margin-top: 50px; border-radius: 30px; padding:30px;">
+    <div class="row">
         <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
     </div>
     @foreach($seccion['productos'] as $producto)
@@ -91,11 +99,25 @@ navbar-light bg-white mb-0 shadow-sm
                 
             @endif
         </div>
-        
+
     </div>
     @endif
+
     @endforeach
-    
+    </div>
 @endforeach
+<div class="container" style="margin-top: 50px;">
+  <div class="row">
+  @if($carta->bottomNotes != null)
+  <div class="col-12 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px; margin-bottom: 50px;">
+  {{$carta->bottomNotes}}
+ 
+  </div>
+  
+  
+@else
+
+@endif
+  </div>
 
 @endsection

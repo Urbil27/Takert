@@ -19,7 +19,7 @@
     <!-- Styles -->
     <style>
         main{
-            min-height: calc(100vh - 0px - 325px);
+            min-height: calc(100vh - 0px - 273px);
         }
     </style>
     <link href="{{ asset('css/app.css') }}" rel="stylesheet">
@@ -73,11 +73,15 @@
                                 </a>
 
                                 <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdown">
+                                    <a class="dropdown-item" href="/profile-configuration">
+                                        Configuración de la cuenta
+                                    </a>
                                     <a class="dropdown-item" href="{{ route('logout') }}"
                                        onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">
                                         Cerrar sesión
                                     </a>
+                                   
 
                                     <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
                                         @csrf
@@ -94,76 +98,42 @@
             @yield('content')
         </main>
     </div>
-    <footer class="bg-goodYellow text-white" style="min-height: 270px; padding-top:50px;">
-        <div class="container">
-            <div class="row">
-                <div class="col-md-4 col-sm-12">
-                    <div class="container">
-                        <div class="row">
-                            <h4 class="col-12" >Redes sociales</h4>
-                        </div>
-                        <div class="row">
-                            <div class="col-4" >
-                                <a href="https://instagram.com">
-                                    <img style="height: 30px;" src="{{ asset('img/instagram.png') }}" alt="">
-                                </a>
-                            
-                            </div> 
-                            <div class="col-4" style="margin-left:-60px;">
-                                <a href="https://facebook.com">
-                                    <img style="height: 30px;" src="{{ asset('img/facebook-f.png') }}" alt="">
-                                </a>
-                            </div>
-                               
-                           <div class="col-4" style="margin-left:-60px;">
-                               <a href="twitter.com">
-                                <img style="height: 30px;" src="{{ asset('img/twitter.png') }}" alt="">
-                               </a>
-                           </div>
-                               
-                            
-                        </div>
-                    </div>
-                   
-                   
-                </div>
-                <div class="col-md-4 col-sm-12">
-                    <div class="container">
-                        <div class="row">
-                            <h4 class="col-12"><!--Legal--></h4>
-                        </div>
-                        <div class="row">
-                            <a href="" class="col-12 text-white"><!--Politica de privacidad--></a>
-                        </div>
-                        <div class="row" >
-                            <a href="" class="col-12 text-white"><!--Términos y condiciones--></a>
-                        </div>
-                       
-                    </div>
-                </div>
-                <div class="col-md-4 col-sm-12">
-                    <div class="container">
-                        <div class="row">
-                            <h4 class="col-12">Enlaces de interés</h4>
-                        </div>
-                        <div class="row">
-                            <a href="" class="col-12 text-white">Contacto</a>
-                        </div>
-                        <div class="row" >
-                            <a href="" class="col-12 text-white">Documentación</a>
-                        </div>
-                        <div class="row">
-                            <a href="" class="col-12 text-white">Web del desarrollador</a>
-                        </div>    
-                    </div>
-                </div>
-            </div>
-        </div>
-        <div class="text-center bg-darkYellow" style="margin-top: 30px; height: 88px; padding-top: 35px;">
-        <p> Copyright 2021 Urbil Melin</p>
-           
-        </div>
-    </footer>
+    <footer class="bg-goodYellow text-center text-lg-start">
+  <!-- Grid container -->
+  <div class="container p-4">
+    <!--Grid row-->
+    <div class="row">
+      <!--Grid column-->
+      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+        <h5 class="text-uppercase">QUIENES SOMOS</h5>
+
+        <p>
+          Takert es una plataforma para crear cartas dinámicas muy sencilla de usar, ofrecemos actualización de stock en tiempo real y muchas opciones más.
+        </p>
+      </div>
+      <!--Grid column-->
+
+      <!--Grid column-->
+      <div class="col-lg-6 col-md-12 mb-4 mb-md-0">
+        <h5 class="text-uppercase">EN QUE  PODEMOS AYUDARTE</h5>
+
+        <p>
+         Takert te ayuda muchisimo con la gestion de tu carta electrónica y con tu marketing, ya que si alguien busca tu ciudad en el buscador de takert ahi saldrá tu negocio.
+        </p>
+      </div>
+      <!--Grid column-->
+    </div>
+    <!--Grid row-->
+  </div>
+  <!-- Grid container -->
+
+  <!-- Copyright -->
+  <div class="text-center p-3" style="background-color: rgba(0, 0, 0, 0.2);">
+    © 2021 Copyright:
+    <a class="text-dark" href="https://takert.com/">Takert.com</a>
+  </div>
+  <!-- Copyright -->
+</footer>
 
 </body>
 </html>

@@ -7,6 +7,113 @@
 navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
+<!--Modal editar notas top-->
+<div class="modal fade" id="EditTopNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/add-top-note" method="post">
+        @csrf
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
+        <div class="modal-body">
+        <label for="nombre">Escribe el texto que deseas mostrar en la nota</label>
+          <textarea name="note" id="" cols="30" rows="10" class="form-control">{{$carta->topNotes}}</textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
+          <a href="/delete-top-notes/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar notas</button></a>    
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  <!--Modal editar notas bottom-->
+<div class="modal fade" id="EditBottomNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/add-bottom-note" method="post">
+        @csrf
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
+        <div class="modal-body">
+        <label for="nombre">Escribe el texto que deseas mostrar en la nota</label>
+          <textarea name="note" id="" cols="30" rows="10" class="form-control">{{$carta->bottomNotes}}</textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
+          <a href="/delete-bottom-notes/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar notas</button></a>
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+<!--Modal notas top-->
+<div class="modal fade" id="TopNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/add-top-note" method="post">
+        @csrf
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
+        <div class="modal-body">
+        <label for="nombre">Escribe el texto que deseas mostrar en la nota</label>
+          <textarea name="note" id="" cols="30" rows="10" class="form-control"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
+         
+          
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+<!--Modal notas bottom-->
+<div class="modal fade" id="BottomNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="exampleModalLabel">Añadir nota al pie</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <form action="/add-bottom-note" method="post">
+        @csrf
+        <input type="hidden" name="cartaId" value="{{$carta->id}}">
+        <div class="modal-body">
+          <label for="nombre">Escribe el texto que deseas mostrar en la nota</label>
+          <textarea name="note" id="" cols="30" rows="10" class="form-control"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+          <button type="submit" class="btn btn-goodYellow">Guardar</button>
+        
+          
+        </div>
+        </form>
+      </div>
+    </div>
+  </div>
 <!-- Modal Editar carta-->
 <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -288,13 +395,34 @@ navbar-light bg-white mb-0 shadow-sm
   @endforeach
 <div class="container">
     <div class="row">
-<h3 style="padding-top: 6px;">{{$carta->nombre}} {{$carta->precioMenu}}€</h3>
-<button class="btn" data-toggle="modal" data-target="#ModalEditarCarta"><i class="fas fa-cog"></i></button>
+      <h3 style="padding-top: 6px;">{{$carta->nombre}} {{$carta->precioMenu}}€</h3>
+      <button class="btn" data-toggle="modal" data-target="#ModalEditarCarta"><i class="fas fa-cog"></i></button>
     </div>
+    <div class="row">
+    @if($carta->topNotes != null)
+  <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px; margin-top: 20px;">
+  {{$carta->topNotes}}
+ 
+  </div>
+  <button class="btn col-1" data-toggle="modal" data-target="#EditTopNotesModal"><i class="fas fa-cog"></i></button>
+@else
+<div class="container  pt-xl-5 pb-xl-5 pt-sm-2 pb-sm-2">
+    <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal" data-target="#TopNotesModal">
+           
+        <div class="text-brown" style="font-size:100px;">
+            +
+        </div> 
+        <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
+            Añadir notas
+        </div>
+    </button>
 </div>
+@endif
+</div>
+    </div>
 @foreach($secciones as $seccion)
-<div class="container border">
-    <div class="row border">
+<div class="container shadow-lg bg-white" style="margin-top: 50px; border-radius: 30px; padding:30px;">
+    <div class="row">
         <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
         <button class="btn" data-toggle="modal" data-target="#ModalEditarSeccion{{$seccion['id']}}"><i class="fas fa-cog"></i></button>
     </div>
@@ -376,7 +504,8 @@ navbar-light bg-white mb-0 shadow-sm
     @endforeach
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7 pt-xl-3 pb-xl-3 pt-2 pb-2">
-            <button class="col-12 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#ModalCrearProducto{{$seccion['id']}}">
+            <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius:30px;" data-toggle="modal" data-target="#ModalCrearProducto{{$seccion['id']}}">
+           
                 <div class="text-brown" style="font-size:100px;">
                     +
                 </div> 
@@ -385,11 +514,12 @@ navbar-light bg-white mb-0 shadow-sm
                 </div>
             </button>
         </div>
-    </div>
+  </div>
 </div>
 @endforeach
 <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
-    <button class="col-12 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" data-toggle="modal" data-target="#ModalCrearSeccion">
+    <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px; margin-top: 50px;" data-toggle="modal" data-target="#ModalCrearSeccion">
+           
         <div class="text-brown" style="font-size:100px;">
             +
         </div> 
@@ -397,5 +527,30 @@ navbar-light bg-white mb-0 shadow-sm
             Nueva sección
         </div>
     </button>
+</div>
+<div class="container" style="margin-top: 50px;">
+  <div class="row">
+  @if($carta->bottomNotes != null)
+  <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px;">
+  {{$carta->bottomNotes}}
+ 
+  </div>
+  
+  <button class="btn col-1" data-toggle="modal" data-target="#EditBottomNotesModal"><i class="fas fa-cog"></i></button>
+  
+@else
+<div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
+    <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal" data-target="#BottomNotesModal">
+           
+        <div class="text-brown" style="font-size:100px;">
+            +
+        </div> 
+        <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
+            Añadir notas
+        </div>
+    </button>
+</div>
+@endif
+  </div>
 </div>
 @endsection
