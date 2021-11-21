@@ -32,7 +32,7 @@ navbar-light bg-white mb-0 shadow-sm
           
             @if($producto->imagen != null)
             <div class="row">
-                <img class="col-12" style="padding-top:6px;" src="{{asset('storage/'.$producto->imagen)}}"  alt="">
+                <img class="col-12" style="padding-top:6px;" src="{{asset('storage/'.$producto->imagen)}}"  alt="{{$producto->titulo}}">
             </div>
             @endif
             <div class="row">
