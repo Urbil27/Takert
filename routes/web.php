@@ -56,8 +56,8 @@ Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'edita
 Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion'])->middleware("PropietarioSeccion")->middleware('verified')->middleware('BetaActive');
 Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified')->middleware('BetaActive');
 //Enlaces publicos
-Route::get('/establecimiento/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
-Route::get('/establecimiento/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic']);
+Route::get('/establecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
+Route::get('/establecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic']);
 
 Route::post('/find',[App\Http\Controllers\FinderController::class, 'buscarRestaurante']);
 Route::post('/add-map',[App\Http\Controllers\EstablecimientoController::class, 'addMap'])->name("addMap");
