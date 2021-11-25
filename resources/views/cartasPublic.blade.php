@@ -56,16 +56,7 @@ crossorigin=""/>
               <div class="@if($establecimiento->telefono != null || $establecimiento->direccion != null) col-6 @else col-12 @endif" id="mapid">
 
               </div>
-              @else
-              <button class="col-xl-4 bg-white rounded shadow-sm text-center clicable" style=" border-width: 0px!important;" onclick="redireccionar()">
-           
-            <div class="text-brown" style="font-size:100px;">
-            <i class="fas fa-map-marked-alt"></i>
-            </div> 
-            <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
-                Añadir mapa
-            </div>
-        </button>
+         
               @endif
               <div class="col-6">
                 @if($establecimiento->telefono != null)

@@ -30,6 +30,7 @@ navbar-light bg-white mb-0 shadow-sm
         <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
     </div>
     @foreach($seccion['productos'] as $producto)
+    @if($producto->activado == true)
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7">
      
@@ -105,6 +106,7 @@ navbar-light bg-white mb-0 shadow-sm
                 <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
             </div>
         </div>
+        @endif
         
     </div>
     @endforeach

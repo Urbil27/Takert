@@ -205,7 +205,7 @@ function mostrarPrecio(){
         <div class="text-center">
           <div class="" style="padding: 50px;">
             <div id="CodigoQR">
-            {!!QrCode::size(300)->generate('https://cartarium.com/establecimientos/'.$establecimiento->id)!!}
+            {!!QrCode::size(300)->generate('https://takert.com/establecimientos/'.$establecimiento->id)!!}
 
             </div>
 
