@@ -73,7 +73,7 @@ crossorigin=""/>
     </div>
     <div class="row">
         @foreach($cartas as $carta)
-        <a href="/establecimiento/{{$establecimiento->id}}/{{$carta->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable"style="text-decoration:none!important;">
+        <a href="/establecimientos/{{$establecimiento->id}}/{{$carta->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable"style="text-decoration:none!important;">
        
            
           <div class="text-brown" style="font-size:100px;">
