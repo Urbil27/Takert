@@ -13,7 +13,7 @@ navbar-light bg-white mb-0 shadow-sm
     </div>
     <div class="row">
         @foreach($establecimientos as $establecimiento)
-        <a href="/establecimiento/{{$establecimiento->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable" style="text-decoration: none!important;">
+        <a href="/establecimientos/{{$establecimiento->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable" style="text-decoration: none!important;">
        
            
             <div class="text-brown" style="font-size:100px;">
