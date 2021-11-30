@@ -95,7 +95,7 @@ navbar-dark bg-goodYellow mb-0
                 <div class="card-body">
                 <h5 class="card-title">Marcar productos como agotados</h5>
                 <p class="card-text">
-                  Con Takert puedes marcar productos como agotados, así cuando tus clientes accedan a la crta podrán ver que productos pueden pedir y que productos no.
+                  Con Takert puedes marcar productos como agotados, así cuando tus clientes accedan a la carta podrán ver que productos pueden pedir y que productos no.
                 </p>
               
             </div>
