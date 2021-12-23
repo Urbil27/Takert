@@ -3,24 +3,24 @@
 <script src="https://cdn.jsdelivr.net/npm/pselect.js@4.0.1/dist/pselect.min.js" ></script>
 <script>
      // document.addEventListener("DOMContentLoaded", function() {
-       // document.getElementById("formulario").addEventListener('submit', validar); 
+       // document.getElementById("formulario").addEventListener('submit', validar);
     //});
     /*
 function validateCIF(cif)
 {
 	//Quitamos el primer caracter y el ultimo digito
 	var valueCif=cif.substr(1,cif.length-2);
- 
+
 	var suma=0;
- 
+
 	//Sumamos las cifras pares de la cadena
 	for(i=1;i<valueCif.length;i=i+2)
 	{
 		suma=suma+parseInt(valueCif.substr(i,1));
 	}
- 
+
 	var suma2=0;
- 
+
 	//Sumamos las cifras impares de la cadena
 	for(i=0;i<valueCif.length;i=i+2)
 	{
@@ -34,15 +34,15 @@ function validateCIF(cif)
 			suma2=suma2+parseInt(String(result).substr(0,1))+parseInt(String(result).substr(1,1));
 		}
 	}
- 
+
 	// Sumamos las dos sumas que hemos realizado
 	suma=suma+suma2;
- 
+
 	var unidad=String(suma).substr(1,1)
 	unidad=10-parseInt(unidad);
- 
+
 	var primerCaracter=cif.substr(0,1).toUpperCase();
- 
+
 	if(primerCaracter.match(/^[FJKNPQRSUVW]$/))
 	{
 		//Empieza por .... Comparamos la ultima letra
@@ -67,11 +67,11 @@ function validateCIF(cif)
 	}else{
 		//Se valida como un dni
 		return false;
-       
+
 	}
 
 	return false;
-  
+
 }
 */
 
@@ -131,7 +131,7 @@ function isValidCif(cif) {
 function checkCif() {
 	var cifs = document.getElementById('cif').value.split(',');
   var message = document.getElementsByClassName('message')[0];
-  
+
   for (var i = 0; i < cifs.length; ++i) {
   	if (isValidCif(cifs[i].trim())) {
 			return true;
@@ -142,17 +142,17 @@ function checkCif() {
 }
 
 
+
 function validar(){
     var cif = document.getElementById("cif").value;
     console.log("el cif es "+ cif);
-    if(checkCif(cif)){
-        var formulario = document.getElementById("formulario");
-       formulario.submit();
-    }
-    else{
+    if(!checkCif(cif)){
         alert("El CIF introducido no es correcto");
         return;
     }
+
+    var formulario = document.getElementById("formulario");
+    formulario.submit();
 }
 </script>
 @endsection
