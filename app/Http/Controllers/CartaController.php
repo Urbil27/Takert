@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Establecimiento;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File; 
+use Illuminate\Support\Facades\File;
 
 class CartaController extends Controller
 {
@@ -23,28 +23,24 @@ class CartaController extends Controller
          $carta->establecimientoId = $request->establecimientoId;
          if($request->menu=="on"){
             $carta->menu=true;
-        }
-        if($request->PDF=="on"){
+         }
+         if($request->PDF=="on"){
             $carta->PDF=true;
             $ruta = Storage::disk('public')->putFile('pdf', $request->PDFFile);
             $carta->URLPDF = $ruta;
-            
-        }
-        if($request->precio!= null){
+
+         }
+         if($request->precio!= null){
             $carta->precioMenu = $request->precio;
-        }
+         }
          $carta->save();
          return redirect('/misEstablecimientos/'.$request->establecimientoId);
     }
     public function misCartas($establecimientoId)
     {
         $establecimiento = Establecimiento::find($establecimientoId);
-        $userID = Auth::user()->id;
-        $establecimientoUserID = Establecimiento::find($establecimientoId)->userId;
         $cartas = DB::table('cartas')->where('establecimientoId', $establecimientoId)->get();
         return view('misCartas')->with('cartas', $cartas)->with('establecimiento', $establecimiento);
-        
-      
     }
 
     public function showPublic(Request $request){
@@ -90,7 +86,7 @@ class CartaController extends Controller
         $seccion->nombre = $request->nombre;
         $seccion->cartaId = $request->cartaId;
         $seccion->save();
-        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->cartaId);      
+        return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->cartaId);
     }
     //Gestión de notas
     public function createTopNote(Request $request){
@@ -181,7 +177,7 @@ class CartaController extends Controller
         $producto->save();
         return redirect("/misEstablecimientos/".$request->establecimientoId."/".$request->id);
     }
-   
+
     public function borrarProducto($productoId){
         $producto = Producto::find($productoId);
         $fotoproducto = $producto->imagen;
@@ -213,7 +209,7 @@ class CartaController extends Controller
         $this->borrarSeccion($seccionId);
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }
-    
+
     public function borrarCarta($cartaId){
         $carta = Carta::find($cartaId);
         $establecimientoId = $carta->establecimientoId;
@@ -227,7 +223,7 @@ class CartaController extends Controller
         }
         $carta->delete();
         return redirect("/misEstablecimientos/".$establecimientoId);
-      
+
     }
     function editarCarta(Request $request){
         $carta = Carta::find($request->cartaId);
@@ -252,7 +248,7 @@ class CartaController extends Controller
         $carta = Carta::find($seccion->cartaId);
         $cartaId = $carta->id;
         $establecimientoId = $carta->establecimientoId;
-       
+
         if($request->imagen == null){
             $producto->imagen = $producto->imagen;
         }
@@ -352,7 +348,7 @@ class CartaController extends Controller
         }
         $producto->save();
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
-    }   
+    }
     public function showCartasPublic($establecimientoId){
         $cartas = DB::table('cartas')->where('establecimientoId', $establecimientoId)->get();
         $establecimiento = Establecimiento::find($establecimientoId);
