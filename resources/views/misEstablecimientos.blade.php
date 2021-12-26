@@ -146,7 +146,7 @@
                 return;
             }
             let formulario = document.getElementById("formulario");
-            //formulario.submit();
+            formulario.submit();
         }
     </script>
 
