@@ -27,7 +27,6 @@ class UserController extends Controller
         $user->name = $request->name;
         $user->save();
         return redirect("/profile-configuration");
-
     }
     public function updateEmail(Request $request){
         $user = Auth::user();
@@ -46,13 +45,14 @@ class UserController extends Controller
             $user->password = $newPasswordHash;
             $user->save();
             return redirect("/profile-configuration");
+        }else{
+            return redirect("/profile-configuration");
         }
     }
 
     public function deleteMyAccount(Request $request){
         $user = Auth::user();
         $password = $request->password;
-
         $passwordHash = Hash::make($password);
         $userPasswordHash = $user->password;
 
