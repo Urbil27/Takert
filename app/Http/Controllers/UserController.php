@@ -40,27 +40,22 @@ class UserController extends Controller
         $oldPassword = $request->oldPassword;
         $newPassword = $request->newPassword;
         $userPasswordHash = Auth::user()->password;
-        $oldPasswordHash = Hash::make($oldPassword);
         $newPasswordHash = Hash::make($newPassword);
         if(Hash::check($oldPassword, $userPasswordHash)){
             $user = Auth::user();
             $user->password = $newPasswordHash;
             $user->save();
             return redirect("/profile-configuration");
-
-        }
-        else{
-            dd($oldPasswordHash);
         }
     }
 
     public function deleteMyAccount(Request $request){
         $user = Auth::user();
         $password = $request->password;
-        
+
         $passwordHash = Hash::make($password);
         $userPasswordHash = $user->password;
-       
+
         if(Hash::check($password,$userPasswordHash)){
             $this->deleteAccount($user->id);
             return redirect("/goodbye");
@@ -70,19 +65,19 @@ class UserController extends Controller
     public function deleteAccount($userId){
         $user = DB::table('users')->where('id', $userId);
         $establishments = DB::table('establecimientos')->where('userId',$userId)->get();
-      
+
             foreach($establishments as $establishment){
-                $this->deleteEstablishment($establishment->id);     
+                $this->deleteEstablishment($establishment->id);
             }
-        
-       
+
+
         $user->delete();
     }
     public function deleteEstablishment($establishmentId){
         $establishment = Establecimiento::find($establishmentId);
         $cartas = DB::table('cartas')->where('establecimientoId',$establishmentId)->get();
         foreach($cartas as $carta){
-            $this->borrarCarta($carta->id);    
+            $this->borrarCarta($carta->id);
         }
         $establishment->delete();
     }
@@ -99,7 +94,7 @@ class UserController extends Controller
         }
         $carta->delete();
         return redirect("/misEstablecimientos/".$establecimientoId);
-      
+
     }
     public function borrarSeccion($seccionId){
         $seccion = Seccion::find($seccionId);

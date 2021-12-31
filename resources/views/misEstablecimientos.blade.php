@@ -140,7 +140,6 @@
                 validAddress &&
                 validCityAndProvince;
 
-            console.log(validForm, "validForm");
             if (!validForm) {
                 alert(errorText);
                 return;
