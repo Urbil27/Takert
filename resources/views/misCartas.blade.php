@@ -24,7 +24,6 @@
 
             if (checkbox2.checked) {
                 principal.appendChild(div);
-
             } else {
                 while (principal.firstChild) {
                     principal.removeChild(principal.lastChild);
@@ -44,7 +43,6 @@
             ventimp.close();
         }
     </script>
-
 
     </script>
     <style>
@@ -129,13 +127,35 @@
             }
 
             function validarFormularioCarta() {
+                let errorMsg = '';
                 let form = document.getElementById("formCreateCarta");
-                if(validateCartaName()){
+                let priceCheckBox = document.getElementById('customSwitch1');
+                let pdfCheckBox = document.getElementById('customSwitches');
+                if(pdfCheckBox.checked) {
+                    let dataInput = document.getElementsByName('PDFFile');
+                    if(
+                        dataInput !== undefined &&
+                        dataInput !== null &&
+                        dataInput[0] !== undefined &&
+                        dataInput[0].value === ''
+                    ) {
+                        errorMsg += 'Por favor, añade una carta en formato pdf \n';
+                    }
+                }
+                if(priceCheckBox.checked) {
+                    let campoPrecio = document.createElement('input');
+                    if(campoPrecio.value === ''){
+                        errorMsg += 'Por favor, introduce un precio válido \n';
+                    }
+                }
+                if(!validateCartaName()){
+                    errorMsg += 'por favor, introduce un nombre de carta válido';
+                }
+                if(errorMsg === ''){
                     form.submit();
                     return;
                 }
-                alert("invalid form");
-
+                alert(errorMsg);
             }
         </script>
         <script>
@@ -175,25 +195,11 @@
                             </select>
                             <img src="/img/iconos_cartas/1.png" class="col-4" id="icono" alt="prueba">
                         </div>
-                        <script>
-                            var icono = document.getElementById("icono");
-                            var iconoSelect = document.getElementById("iconoSelect");
 
-                            function loadCartaIcon() {
-                                icono.setAttribute("src", "/img/iconos_cartas/" + iconoSelect.selectedOptions[0].value + ".png");
-                            }
-
-                            if(parseInt(iconoSelect.value) !== -1){
-                                loadCartaIcon();
-                            }
-                            iconoSelect.addEventListener("change", () => {
-                                loadCartaIcon();
-                            });
-                        </script>
                         <div class="row">
                             <!-- Default switch -->
                             <div class="custom-control custom-switch  ml-3 mt-2">
-                                <input type="checkbox" onchange="mostrarInputPDF()" class="custom-control-input"
+                                <input type="checkbox" onchange="mostrarInputPDF()" onload="mostrarInputPDF()"  class="custom-control-input"
                                        name="PDF" id="customSwitches">
                                 <label class="custom-control-label" for="customSwitches">Carta PDF</label>
                             </div>
@@ -212,7 +218,22 @@
                         </div>
                         <div class="row" id="precioMenu">
                         </div>
+                        <script>
+                            var icono = document.getElementById("icono");
+                            var iconoSelect = document.getElementById("iconoSelect");
+                            mostrarInputPDF();
+                            mostrarPrecio();
+                            function loadCartaIcon() {
+                                icono.setAttribute("src", "/img/iconos_cartas/" + iconoSelect.selectedOptions[0].value + ".png");
+                            }
 
+                            if(parseInt(iconoSelect.value) !== -1){
+                                loadCartaIcon();
+                            }
+                            iconoSelect.addEventListener("change", () => {
+                                loadCartaIcon();
+                            });
+                        </script>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
