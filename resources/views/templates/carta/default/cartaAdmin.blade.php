@@ -29,7 +29,7 @@ navbar-light bg-white mb-0 shadow-sm
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="submit" class="btn btn-goodYellow">Guardar</button>
-          <a href="/delete-top-notes/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar notas</button></a>    
+          <a href="/delete-top-notes/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar notas</button></a>
         </div>
         </form>
       </div>
@@ -81,8 +81,8 @@ navbar-light bg-white mb-0 shadow-sm
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="submit" class="btn btn-goodYellow">Guardar</button>
-         
-          
+
+
         </div>
         </form>
       </div>
@@ -109,8 +109,8 @@ navbar-light bg-white mb-0 shadow-sm
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="submit" class="btn btn-goodYellow">Guardar</button>
-        
-          
+
+
         </div>
         </form>
       </div>
@@ -138,7 +138,11 @@ navbar-light bg-white mb-0 shadow-sm
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="submit" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarCarta/{{$carta->id}}"><button type="button" class="btn btn-danger">Eliminar carta</button></a>
-          
+          @if($carta->activado)
+                <a href="/disable-menu/{{$carta->id}}"><button type="button" class="btn btn-danger">Ocultar carta</button></a>
+            @else
+                <a href="/enable-menu/{{$carta->id}}"><button type="button" class="btn btn-success">Publicar carta</button></a>
+            @endif
         </div>
         </form>
       </div>
@@ -159,7 +163,7 @@ navbar-light bg-white mb-0 shadow-sm
           @csrf
           <input type="hidden" name="cartaId" value="{{$carta->id}}">
           <input type="hidden" name="establecimientoId" value="{{$carta->establecimientoId}}">
-       
+
         <div class="modal-body">
           <label for="">Nombre</label>
           <input name="nombre" type="text" class="form-control" placeholder="Nombre de la sección">
@@ -195,7 +199,7 @@ navbar-light bg-white mb-0 shadow-sm
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
           <button type="seccion" class="btn btn-goodYellow">Guardar</button>
           <a href="/borrarSeccion/{{$seccion['id']}}"><button type="button" class="btn btn-danger">Eliminar sección</button></a>
-          
+
         </div>
         </form>
       </div>
@@ -222,7 +226,7 @@ navbar-light bg-white mb-0 shadow-sm
           <div class="custom-file">
             <input type="file" class="custom-file-input" name="imagen" id="customFileLang" lang="es">
             <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
-          </div>  
+          </div>
             <br>
             <label for="nombre">Nombre</label>
             <input type="text" class="form-control" name="titulo" placeholder="Nombre del producto">
@@ -286,12 +290,12 @@ navbar-light bg-white mb-0 shadow-sm
                 <label class="form-check-label" for="exampleCheck1">Pescado</label>
               </div>
             </div>
-            
+
           </div>
           <div class="modal-footer">
             <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
             <button type="submit" class="btn btn-goodYellow">Guardar</button>
-            
+
           </div>
           </form>
       </div>
@@ -372,7 +376,7 @@ navbar-light bg-white mb-0 shadow-sm
                 <label class="form-check-label" for="exampleCheck1">Soja</label>
               </div>
               <div class="form-check">
-                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="sulfitos" @if($producto->sulfitos == true) checked @endif> 
+                <input type="checkbox" class="form-check-input" id="exampleCheck1" name="sulfitos" @if($producto->sulfitos == true) checked @endif>
                 <label class="form-check-label" for="exampleCheck1">Sulfitos</label>
               </div>
               <div class="form-check">
@@ -394,7 +398,7 @@ navbar-light bg-white mb-0 shadow-sm
 
               @endif
             </div>
-            
+
         </div>
         <div class="modal-footer">
           <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
@@ -417,16 +421,16 @@ navbar-light bg-white mb-0 shadow-sm
     @if($carta->topNotes != null)
   <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px; margin-top: 20px;">
   {{$carta->topNotes}}
- 
+
   </div>
   <button class="btn col-1" data-toggle="modal" data-target="#EditTopNotesModal"><i class="fas fa-cog"></i></button>
 @else
 <div class="container  pt-xl-5 pb-xl-5 pt-sm-2 pb-sm-2">
     <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal" data-target="#TopNotesModal">
-           
+
         <div class="text-brown" style="font-size:100px;">
             +
-        </div> 
+        </div>
         <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
             Añadir notas
         </div>
@@ -457,9 +461,9 @@ navbar-light bg-white mb-0 shadow-sm
             @endif
             <div class="row">
                 <h4 class="col-8"style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true) <span class="text-danger">(Agotado)</span> @endif</h4>
-               
+
             </div>
-          
+
             <div class="row">
                 <p class="col-12">
                     {{$producto->descripcion}}
@@ -516,22 +520,22 @@ navbar-light bg-white mb-0 shadow-sm
                 @endif
             </div>
               </div>
-                
+
             @endif
             <div class="row">
                 <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
             </div>
         </div>
-        
+
     </div>
     @endforeach
     <div class="row">
         <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7 pt-xl-3 pb-xl-3 pt-2 pb-2">
             <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius:30px;" data-toggle="modal" data-target="#ModalCrearProducto{{$seccion['id']}}">
-           
+
                 <div class="text-brown" style="font-size:100px;">
                     +
-                </div> 
+                </div>
                 <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
                     Nuevo producto
                 </div>
@@ -542,10 +546,10 @@ navbar-light bg-white mb-0 shadow-sm
 @endforeach
 <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
     <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px; margin-top: 50px;" data-toggle="modal" data-target="#ModalCrearSeccion">
-           
+
         <div class="text-brown" style="font-size:100px;">
             +
-        </div> 
+        </div>
         <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
             Nueva sección
         </div>
@@ -556,18 +560,18 @@ navbar-light bg-white mb-0 shadow-sm
   @if($carta->bottomNotes != null)
   <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px;">
   {{$carta->bottomNotes}}
- 
+
   </div>
-  
+
   <button class="btn col-1" data-toggle="modal" data-target="#EditBottomNotesModal"><i class="fas fa-cog"></i></button>
-  
+
 @else
 <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
     <button class="col-12 bg-white shadow text-center clicable" style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal" data-target="#BottomNotesModal">
-           
+
         <div class="text-brown" style="font-size:100px;">
             +
-        </div> 
+        </div>
         <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
             Añadir notas
         </div>
