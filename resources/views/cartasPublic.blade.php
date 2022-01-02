@@ -15,10 +15,10 @@ navbar-light bg-white mb-0 shadow-sm
 	</script>
 <style>
     .button{
-       
+
 
     }
-    
+
 </style>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
 crossorigin=""/>
@@ -29,7 +29,7 @@ crossorigin=""/>
 #mapid { height: 180px; }
 #createmap { height: 500px; }
 
-</style> 
+</style>
 @if($establecimiento->latitud != null && $establecimiento->longitud != null)
 
 <script>
@@ -42,9 +42,9 @@ crossorigin=""/>
   L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
     maxZoom: 20,
     subdomains:['mt0','mt1','mt2','mt3']
-  }).addTo(map);	
+  }).addTo(map);
   marker.addTo(map);
-  }	
+  }
 </script>
 @endif
 @endsection
@@ -56,7 +56,7 @@ crossorigin=""/>
               <div class="@if($establecimiento->telefono != null || $establecimiento->direccion != null) col-6 @else col-12 @endif" id="mapid">
 
               </div>
-         
+
               @endif
               <div class="col-6">
                 @if($establecimiento->telefono != null)
@@ -73,17 +73,19 @@ crossorigin=""/>
     </div>
     <div class="row">
         @foreach($cartas as $carta)
+            @if($carta->activado)
         <a href="/establecimientos/{{$establecimiento->id}}/{{$carta->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable"style="text-decoration:none!important;">
-       
-           
+
+
           <div class="text-brown" style="font-size:100px;">
               <img src="/img/iconos_cartas/{{$carta->icono}}.png" alt=""style="height: 100px;">
-          </div> 
+          </div>
           <div class="text-dark" style="font-size: 30px; padding-bottom:40px;">
               {{$carta->nombre}}
           </div>
-      
+
   </a>
+            @endif
         @endforeach
     </div>
 </div>

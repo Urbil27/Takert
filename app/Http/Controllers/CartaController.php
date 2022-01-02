@@ -36,6 +36,18 @@ class CartaController extends Controller
          $carta->save();
          return redirect('/misEstablecimientos/'.$request->establecimientoId);
     }
+    public function enableMenu($menuId){
+        $carta = Carta::find($menuId);
+        $carta->activado = true;
+        $carta->save();
+        return redirect("/misEstablecimientos/".$carta->establecimientoId."/".$carta->id);
+    }
+    public function disableMenu($menuId){
+        $carta = Carta::find($menuId);
+        $carta->activado = false;
+        $carta->save();
+        return redirect("/misEstablecimientos/".$carta->establecimientoId."/".$carta->id);
+    }
     public function misCartas($establecimientoId)
     {
         $establecimiento = Establecimiento::find($establecimientoId);

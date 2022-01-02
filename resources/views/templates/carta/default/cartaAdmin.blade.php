@@ -10,6 +10,7 @@
 @endsection
 @section('content')
 
+
     <script>
         function validateProductForm(edit) {
             let productForm = edit ? document.getElementById("updateProductForm") : document.getElementById("createProductForm");
@@ -76,8 +77,10 @@
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
+
     <!--Modal editar notas bottom-->
     <div class="modal fade" id="EditBottomNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
          aria-hidden="true">
@@ -106,8 +109,10 @@
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
+
     <!--Modal notas top-->
     <div class="modal fade" id="TopNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
          aria-hidden="true">
@@ -134,8 +139,10 @@
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
+
 
     <!--Modal notas bottom-->
     <div class="modal fade" id="BottomNotesModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -163,8 +170,10 @@
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
+
 
     <!-- Modal Editar carta-->
     <div class="modal fade" id="ModalEditarCarta" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -196,8 +205,10 @@
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
+
 
     <!-- Modal Crear Sección -->
     <div class="modal fade" id="ModalCrearSeccion" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
@@ -226,8 +237,10 @@
                     </div>
                 </form>
             </div>
+
         </div>
     </div>
+
     <!-- Modal crear producto GENERAR UN MODAL DE ESTOS POR SECCION CON DATA TARGET DISTINTOS -->
     @foreach($secciones as $seccion)
         <!-- Modal Editar seccion -->
@@ -367,6 +380,7 @@
                     </form>
                 </div>
             </div>
+
         </div>
         @foreach($seccion['productos'] as $producto)
             <!-- Modal Editar producto -->
@@ -512,6 +526,7 @@
 
             <button class="btn" data-toggle="modal" data-target="#ModalEditarCarta"><i class="fas fa-cog"></i></button>
         </div>
+
         <div class="row">
             @if($carta->topNotes != null)
                 <div class="col-11 shadow-lg bg-white"
@@ -536,6 +551,7 @@
                     </button>
                 </div>
             @endif
+
         </div>
     </div>
     @foreach($secciones as $seccion)
@@ -545,6 +561,7 @@
                 <button class="btn" data-toggle="modal" data-target="#ModalEditarSeccion{{$seccion['id']}}"><i
                         class="fas fa-cog"></i></button>
             </div>
+
             @foreach($seccion['productos'] as $producto)
                 <div class="row">
                     <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7">
@@ -566,6 +583,7 @@
                             <h4 class="col-8"
                                 style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true)
                                     <span class="text-danger">(Agotado)</span> @endif</h4>
+
 
                         </div>
 
@@ -662,6 +680,7 @@
             <div class="text-brown" style="font-size:100px;">
                 +
             </div>
+
             <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
                 Nueva sección
             </div>
@@ -672,6 +691,7 @@
             @if($carta->bottomNotes != null)
                 <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px;">
                     {{$carta->bottomNotes}}
+
 
                 </div>
 
@@ -695,4 +715,5 @@
             @endif
         </div>
     </div>
+
 @endsection
