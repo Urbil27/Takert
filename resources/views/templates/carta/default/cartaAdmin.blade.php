@@ -201,6 +201,11 @@
                         <a href="/borrarCarta/{{$carta->id}}">
                             <button type="button" class="btn btn-danger">Eliminar carta</button>
                         </a>
+                        @if($carta->activado)
+                            <a href="/disable-menu/{{$carta->id}}"><button type="button" class="btn btn-danger">Ocultar carta</button></a>
+                        @else
+                            <a href="/enable-menu/{{$carta->id}}"><button type="button" class="btn btn-success">Publicar carta</button></a>
+                        @endif
 
                     </div>
                 </form>
