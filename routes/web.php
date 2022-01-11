@@ -28,14 +28,14 @@ Route::get('/registrar-establecimiento', function () {
 
 
 Route::group(['namespace' => 'Subscriptions'], function() {
-    Route::get('plans', 'SubscriptionController@index')->name('plans');
+    Route::get('plans', 'SubscriptionController@index')->name('plans')->middleware('NotSubscribed');
     Route::get('/payments', 'PaymentController@index')->name('payments');
     Route::post('/payments', 'PaymentController@store')->name('payments.store');
 });
 //Mostrar carta publica
 Route::post('/editarProducto',[App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
 Route::post('/crearEstablecimiento',[App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento')->middleware('verified');//mirar mas terde
-Route::get('/misEstablecimientos',[App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->name('misEstablecimientos')->middleware('verified')->middleware('BetaActive');
+Route::get('/misEstablecimientos',[App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->name('misEstablecimientos')->middleware('verified')->middleware('Subscribed');
 Route::get('/misEstablecimientos/{establecimientoId}/add-map',[App\Http\Controllers\EstablecimientoController::class, 'showMap'])->middleware("Propietario");
 Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'misCartas'])->middleware("Propietario")->middleware('verified')->middleware('BetaActive');
 Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show'])->middleware("Propietario")->middleware('verified')->middleware('BetaActive');
