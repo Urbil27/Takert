@@ -27,6 +27,6 @@ class PaymentController extends Controller
 
         $request->user()->newSubscription('default', $plan->stripe_id)->create($request->token);
 
-        return back();
+        return redirect(route('misEstablecimientos'));
     }
 }

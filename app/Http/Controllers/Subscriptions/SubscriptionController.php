@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Subscriptions;
 
 use App\Models\Plans;
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -15,15 +16,19 @@ class SubscriptionController extends Controller
 
         return view('subscriptions.plans', compact('plans'));
     }
-    public function cancelSubscription(Request $request){
+    public function checkAndCancelSubscription(Request $request){
         $user = Auth::user();
         $userPasswordHash = $user->password;
         $password = $request->password;
         if(Hash::check($password, $userPasswordHash)){
 
-            $user->subscription('default')->cancelNow();
+            $this->cancelSubscription($user);
 
         }
+    }
+    public function cancelSubscription(User $user){
+
+        $user->subscription('default')->cancelNow();
 
     }
 }

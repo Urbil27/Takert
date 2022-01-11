@@ -31,7 +31,7 @@ Route::group(['namespace' => 'Subscriptions'], function() {
     Route::get('plans', 'SubscriptionController@index')->name('plans')->middleware('NotSubscribed');
     Route::get('/payments', 'PaymentController@index')->name('payments');
     Route::post('/payments', 'PaymentController@store')->name('payments.store');
-    Route::post('/cancel-subscription', 'SubscriptionController@cancelSubscription')->name('cancelSubscription');
+    Route::post('/cancel-subscription', 'SubscriptionController@checkAndCancelSubscription')->name('cancelSubscription');
 });
 //Mostrar carta publica
 Route::post('/editarProducto',[App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
