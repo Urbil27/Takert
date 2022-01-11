@@ -1,5 +1,7 @@
 @extends('layouts.app')
-
+@section('navAttrb')
+    navbar-light bg-white mb-0 shadow-sm
+@endsection
 @section('content')
     <div class="container">
         <div class="row justify-content-center">
