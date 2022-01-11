@@ -25,6 +25,13 @@ Route::get('/registrar-establecimiento', function () {
     return view('registrarEstablecimiento');
 })->middleware('verified');
 
+
+
+Route::group(['namespace' => 'Subscriptions'], function() {
+    Route::get('plans', 'SubscriptionController@index')->name('plans');
+    Route::get('/payments', 'PaymentController@index')->name('payments');
+    Route::post('/payments', 'PaymentController@store')->name('payments.store');
+});
 //Mostrar carta publica
 Route::post('/editarProducto',[App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
 Route::post('/crearEstablecimiento',[App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento')->middleware('verified');//mirar mas terde
