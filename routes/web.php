@@ -32,6 +32,10 @@ Route::group(['namespace' => 'Subscriptions'], function () {
     Route::post('/payments', 'PaymentController@store')->name('payments.store')->middleware('NotSubscribed');
     Route::post('/cancel-subscription', 'SubscriptionController@checkAndCancelSubscription')->name('cancelSubscription')->middleware('Subscribed');
 });
+Route::get('/uns', function () {
+    return view('subscriptions/unsubscription');
+});
+
 //Mostrar carta publica
 Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
 Route::post('/crearEstablecimiento', [App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento')->middleware('verified');//mirar mas terde

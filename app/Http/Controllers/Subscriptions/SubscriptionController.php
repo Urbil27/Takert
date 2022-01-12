@@ -23,7 +23,7 @@ class SubscriptionController extends Controller
         if(Hash::check($password, $userPasswordHash)){
 
             $this->cancelSubscription($user);
-
+            return view('subscriptions.unsubscription');
         }
     }
     public function cancelSubscription(User $user){
