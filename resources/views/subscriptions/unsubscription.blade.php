@@ -16,8 +16,8 @@
         </div>
         <div class="row">
             <div class="mt-3 col-12 text-center">
-                <button class="btn btn-success">Volverme a suscribir</button>
-                <button class="btn btn-danger">Cerrar sesión</button>
+                <a href="<button class="btn btn-success">Volverme a suscribir</button>"></a>
+                <a href="/logout"><button class="btn btn-danger">Cerrar sesión</button></a>
             </div>
 
         </div>
