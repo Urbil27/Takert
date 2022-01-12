@@ -16,8 +16,16 @@
         </div>
         <div class="row">
             <div class="mt-3 col-12 text-center">
-                <a href="<button class="btn btn-success">Volverme a suscribir</button>"></a>
-                <a href="/logout"><button class="btn btn-danger">Cerrar sesión</button></a>
+                <a href="/plans"><button class="btn btn-success">Volverme a suscribir</button></a>
+                <a href="{{ route('logout') }}"
+                   onclick="event.preventDefault();
+                                                     document.getElementById('logout-form').submit();">
+                    <button class="btn btn-danger">Cerrar sesión</button>
+                </a>
+
+                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                    @csrf
+                </form>
             </div>
 
         </div>
