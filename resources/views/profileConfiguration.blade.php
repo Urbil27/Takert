@@ -62,6 +62,34 @@ navbar-light bg-white mb-0 shadow-sm
     </div>
   </div>
 </div>
+<!-- Modal -->
+<div class="modal fade" id="cancelSubscriptionModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form action="/cancel-subscription" method="post">
+                @csrf
+                <div class="modal-body container">
+                    <div class="row">
+                        <label for="">Contraseña de tu cuenta</label>
+                    </div>
+                    <div class="row">
+                        <input type="password" class="form-control col-12" name="password">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                    <button type="submit" class="btn btn-danger">Cancelar subscripción</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
 <div class="container">
     <div class="row">
         <h1>Configuración del usuario</h1>
@@ -81,6 +109,7 @@ navbar-light bg-white mb-0 shadow-sm
             </div>
 
             <form action="/change-user-name" id="userNameForm" method="post">
+
             @csrf
                 <div class="row">
                     <label for="name" >Nuevo nombre de usuaro</label>
@@ -89,7 +118,9 @@ navbar-light bg-white mb-0 shadow-sm
                     <input type="text" id="name" name="name" class="form-control" value="{{Auth::user()->name}}">
                 </div>
                 <div class="row">
+
                     <button type="button" onclick="validateUserName()" class="btn btn-goodYellow" style="margin-top: 20px;">Cambiar</button>
+
                 </div>
             </form>
             <div class="row" style="margin-top: 20px;">
@@ -132,10 +163,15 @@ navbar-light bg-white mb-0 shadow-sm
                     <button type="submit" class="btn btn-goodYellow" style="margin-top: 20px;">Cambiar</button>
                 </div>
             </form>
+            <div class="row" style="margin-top: 20px;">
+                <button class="btn btn-danger" data-toggle="modal" data-target="#cancelSubscriptionModal">Cancelar subscripción</button>
+            </div>
            <div class="row" style="margin-top: 20px;">
                 <button class="btn btn-danger" data-toggle="modal" data-target="#exampleModal">Eliminar cuenta</button>
            </div>
+
         </div>
+
     </div>
 </div>
 @endsection

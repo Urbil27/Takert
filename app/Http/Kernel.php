@@ -68,7 +68,10 @@ class Kernel extends HttpKernel
         'PropietarioProducto' => \App\Http\Middleware\PropietarioProducto::class,
         'PropietarioCarta' => \App\Http\Middleware\PropietarioCarta::class,
         'BetaActive' => \App\Http\Middleware\BetaActive::class,
+        'Subscribed' => \App\Http\Middleware\Subscribed::class,
+        'NotSubscribed' => \App\Http\Middleware\NotSubscribed::class,
         'MenuActivated' => \App\Http\Middleware\MenuActivated::class,
+
 
     ];
 }
