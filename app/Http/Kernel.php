@@ -70,6 +70,8 @@ class Kernel extends HttpKernel
         'BetaActive' => \App\Http\Middleware\BetaActive::class,
         'Subscribed' => \App\Http\Middleware\Subscribed::class,
         'NotSubscribed' => \App\Http\Middleware\NotSubscribed::class,
+        'MenuActivated' => \App\Http\Middleware\MenuActivated::class,
+
 
     ];
 }

@@ -31,7 +31,6 @@ class UserController extends Controller
         $user->name = $request->name;
         $user->save();
         return redirect("/profile-configuration");
-
     }
 
     public function updateEmail(Request $request)
@@ -48,7 +47,6 @@ class UserController extends Controller
         $oldPassword = $request->oldPassword;
         $newPassword = $request->newPassword;
         $userPasswordHash = Auth::user()->password;
-        $oldPasswordHash = Hash::make($oldPassword);
         $newPasswordHash = Hash::make($newPassword);
         if (Hash::check($oldPassword, $userPasswordHash)) {
             $user = Auth::user();
@@ -56,8 +54,9 @@ class UserController extends Controller
             $user->save();
             return redirect("/profile-configuration");
 
-        } else {
-            dd($oldPasswordHash);
+        }else{
+            return redirect("/profile-configuration");
+
         }
     }
 
@@ -66,28 +65,25 @@ class UserController extends Controller
         $user = Auth::user();
         $password = $request->password;
 
+
         $passwordHash = Hash::make($password);
         $userPasswordHash = $user->password;
 
         if (Hash::check($password, $userPasswordHash)) {
             $this->deleteAccount($user);
+
             return redirect("/goodbye");
         }
     }
 
-    public function deleteAccount(User $user)
-    {
 
-        if ($user->subscribed('default')) {
-            $user->subscription('default')->cancelNow();
-        }
-        $userId = $user->id;
-        $establishments = DB::table('establecimientos')->where('userId', $userId)->get();
+    public function deleteAccount($userId){
+        $user = DB::table('users')->where('id', $userId);
+        $establishments = DB::table('establecimientos')->where('userId',$userId)->get();
 
-        foreach ($establishments as $establishment) {
-            $this->deleteEstablishment($establishment->id);
-        }
-
+            foreach($establishments as $establishment){
+                $this->deleteEstablishment($establishment->id);
+            }
 
         $user->delete();
     }
@@ -95,8 +91,10 @@ class UserController extends Controller
     public function deleteEstablishment($establishmentId)
     {
         $establishment = Establecimiento::find($establishmentId);
+
         $cartas = DB::table('cartas')->where('establecimientoId', $establishmentId)->get();
         foreach ($cartas as $carta) {
+
             $this->borrarCarta($carta->id);
         }
         $establishment->delete();
@@ -115,7 +113,9 @@ class UserController extends Controller
             $this->borrarSeccion($seccion->id);
         }
         $carta->delete();
+
         return redirect("/misEstablecimientos/" . $establecimientoId);
+
 
     }
 

@@ -18,20 +18,17 @@ class Propietario
      * @return mixed
      */
     public function handle(Request $request, Closure $next)
-    {   
+    {
         if(Auth::guest()){
             abort(404);
         }
         else{
             $establecimiento = Establecimiento::find($request->establecimientoId);
-            if($establecimiento->userId == Auth::user()->id){
-                return $next($request);
+
+            if($establecimiento == null || $establecimiento->userId != Auth::user()->id) {
+                return abort(404);
             }
-            else{
-            abort(404);
-            }
-           
-            
+            return $next($request);
         }
     }
 }

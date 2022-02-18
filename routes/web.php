@@ -35,6 +35,7 @@ Route::group(['namespace' => 'Subscriptions'], function () {
 
 
 //Mostrar carta publica
+
 Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified');
 Route::post('/crearEstablecimiento', [App\Http\Controllers\EstablecimientoController::class, 'create'])->name('crearEstablecimiento')->middleware('verified');//mirar mas terde
 Route::get('/misEstablecimientos', [App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->name('misEstablecimientos')->middleware('verified')->middleware('Subscribed');
@@ -47,6 +48,11 @@ Route::post('/add-top-note', [App\Http\Controllers\CartaController::class, 'crea
 Route::post('/add-bottom-note', [App\Http\Controllers\CartaController::class, 'createBottomNote'])->middleware('verified')->middleware('Subscribed');
 Route::get('/delete-top-notes/{cartaId}', [App\Http\Controllers\CartaController::class, 'deleteTopNotes'])->middleware('verified')->middleware('Subscribed');
 Route::get('/delete-bottom-notes/{cartaId}', [App\Http\Controllers\CartaController::class, 'deleteBottomNotes'])->middleware('verified')->middleware('Subscribed');
+
+Route::get('/enable-menu/{menuId}',[App\Http\Controllers\CartaController::class, 'enableMenu'])->middleware('verified');
+Route::get('/disable-menu/{menuId}',[App\Http\Controllers\CartaController::class, 'disableMenu'])->middleware('verified');
+
+
 
 //Rutas de eliminación de objetos
 Route::get('/borrarProducto/{productoId}', [App\Http\Controllers\CartaController::class, 'borrarProductoPub'])->middleware("PropietarioProducto")->middleware('verified')->middleware('Subscribed');
@@ -65,8 +71,10 @@ Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'edita
 Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion'])->middleware("PropietarioSeccion")->middleware('verified')->middleware('Subscribed');
 Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto")->middleware('verified')->middleware('Subscribed');
 //Enlaces publicos
-Route::get('/establecimientos/{establecimientoId}', [App\Http\Controllers\CartaController::class, 'showCartasPublic']);
-Route::get('/establecimientos/{establecimientoId}/{cartaId}', [App\Http\Controllers\CartaController::class, 'showPublic']);
+
+Route::get('/establecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
+Route::get('/establecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic'])->middleware('MenuActivated');
+
 
 Route::post('/find', [App\Http\Controllers\FinderController::class, 'buscarRestaurante']);
 Route::post('/add-map', [App\Http\Controllers\EstablecimientoController::class, 'addMap'])->name("addMap");

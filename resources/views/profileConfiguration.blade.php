@@ -10,6 +10,31 @@ navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
 <!-- Modal -->
+<script>
+    function validateUserName() {
+        let userNameForm = document.getElementById('userNameForm');
+        let userName = document.getElementById('name').value.split(',');
+        let nameRegex = RegExp(/[A-z]{1,40}/g);
+        let validName = nameRegex.test(userName);
+        if (!validName) {
+            alert("Por favor introduce un nombre de usuario válido");
+            return;
+        }
+        userNameForm.submit();
+    }
+
+    function validateUserEmail() {
+        let userEmailForm = document.getElementById('userEmailForm');
+        let userEmail = document.getElementById('email').value.split(',');
+        let nameRegex = RegExp(/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,10})+$/g);
+        let validName = nameRegex.test(userEmail);
+        if (!validName) {
+            alert("Por favor introduce un email válido");
+            return;
+        }
+        userEmailForm.submit();
+    }
+</script>
 <div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
@@ -83,7 +108,8 @@ navbar-light bg-white mb-0 shadow-sm
                 </h4>
             </div>
 
-            <form action="/change-user-name" method="post">
+            <form action="/change-user-name" id="userNameForm" method="post">
+
             @csrf
                 <div class="row">
                     <label for="name" >Nuevo nombre de usuaro</label>
@@ -92,7 +118,9 @@ navbar-light bg-white mb-0 shadow-sm
                     <input type="text" id="name" name="name" class="form-control" value="{{Auth::user()->name}}">
                 </div>
                 <div class="row">
-                    <button type="submit" class="btn btn-goodYellow" style="margin-top: 20px;">Cambiar</button>
+
+                    <button type="button" onclick="validateUserName()" class="btn btn-goodYellow" style="margin-top: 20px;">Cambiar</button>
+
                 </div>
             </form>
             <div class="row" style="margin-top: 20px;">
@@ -100,16 +128,16 @@ navbar-light bg-white mb-0 shadow-sm
                         Cambiar correo electrónico
                     </h4>
             </div>
-            <form action="/change-user-email" method="post">
+            <form action="/change-user-email" id="userEmailForm" method="post">
                 @csrf
                 <div class="row">
                     <label for="">Nuevo correo electrónico</label>
                 </div>
                 <div class="row">
-                    <input type="email" name="email" class="form-control" value="{{Auth::user()->email}}">
+                    <input type="email" name="email" id="email" class="form-control" value="{{Auth::user()->email}}">
                 </div>
                 <div class="row">
-                    <button type="submit" class="btn btn-goodYellow" style="margin-top: 20px;">Cambiar</button>
+                    <button type="button" onclick="validateUserEmail()" class="btn btn-goodYellow" style="margin-top: 20px;">Cambiar</button>
                 </div>
             </form>
             <div class="row" style="margin-top: 20px;">
