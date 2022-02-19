@@ -95,4 +95,14 @@ Route::get('/profile-configuration', function () {
     return view('profileConfiguration');
 });
 
+////////////////////////////////// -- Rutas de admin -- //////////////////////////////////
+
+Route::get('/admin/console', [App\Http\Controllers\AdminController::class, 'showAdminConsole'])->middleware('IsAdmin');
+Route::get('/admin/console/edit-user', [App\Http\Controllers\AdminController::class, 'showUserEditor'])->middleware('IsAdmin');
+Route::get('/admin/console/ban-user', [App\Http\Controllers\AdminController::class, 'showUserBanTool'])->middleware('IsAdmin');
+Route::post('/admin/create-plan', [App\Http\Controllers\PlanController::class, 'create'])->middleware('IsAdmin');
+Route::post('/admin/delete-plan', [App\Http\Controllers\PlanController::class, 'delete'])->middleware('IsAdmin');
+Route::post('/admin/edit-plan', [App\Http\Controllers\PlanController::class, 'edit'])->middleware('IsAdmin');
+
+
 

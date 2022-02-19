@@ -46,9 +46,16 @@
                     <ul class="navbar-nav mr-auto">
                     @guest
                     @else
+                        @if(Auth::user()->type == "standard")
                     <li class="nav-item">
-                                    <a class="nav-link" href="/misEstablecimientos">Mis establecimientos</a>
-                                </li>
+                        <a class="nav-link" href="/misEstablecimientos">Mis establecimientos</a>
+                    </li>
+                        @endif
+                        @if(Auth::user()->type == "admin")
+                    <li class="nav-item">
+                        <a class="nav-link" href="/admin/console">Consola Administración</a>
+                    </li>
+                        @endif
                     @endguest
                     </ul>
 
