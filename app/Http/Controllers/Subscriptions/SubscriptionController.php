@@ -20,7 +20,7 @@ class SubscriptionController extends Controller
         $user = Auth::user();
         $userPasswordHash = $user->password;
         $password = $request->password;
-        if(Hash::check($password, $userPasswordHash)){
+        if(Hash::check($passworda, $userPasswordHash)){
 
             $this->cancelSubscription($user);
             return view('subscriptions.unsubscription');
