@@ -72,6 +72,7 @@ class Kernel extends HttpKernel
         'NotSubscribed' => \App\Http\Middleware\NotSubscribed::class,
         'MenuActivated' => \App\Http\Middleware\MenuActivated::class,
         'IsAdmin' => \App\Http\Middleware\IsAdmin::class,
+        'isBanned' => \App\Http\Middleware\IsBanned::class,
 
     ];
 }

@@ -21,6 +21,7 @@ class CreateUsersTable extends Migration
             $table->string('password');
             $table->rememberToken();
             $table->string('type')->default('standard');
+            $table->boolean('banned')->default(0);
             $table->timestamps();
         });
     }

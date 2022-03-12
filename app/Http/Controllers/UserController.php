@@ -25,6 +25,22 @@ class UserController extends Controller
         }
     }
 
+    public function edit(Request $request){
+
+    }
+
+    public function ban(Request $request){
+        $user = User::find($request->id);
+        $user->banned = true;
+        $user->save();
+        return redirect("/admin/console");
+    }
+    public function unban(Request $request){
+        $user = User::find($request->userId);
+        $user->banned = false;
+        $user->save();
+        return redirect("/admin/console");
+    }
     public function updateName(Request $request)
     {
         $user = Auth::user();

@@ -150,7 +150,7 @@ navbar-light bg-white mb-0 shadow-sm
         
           <tbody>
           @foreach($users as $user)
-              <tr>
+              <tr @if($user->banned == true) class="bg-danger " @endif >
               <th scope="row">{{$user->id}}</th>
               <td>{{$user->name}}</td>
               <td>{{$user->email}}</td>
@@ -159,14 +159,21 @@ navbar-light bg-white mb-0 shadow-sm
               <td>{{$user->pm_type}}</td>
               <td>{{$user->trial_ends_at}}</td>
               <td>
-                
+              @if($user->banned == false)
                 <form action="/admin/console/ban-user">
                   @csrf
                   <input type="hidden" name="userId" value="{{$user->id}}">
                   <button type="submit" data-target="#delete{{$user->id}}" class="btn"><i class="fa-solid fa-ban text-danger"></i></button>
 
                 </form>
+              @else
+              <form action="/admin/unban-user" method="post">
+                  @csrf
+                  <input type="hidden" name="userId" value="{{$user->id}}">
+                  <button type="submit" data-target="#delete{{$user->id}}" class="btn"><i class="fa-solid fa-check text-success"></i></button>
 
+                </form>
+              @endif
                 <form action="/admin/console/edit-user">
                   @csrf
                 <input type="hidden" name="userId" value="{{$user->id}}">
