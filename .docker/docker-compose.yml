@@ -1,0 +1,11 @@
+takert-db:
+  image: mysql
+  environment:
+    MYSQL_DATABASE: 'takert'
+    MYSQL_ROOT_PASSWORD: 'root'
+    MYSQL_USER: 'takert'
+    MYSQL_PASSWORD: 'takert'
+  ports:
+      - '8306:3306'
+  expose:
+      - '8306'
