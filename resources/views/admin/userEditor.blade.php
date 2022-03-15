@@ -34,7 +34,7 @@ navbar-light bg-white mb-0 shadow-sm
                     <input type="text" name="password" class="form-control">
                 </div>
                 <div class="row">
-                    <button type="submit" class="btn btn-goodYellow mt-3">Guardad</button>
+                    <button type="submit" class="btn btn-goodYellow mt-3">Guardar</button>
                 </div>
             </form>
         </div>

@@ -77,7 +77,9 @@ navbar-light bg-white mb-0 shadow-sm
 
       <a class="nav-link " id="v-pills-profile-tab" data-toggle="pill" href="#v-pills-profile" role="tab" aria-controls="v-pills-profile" aria-selected="false">Usuarios</a>
       <a class="nav-link " id="v-pills-messages-tab" data-toggle="pill" href="#v-pills-messages" role="tab" aria-controls="v-pills-messages" aria-selected="false">Establecimientos</a>
+      <a class="nav-link " id="v-pills-cartas-tab" data-toggle="pill" href="#v-pills-cartas" role="tab" aria-controls="v-pills-cartas" aria-selected="false">Cartas</a>
       <a class="nav-link " id="v-pills-settings-tab" data-toggle="pill" href="#v-pills-settings" role="tab" aria-controls="v-pills-settings" aria-selected="false">Ajustes generales</a>
+
     </div>
   </div>
   <div class="col-9">
@@ -188,8 +190,35 @@ navbar-light bg-white mb-0 shadow-sm
           </tbody>
         </table>
       </div>
-      <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">...</div>
+      <div class="tab-pane fade" id="v-pills-messages" role="tabpanel" aria-labelledby="v-pills-messages-tab">
+
+      <table class="table">
+  <thead class="thead-dark">
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">CIF</th>
+      <th scope="col">Teléfono</th>
+    </tr>
+  </thead>
+  <tbody>
+    @foreach($establishments as $establishment)
+    <tr>
+      <th scope="row">{{$establishment->id}}</th>
+      <td>{{$establishment->nombre}}</td>
+      <td>{{$establishment->cif}}</td>
+      <td>{{$establishment->telefono}}</td>
+    </tr>
+    @endforeach
+   
+  </tbody>
+</table>
+
+
+      </div>
+      <div class="tab-pane fade" id="v-pills-cartas" role="tabpanel" aria-labelledby="v-pills-cartas-tab">cartas</div>
       <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">...</div>
+      
     </div>
   </div>
 </div>

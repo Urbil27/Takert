@@ -5,12 +5,16 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Plans;
 use App\Models\User;
+use App\Models\Establecimiento;
+use App\Models\Carta;
 class AdminController extends Controller
 {
     public function showAdminConsole(){
         $plans = Plans::all();
         $users = User::all();
-        return view('admin.console')->with('plans', $plans)->with('users', $users);
+        $establishments = Establecimiento::all();
+        $menus = Carta::all();
+        return view('admin.console')->with('plans', $plans)->with('users', $users)->with('establishments', $establishments);
     } 
 
     public function showUserEditor(Request $request){
