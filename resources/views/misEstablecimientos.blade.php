@@ -1,15 +1,21 @@
 @extends('layouts.app')
+
 @section('imports')
+    @push('head')
+        <script src="{{ asset('js/utils/validation_utils.js')}}">
+        </script>
+        <script src="{{ asset('js/utils/object_utils.js')}}">
+        </script>
+        <script src="{{ asset('js/utils/bootstrap_utils.js')}}">
+        </script>
+    @endpush
     <script src="https://cdn.jsdelivr.net/npm/pselect.js@4.0.1/dist/pselect.min.js">
     </script>
     <script>
+
         var errorText = '';
         var validName, validNumber, validPhone, validCif, validAddress, validCityAndProvince;
         var validForm = false;
-
-        function validateSelect (selectItem) {
-            return parseInt(selectItem.value) !== -1;
-        }
 
         function isValidCif() {
             let cif = document.getElementById("cif").value;
@@ -62,51 +68,70 @@
                 return letters[digit] === control;
             }
             validCif = String(digit) === control || letters[digit] === control;
-            if(!validCif) {
-                errorText += 'Introduce un cif válido \n';
-            }
             return validCif;
         }
 
         function checkCif() {
-            var cifs = document.getElementById('cif').value.split(',');
+            var cifs = getFormElementSplitValue('cif');
+            let cifValue = getFormElementValue('cif');
+            let cifFormElement = document.getElementById('cif');
 
+            if (validateDNI(cifValue)) {
+                turnValid(cifFormElement);
+                return true;
+            }
             for (var i = 0; i < cifs.length; ++i) {
                 if (isValidCif(cifs[i].trim())) {
+                    turnValid(cifFormElement);
                     return true;
                 } else {
-                    errorText += 'Introduce un código cif válido \n';
+                    turnInvalid(cifFormElement);
                     return false;
                 }
             }
         }
 
-        function validatePhone() {
-            let phoneNumber = document.getElementById('telefono').value.split(',');
-            let phoneRegex = RegExp(/\d{9}/g);
-            let validPhone = phoneRegex.test(phoneNumber);
-            if(!validPhone) {
-                errorText += 'por favor, introduce un teléfono válido \n';
+
+        function checkPhone() {
+            let phoneNumber = getFormElementValue('telefono');
+            let phoneElement = document.getElementById('telefono');
+            let validPhone = validatePhone(phoneNumber);
+
+            if (!validPhone) {
+                turnInvalid(phoneElement);
+            }
+            if (validPhone) {
+                turnValid(phoneElement)
             }
             return validPhone;
         }
 
-        function validateName() {
-            let name = document.getElementById('nombre').value.split(',');
-            let nameRegex = RegExp(/[A-z]{1,40}/g);
-            let validName = nameRegex.test(name);
-            if(!validName) {
-                errorText += 'por favor, introduce un nombre válido \n';
+        function checkName() {
+            let name = getFormElementSplitValue('nombre');
+            let nameElement = document.getElementById('nombre')
+            let validName = validateCommonText(name);
+            if (!validName) {
+                nameElement.classList.add('is-invalid');
+            }
+            if (validName) {
+                nameElement.classList.add('is-valid');
             }
             return validName;
         }
 
-        function validateAddress() {
-            let address = document.getElementById('direccion').value.split(',');
-            let addressRegex = RegExp(/[A-z]{1,150}/g);
-            let validAddress = addressRegex.test(address);
-            if(!validAddress) {
-                errorText += 'por favor, introduce una dirección válida \n';
+        function checkAddress() {
+            let addressElement = document.getElementById('direccion');
+            let addressFormValue = getFormElementValue('direccion');
+            if (isEmptyString(addressFormValue)) {
+                turnInvalid(addressElement);
+                return false;
+            }
+            let validAddress = validateAddress(addressFormValue);
+            if (!validAddress) {
+                turnInvalid(addressElement);
+            }
+            if (validAddress) {
+                turnValid(addressElement);
             }
             return validAddress;
         }
@@ -116,21 +141,18 @@
             let province = document.getElementById('ps-prov');
             let validCity = validateSelect(city);
             let validProvince = validateSelect(province);
-            if(validCity === false || validProvince === false){
-                errorText += 'Por favor, escoge una provincia y una ciudad \n';
+            if (validCity === false || validProvince === false) {
+                return false
             }
             return validCity && validProvince;
         }
 
-        function validar() {
-            if(errorText !== ''){
-                errorText = '';
-            }
+        function validateForm() {
 
-            validName = validateName();
-            validPhone = validatePhone();
+            validName = checkName();
+            validPhone = checkPhone();
             validCif = checkCif();
-            validAddress = validateAddress();
+            validAddress = checkAddress();
             validCityAndProvince = validateCityAndProvince();
 
             validForm =
@@ -141,7 +163,6 @@
                 validCityAndProvince;
 
             if (!validForm) {
-                alert(errorText);
                 return;
             }
             let formulario = document.getElementById("formulario");
@@ -166,26 +187,31 @@
                             <span aria-hidden="true">&times;</span>
                         </button>
                     </div>
-                    <form action="{{route('crearEstablecimiento')}}" id="formulario" method="post">
+
+                    <form action="{{route('crearEstablecimiento')}}" class="needs-validation" id="formulario"
+                          method="post" novalidate>
                         @csrf
                         <div class="modal-body container">
                             <div class="form-group row">
-                                <label for="nombre" class="col-md-4 col-form-label text-md-right">Nombre del
+                                <label for="nombre" class="col-md-4 col-form-label form-label text-md-right">Nombre del
                                     establecimiento</label>
                                 <div class="col-md-6">
-                                    <input id="nombre" type="text" name="name" class="form-control">
+                                    <input id="nombre" type="text" name="name" class="form-control" required>
+                                    <div class="invalid-feedback">Por favor introduce un nombre válido (Por ejemplo 'Juan')</div>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="telefono" class="col-md-4 col-form-label text-md-right">Teléfono</label>
                                 <div class="col-md-6">
                                     <input id="telefono" type="text" name="telefono" class="form-control">
+                                    <div class="invalid-feedback">Por favor introduce un teléfono válido</div>
                                 </div>
                             </div>
                             <div class="form-group row">
-                                <label for="cif" class="col-md-4 col-form-label text-md-right">CIF</label>
+                                <label for="cif" class="col-md-4 col-form-label text-md-right">CIF/NIE</label>
                                 <div class="col-md-6">
                                     <input id="cif" type="text" name="cif" class="form-control">
+                                    <div class="invalid-feedback">Por favor CIF o un NIE válido</div>
                                 </div>
                             </div>
 
@@ -193,12 +219,13 @@
                                 <label for="nombre" class="col-md-4 col-form-label text-md-right">Calle y número</label>
                                 <div class="col-md-6">
                                     <input id="direccion" type="text" name="direccion" class="form-control">
+                                    <div class="invalid-feedback">Por favor introduce una dirección válida</div>
                                 </div>
                             </div>
                             <div class="form-group row">
                                 <label for="nombre" class="col-md-4 col-form-label text-md-right">Provincia</label>
                                 <div class="col-md-6">
-                                    <select name="provincia" id="ps-prov" class="form-control"></select>
+                                    <select name="provincia" id="ps-prov" class="form-control  form-select"></select>
                                 </div>
                             </div>
                             <div class="form-group row">
@@ -217,7 +244,8 @@
                         <div class="modal-footer">
                             <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar
                             </button>
-                            <button type="button" onclick="validar()" class="btn btn-goodYellow">Crear carta</button>
+                            <button type="button" onclick="validateForm()" class="btn btn-goodYellow">Crear carta
+                            </button>
                         </div>
                     </form>
                 </div>
