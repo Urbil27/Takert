@@ -27,4 +27,10 @@ class AdminController extends Controller
         return view('admin.userBanTool')->with('user',$user);
 
     }
+    public function showGiftTool(Request $request){
+        $user = User::find($request->userId);
+        return view('admin.giftTool')->with('user',$user);
+
+    }
+    
 }

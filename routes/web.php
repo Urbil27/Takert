@@ -104,11 +104,16 @@ Route::get('/profile-configuration', function () {
 Route::get('/admin/console', [App\Http\Controllers\AdminController::class, 'showAdminConsole'])->middleware('IsAdmin');
 Route::get('/admin/console/edit-user', [App\Http\Controllers\AdminController::class, 'showUserEditor'])->middleware('IsAdmin');
 Route::get('/admin/console/ban-user', [App\Http\Controllers\AdminController::class, 'showUserBanTool'])->middleware('IsAdmin');
+Route::get('/admin/console/gift', [App\Http\Controllers\AdminController::class, 'showGiftTool'])->middleware('IsAdmin');
+Route::get('/admin/console/establecimiento/{establecimientoId}', [App\Http\Controllers\CartaController::class, 'misCartas']);
+Route::get('/admin/console/establecimiento/{establecimientoId}/{cartaId}', [App\Http\Controllers\CartaController::class, 'show']);
 Route::post('/admin/create-plan', [App\Http\Controllers\PlanController::class, 'create'])->middleware('IsAdmin');
 Route::post('/admin/delete-plan', [App\Http\Controllers\PlanController::class, 'delete'])->middleware('IsAdmin');
 Route::post('/admin/edit-plan', [App\Http\Controllers\PlanController::class, 'edit'])->middleware('IsAdmin');
 Route::post('/admin/ban-user', [App\Http\Controllers\UserController::class, 'ban'])->middleware('IsAdmin');
 Route::post('/admin/unban-user', [App\Http\Controllers\UserController::class, 'unban'])->middleware('IsAdmin');
 Route::post('/admin/edit-user', [App\Http\Controllers\UserController::class, 'edit'])->middleware('IsAdmin');
+Route::post('/admin/gift', [App\Http\Controllers\UserController::class, 'gift'])->middleware('IsAdmin');
+
 
 

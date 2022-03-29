@@ -25,6 +25,12 @@ class UserController extends Controller
         }
     }
 
+    public function gift(Request $request){
+        $user = User::find($request->id);
+        $user->trial_ends_at = $request->trialEnding;
+        $user->save();
+        return redirect("/admin/console");
+    }
     public function edit(Request $request){
         $user = User::find($request->id);
         $user->name = $request->name;

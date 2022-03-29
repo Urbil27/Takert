@@ -18,7 +18,11 @@ class Subscribed
     public function handle(Request $request, Closure $next)
     {
         $user = Auth::user();
+        $date = date("Y-m-d");
         if ($user->subscribed('default')) {
+            return $next($request);
+        }
+        else if($user->trial_ends_at>$date){
             return $next($request);
         }
         return redirect(route('plans'));

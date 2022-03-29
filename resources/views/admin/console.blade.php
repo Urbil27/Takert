@@ -76,9 +76,7 @@ navbar-light bg-white mb-0 shadow-sm
       <a class="nav-link active " id="v-pills-home-tab" data-toggle="pill" href="#v-pills-home" role="tab" aria-controls="v-pills-home" aria-selected="true">Planes de suscripción @if(!count($plans)>0)<i class="fa-solid fa-triangle-exclamation mr-4 text-danger"></i>@endif</a>
 
       <a class="nav-link " id="v-pills-profile-tab" data-toggle="pill" href="#v-pills-profile" role="tab" aria-controls="v-pills-profile" aria-selected="false">Usuarios</a>
-      <a class="nav-link " id="v-pills-messages-tab" data-toggle="pill" href="#v-pills-messages" role="tab" aria-controls="v-pills-messages" aria-selected="false">Establecimientos</a>
-      <a class="nav-link " id="v-pills-cartas-tab" data-toggle="pill" href="#v-pills-cartas" role="tab" aria-controls="v-pills-cartas" aria-selected="false">Cartas</a>
-      <a class="nav-link " id="v-pills-settings-tab" data-toggle="pill" href="#v-pills-settings" role="tab" aria-controls="v-pills-settings" aria-selected="false">Ajustes generales</a>
+      <a class="nav-link " id="v-pills-messages-tab" data-toggle="pill" href="#v-pills-messages" role="tab" aria-controls="v-pills-messages" aria-selected="false">Establecimientos</a>      <a class="nav-link " id="v-pills-settings-tab" data-toggle="pill" href="#v-pills-settings" role="tab" aria-controls="v-pills-settings" aria-selected="false">Ajustes generales</a>
 
     </div>
   </div>
@@ -178,9 +176,13 @@ navbar-light bg-white mb-0 shadow-sm
               @endif
                 <form action="/admin/console/edit-user">
                   @csrf
-                <input type="hidden" name="userId" value="{{$user->id}}">
-                <button type="submit" data-target="#edit{{$user->id}}" class="btn"><i class="fa-solid fa-pen"></i></button>
+                  <input type="hidden" name="userId" value="{{$user->id}}">
+                  <button type="submit" data-target="#edit{{$user->id}}" class="btn"><i class="fa-solid fa-pen"></i></button>
 
+                </form>
+                <form action="/admin/console/gift">
+                  <input type="hidden" name="userId" value="{{$user->id}}">
+                  <button type="submit" class="btn"><i class="fa-solid fa-gift"></i></button>
                 </form>
                   
               </td>
@@ -216,12 +218,10 @@ navbar-light bg-white mb-0 shadow-sm
 
 
       </div>
-      <div class="tab-pane fade" id="v-pills-cartas" role="tabpanel" aria-labelledby="v-pills-cartas-tab">cartas</div>
       <div class="tab-pane fade" id="v-pills-settings" role="tabpanel" aria-labelledby="v-pills-settings-tab">...</div>
       
     </div>
   </div>
 </div>
 </div>
-
 @endsection
