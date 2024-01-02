@@ -29,12 +29,7 @@ navbar-light bg-white mb-0 shadow-sm
   if(!check){
     alert("Por favor acepta los terminos y condiciones");
   }
-  var response = grecaptcha.getResponse();
 
-    if(response.length == 0){
-        alert("captcha mal");
-        return;
-    }
   this.submit();
 }
 </script>
