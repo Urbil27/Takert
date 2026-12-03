@@ -21,7 +21,7 @@
     <div id="app">
         <nav class="navbar navbar-expand-lg app-navbar">
             <div class="container">
-                <a class="navbar-brand" href="@guest {{ url('/') }} @else {{ url('/misEstablecimientos') }} @endguest">
+                <a class="navbar-brand" href="@guest {{ url('/') }} @else {{ url('/my-establishments') }} @endguest">
                     <img class="brand-mark" src="{{ asset('img/takert-mark.svg') }}" alt="">
                     <span>{{ config('app.name') }}</span>
                 </a>
@@ -35,7 +35,7 @@
                     @guest
                     @else
                     <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('misEstablecimientos') }}">Mi establecimiento</a>
+                                    <a class="nav-link" href="{{ route('myEstablishments') }}">{{ __('My establishment') }}</a>
                                 </li>
                     @endguest
                     </ul>
@@ -46,13 +46,13 @@
                         @guest
                             @if (Route::has('login'))
                                 <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">Iniciar sesión</a>
+                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Log in') }}</a>
                                 </li>
                             @endif
 
                             @if (Route::has('register'))
                                 <li class="nav-item">
-                                    <a class="nav-link nav-cta" href="{{ route('register') }}">Crear cuenta</a>
+                                    <a class="nav-link nav-cta" href="{{ route('register') }}">{{ __('Create account') }}</a>
                                 </li>
                             @endif
                         @else
@@ -63,12 +63,12 @@
 
                                 <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
                                     <a class="dropdown-item" href="/profile-configuration">
-                                        Configuración de la cuenta
+                                        {{ __('Account settings') }}
                                     </a>
                                     <a class="dropdown-item" href="{{ route('logout') }}"
                                        onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();">
-                                        Cerrar sesión
+                                        {{ __('Log out') }}
                                     </a>
                                    
 
@@ -90,11 +90,11 @@
     <footer class="app-footer">
         <div class="container">
             <div class="app-footer-content d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2">
-                <a class="footer-brand" href="{{ url('/') }}" aria-label="{{ config('app.name') }} - inicio">
+                <a class="footer-brand" href="{{ url('/') }}" aria-label="{{ config('app.name') }} - {{ __('home') }}">
                     <img class="brand-mark" src="{{ asset('img/takert-mark.svg') }}" alt="">
                     <span>{{ config('app.name') }}</span>
                 </a>
-                <p>Aplicación para gestionar y publicar cartas digitales.</p>
+                <p>{{ __('An app to manage and publish digital menus.') }}</p>
             </div>
             <div class="app-footer-bottom">
                 <span>© {{ date('Y') }} {{ config('app.name') }}</span>

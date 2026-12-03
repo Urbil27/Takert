@@ -22,7 +22,7 @@ class BetaActive
         }
         else{
             
-            return redirect('/como-contratar');
+            return redirect('/how-to-hire');
         }
     }
 }

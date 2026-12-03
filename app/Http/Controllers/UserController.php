@@ -6,10 +6,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\DB;
-use App\Models\Carta;
-use App\Models\Seccion;
-use App\Models\Producto;
-use App\Models\Establecimiento;
+use App\Models\Menu;
+use App\Models\Section;
+use App\Models\Product;
+use App\Models\Establishment;
 
 class UserController extends Controller
 {
@@ -18,7 +18,7 @@ class UserController extends Controller
             abort(404);
         }
         else{
-            return view('profileConfigurator');
+            return view('profileConfiguration');
 
         }
     }
@@ -64,7 +64,7 @@ class UserController extends Controller
 
     public function deleteAccount($userId){
         $user = DB::table('users')->where('id', $userId);
-        $establishments = DB::table('establecimientos')->where('userId',$userId)->get();
+        $establishments = DB::table('establishments')->where('user_id',$userId)->get();
 
             foreach($establishments as $establishment){
                 $this->deleteEstablishment($establishment->id);
@@ -74,40 +74,40 @@ class UserController extends Controller
         $user->delete();
     }
     public function deleteEstablishment($establishmentId){
-        $establishment = Establecimiento::find($establishmentId);
-        $cartas = DB::table('cartas')->where('establecimientoId',$establishmentId)->get();
-        foreach($cartas as $carta){
-            $this->borrarCarta($carta->id);
+        $establishment = Establishment::find($establishmentId);
+        $menus = DB::table('menus')->where('establishment_id',$establishmentId)->get();
+        foreach($menus as $menu){
+            $this->deleteMenu($menu->id);
         }
         $establishment->delete();
     }
-    public function borrarCarta($cartaId){
-        $carta = Carta::find($cartaId);
-        $establecimientoId = $carta->establecimientoId;
-        $seccionesCarta = DB::table('secciones')->where('cartaId', $cartaId)->get();
-        foreach($seccionesCarta as $seccion){
-            $productosSeccion = DB::table('productos')->where('seccionId', $seccion->id)->get();
-            foreach($productosSeccion as $producto){
-                $this->borrarProducto($producto->id);
+    public function deleteMenu($menuId){
+        $menu = Menu::find($menuId);
+        $establishmentId = $menu->establishment_id;
+        $menuSections = DB::table('sections')->where('menu_id', $menuId)->get();
+        foreach($menuSections as $section){
+            $sectionProducts = DB::table('products')->where('section_id', $section->id)->get();
+            foreach($sectionProducts as $product){
+                $this->deleteProductRecord($product->id);
             }
-            $this->borrarSeccion($seccion->id);
+            $this->deleteSectionRecord($section->id);
         }
-        $carta->delete();
-        return redirect("/misEstablecimientos/".$establecimientoId);
+        $menu->delete();
+        return redirect("/my-establishments/".$establishmentId);
 
     }
-    public function borrarSeccion($seccionId){
-        $seccion = Seccion::find($seccionId);
-        $productosSeccion = DB::table('productos')->where('seccionId', $seccionId)->get();
-        foreach($productosSeccion as $producto){
-            $this->borrarProducto($producto->id);
+    public function deleteSectionRecord($sectionId){
+        $section = Section::find($sectionId);
+        $sectionProducts = DB::table('products')->where('section_id', $sectionId)->get();
+        foreach($sectionProducts as $product){
+            $this->deleteProductRecord($product->id);
         }
-        $seccion->delete();
+        $section->delete();
     }
-    public function borrarProducto($productoId){
-        $producto = Producto::find($productoId);
-        $fotoproducto = $producto->imagen;
-       Storage::disk('public')->delete($fotoproducto);
-        $producto->delete();
+    public function deleteProductRecord($productId){
+        $product = Product::find($productId);
+        $productPhoto = $product->image;
+       Storage::disk('public')->delete($productPhoto);
+        $product->delete();
     }
 }

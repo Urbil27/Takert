@@ -34,6 +34,7 @@ class Kernel extends HttpKernel
             \App\Http\Middleware\EncryptCookies::class,
             \Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse::class,
             \Illuminate\Session\Middleware\StartSession::class,
+            \App\Http\Middleware\SetLocale::class,
             // \Illuminate\Session\Middleware\AuthenticateSession::class,
             \Illuminate\View\Middleware\ShareErrorsFromSession::class,
             \App\Http\Middleware\VerifyCsrfToken::class,
@@ -63,12 +64,12 @@ class Kernel extends HttpKernel
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'Propietario' => \App\Http\Middleware\Propietario::class,
-        'PropietarioSeccion' => \App\Http\Middleware\PropietarioSeccion::class,
-        'PropietarioProducto' => \App\Http\Middleware\PropietarioProducto::class,
-        'PropietarioCarta' => \App\Http\Middleware\PropietarioCarta::class,
+        'Owner' => \App\Http\Middleware\Owner::class,
+        'OwnerSection' => \App\Http\Middleware\OwnerSection::class,
+        'OwnerProduct' => \App\Http\Middleware\OwnerProduct::class,
+        'OwnerMenu' => \App\Http\Middleware\OwnerMenu::class,
         'BetaActive' => \App\Http\Middleware\BetaActive::class,
-        'MenuActivated' => \App\Http\Middleware\MenuActivated::class,
+        'MenuActive' => \App\Http\Middleware\MenuActive::class,
 
     ];
 }

@@ -4,7 +4,7 @@ namespace App\Providers;
 use Illuminate\Support\Facades\Schema;
 
 use Illuminate\Support\ServiceProvider;
-use App\Models\Establecimiento;
+use App\Models\Establishment;
 
 
 class AppServiceProvider extends ServiceProvider

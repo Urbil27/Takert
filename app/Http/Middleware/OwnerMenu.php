@@ -4,10 +4,10 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use App\Models\Carta;
-use App\Models\Establecimiento;
+use App\Models\Menu;
+use App\Models\Establishment;
 use Illuminate\Support\Facades\Auth;
-class PropietarioCarta
+class OwnerMenu
 {
     /**
      * Handle an incoming request.
@@ -18,9 +18,9 @@ class PropietarioCarta
      */
     public function handle(Request $request, Closure $next)
     {
-        $carta = Carta::find($request->cartaId);
-        $establecimiento = Establecimiento::find($carta->establecimientoId);
-        if($establecimiento->userId == Auth::user()->id){
+        $menu = Menu::find($request->menu_id);
+        $establishment = Establishment::find($menu->establishment_id);
+        if($establishment->user_id == Auth::user()->id){
             return $next($request);
         }
         else{

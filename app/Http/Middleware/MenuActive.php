@@ -4,8 +4,8 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use App\Models\Carta;
-class MenuActivated
+use App\Models\Menu;
+class MenuActive
 {
     /**
      * Handle an incoming request.
@@ -17,8 +17,8 @@ class MenuActivated
     public function handle(Request $request, Closure $next)
     {
        // dd($request);
-        $menu = Carta::find($request->cartaId);
-        if($menu->activado){
+        $menu = Menu::find($request->menu_id);
+        if($menu->is_active){
             return $next($request);
 
         }

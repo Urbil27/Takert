@@ -39,7 +39,7 @@ class User extends Authenticatable
     protected $casts = [
         'email_verified_at' => 'datetime',
     ];
-    public function establecimiento(){
-        return $this->hasOne(Establecimiento::class, 'userId');
+    public function establishment(){
+        return $this->hasOne(Establishment::class, 'user_id');
     }
 }

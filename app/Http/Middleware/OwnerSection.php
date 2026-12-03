@@ -4,12 +4,11 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use App\Models\Seccion;
-use App\Models\Producto;
-use App\Models\Carta;
-use App\Models\Establecimiento;
+use App\Models\Section;
+use App\Models\Menu;
+use App\Models\Establishment;
 use Illuminate\Support\Facades\Auth;
-class PropietarioProducto
+class OwnerSection
 {
     /**
      * Handle an incoming request.
@@ -20,11 +19,10 @@ class PropietarioProducto
      */
     public function handle(Request $request, Closure $next)
     {
-        $producto = Producto::find($request->productoId);
-        $seccion = Seccion::find($producto->seccionId);
-        $carta = Carta::find($seccion->cartaId);
-        $establecimiento = Establecimiento::find($carta->establecimientoId);
-        if($establecimiento->userId == Auth::user()->id){
+        $section = Section::find($request->section_id);
+        $menu = Menu::find($section->menu_id);
+        $establishment = Establishment::find($menu->establishment_id);
+        if($establishment->user_id == Auth::user()->id){
             return $next($request);
         }
         else{

@@ -19,66 +19,63 @@ Route::get('/', function () {
 });
 
 Auth::routes();
-Route::post('/crearCarta', [App\Http\Controllers\CartaController::class, 'create'])->middleware("Propietario")->name('crearCarta');
+Route::post('/create-menu', [App\Http\Controllers\MenuController::class, 'create'])->middleware("Owner")->name('createMenu');
 
-Route::get('/registrar-establecimiento', function () {
-    return redirect()->route('misEstablecimientos');
+Route::get('/register-establishment', function () {
+    return redirect()->route('myEstablishments');
 })->middleware('auth');
 
 //Mostrar carta publica
-Route::get('/enable-menu/{menuId}',[App\Http\Controllers\CartaController::class, 'enableMenu']);
-Route::get('/disable-menu/{menuId}',[App\Http\Controllers\CartaController::class, 'disableMenu']);
+Route::get('/enable-menu/{menu_id}',[App\Http\Controllers\MenuController::class, 'enableMenu']);
+Route::get('/disable-menu/{menu_id}',[App\Http\Controllers\MenuController::class, 'disableMenu']);
 
-Route::post('/editarProducto',[App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto");
-Route::post('/crearEstablecimiento',[App\Http\Controllers\EstablecimientoController::class, 'create'])->middleware('auth')->name('crearEstablecimiento');
-Route::get('/misEstablecimientos',[App\Http\Controllers\EstablecimientoController::class, 'misEstablecimientos'])->middleware('auth')->name('misEstablecimientos');
-Route::get('/misEstablecimientos/{establecimientoId}/add-map',[App\Http\Controllers\EstablecimientoController::class, 'showMap'])->middleware("Propietario");
-Route::get('/misEstablecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'misCartas'])->middleware("Propietario");
-Route::get('/misEstablecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'show'])->middleware("Propietario");
-Route::post('/crearSeccion',[App\Http\Controllers\CartaController::class, 'crearSeccion'])->middleware("PropietarioCarta");
-Route::post('/crearProducto',[App\Http\Controllers\CartaController::class, 'crearProducto'])->middleware("PropietarioSeccion");
-Route::post('/add-top-note',[App\Http\Controllers\CartaController::class, 'createTopNote']);
-Route::post('/add-bottom-note',[App\Http\Controllers\CartaController::class, 'createBottomNote']);
-Route::get('/delete-top-notes/{cartaId}',[App\Http\Controllers\CartaController::class, 'deleteTopNotes']);
-Route::get('/delete-bottom-notes/{cartaId}',[App\Http\Controllers\CartaController::class, 'deleteBottomNotes']);
+Route::post('/edit-product',[App\Http\Controllers\MenuController::class, 'editProduct'])->middleware("OwnerProduct");
+Route::post('/create-establishment',[App\Http\Controllers\EstablishmentController::class, 'create'])->middleware('auth')->name('createEstablishment');
+Route::get('/my-establishments',[App\Http\Controllers\EstablishmentController::class, 'myEstablishments'])->middleware('auth')->name('myEstablishments');
+Route::get('/my-establishments/{establishment_id}/add-map',[App\Http\Controllers\EstablishmentController::class, 'showMap'])->middleware("Owner");
+Route::get('/my-establishments/{establishment_id}',[App\Http\Controllers\MenuController::class, 'myMenus'])->middleware("Owner");
+Route::get('/my-establishments/{establishment_id}/{menu_id}',[App\Http\Controllers\MenuController::class, 'show'])->middleware("Owner");
+Route::post('/create-section',[App\Http\Controllers\MenuController::class, 'createSection'])->middleware("OwnerMenu");
+Route::post('/create-product',[App\Http\Controllers\MenuController::class, 'createProduct'])->middleware("OwnerSection");
+Route::post('/add-top-note',[App\Http\Controllers\MenuController::class, 'createTopNote']);
+Route::post('/add-bottom-note',[App\Http\Controllers\MenuController::class, 'createBottomNote']);
+Route::get('/delete-top-notes/{menu_id}',[App\Http\Controllers\MenuController::class, 'deleteTopNotes']);
+Route::get('/delete-bottom-notes/{menu_id}',[App\Http\Controllers\MenuController::class, 'deleteBottomNotes']);
 
 //Rutas de eliminación de objetos
-Route::get('/borrarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'borrarProductoPub'])->middleware("PropietarioProducto");
-Route::get('/borrarSeccion/{seccionId}',[App\Http\Controllers\CartaController::class, 'borrarSeccionPub'])->middleware("PropietarioSeccion");
-Route::get('/borrarCarta/{cartaId}',[App\Http\Controllers\CartaController::class, 'borrarCarta'])->middleware("PropietarioCarta");
+Route::get('/delete-product/{product_id}',[App\Http\Controllers\MenuController::class, 'deleteProduct'])->middleware("OwnerProduct");
+Route::get('/delete-section/{section_id}',[App\Http\Controllers\MenuController::class, 'deleteSection'])->middleware("OwnerSection");
+Route::get('/delete-menu/{menu_id}',[App\Http\Controllers\MenuController::class, 'deleteMenu'])->middleware("OwnerMenu");
 //Rutas de desactivacion de objetos
-Route::get('/ocultar/{productoId}',[App\Http\Controllers\CartaController::class, 'ocultar'])->middleware("PropietarioProducto");
-Route::get('/publicarProducto/{productoId}',[App\Http\Controllers\CartaController::class, 'publicarProducto'])->middleware("PropietarioProducto");
+Route::get('/hide/{product_id}',[App\Http\Controllers\MenuController::class, 'hide'])->middleware("OwnerProduct");
+Route::get('/publish-product/{product_id}',[App\Http\Controllers\MenuController::class, 'publishProduct'])->middleware("OwnerProduct");
 
 //Ruta de agotado y stock de productos
-Route::get('/agotado/{productoId}',[App\Http\Controllers\CartaController::class, 'marcarAgotado'])->middleware("PropietarioProducto");
-Route::get('/enStock/{productoId}',[App\Http\Controllers\CartaController::class, 'marcarEnStock'])->middleware("PropietarioProducto");
+Route::get('/sold-out/{product_id}',[App\Http\Controllers\MenuController::class, 'markSoldOut'])->middleware("OwnerProduct");
+Route::get('/in-stock/{product_id}',[App\Http\Controllers\MenuController::class, 'markInStock'])->middleware("OwnerProduct");
 
 //Rutas de edición de objetos
-Route::post('/editarCarta', [App\Http\Controllers\CartaController::class, 'editarCarta'])->middleware("PropietarioCarta");
-Route::post('/editarSeccion', [App\Http\Controllers\CartaController::class, 'editarSeccion'])->middleware("PropietarioSeccion");
-Route::post('/editarProducto', [App\Http\Controllers\CartaController::class, 'editarProducto'])->middleware("PropietarioProducto");
+Route::post('/edit-menu', [App\Http\Controllers\MenuController::class, 'editMenu'])->middleware("OwnerMenu");
+Route::post('/edit-section', [App\Http\Controllers\MenuController::class, 'editSection'])->middleware("OwnerSection");
+Route::post('/edit-product', [App\Http\Controllers\MenuController::class, 'editProduct'])->middleware("OwnerProduct");
 //Enlaces publicos
-Route::get('/establecimientos/{establecimientoId}',[App\Http\Controllers\CartaController::class, 'showCartasPublic']);
-Route::get('/establecimientos/{establecimientoId}/{cartaId}',[App\Http\Controllers\CartaController::class, 'showPublic'])->middleware('MenuActivated');
+Route::get('/establishments/{establishment_id}',[App\Http\Controllers\MenuController::class, 'showPublicMenus']);
+Route::get('/establishments/{establishment_id}/{menu_id}',[App\Http\Controllers\MenuController::class, 'showPublic'])->middleware('MenuActive');
 
-Route::post('/find',[App\Http\Controllers\FinderController::class, 'buscarRestaurante']);
-Route::post('/add-map',[App\Http\Controllers\EstablecimientoController::class, 'addMap'])->name("addMap");
+Route::post('/search',[App\Http\Controllers\SearchController::class, 'searchRestaurants']);
+Route::post('/add-map',[App\Http\Controllers\EstablishmentController::class, 'addMap'])->name("addMap");
 //Config de usuarios
-Route::get('/profile-configuration',[App\Http\Controllers\UserController::class, 'showConfigurator']);
+Route::get('/profile-configuration',[App\Http\Controllers\UserController::class, 'showConfigurator'])->middleware('auth');
 Route::post('/change-user-name',[App\Http\Controllers\UserController::class, 'updateName']);
 Route::post('/change-user-email',[App\Http\Controllers\UserController::class, 'updateEmail']);
 Route::post('/change-user-password',[App\Http\Controllers\UserController::class, 'updatePassword']);
 Route::post('/delete-user',[App\Http\Controllers\UserController::class, 'deleteMyAccount']);
 
-Route::get('/como-contratar', function () {
-    return view('comoContratar');
+Route::get('/how-to-hire', function () {
+    return view('howToHire');
 });
 Route::get('/privacy-policy', function () {
     return view('privacyPolicy');
-});
-Route::get('/profile-configuration', function () {
-    return view('profileConfiguration');
 });
 
 

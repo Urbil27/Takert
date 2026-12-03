@@ -7,7 +7,7 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header">Recuperar contraseña</div>
+                <div class="card-header">{{ __('Reset password') }}</div>
 
                 <div class="card-body">
                     @if (session('status'))
@@ -20,7 +20,7 @@
                         @csrf
 
                         <div class="mb-3 row">
-                            <label for="email" class="col-md-4 col-form-label text-md-end">Correo electrónico</label>
+                            <label for="email" class="col-md-4 col-form-label text-md-end">{{ __('Email address') }}</label>
 
                             <div class="col-md-6">
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email" autofocus>
@@ -35,7 +35,7 @@
 
                         <div class="mb-3 row mb-0">
                             <div class="col-md-6 offset-md-4">
-                                <button type="submit" class="btn btn-primary">Enviar enlace de recuperación</button>
+                                <button type="submit" class="btn btn-primary">{{ __('Send password reset link') }}</button>
                             </div>
                         </div>
                     </form>

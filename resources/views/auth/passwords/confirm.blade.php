@@ -7,16 +7,16 @@
     <div class="row justify-content-center">
         <div class="col-md-8">
             <div class="card">
-                <div class="card-header">Confirma tu contraseña</div>
+                <div class="card-header">{{ __('Confirm your password') }}</div>
 
                 <div class="card-body">
-                    <p class="text-secondary">Por seguridad, confirma tu contraseña para continuar.</p>
+                    <p class="text-secondary">{{ __('For security, confirm your password to continue.') }}</p>
 
                     <form method="POST" action="{{ route('password.confirm') }}">
                         @csrf
 
                         <div class="mb-3 row">
-                            <label for="password" class="col-md-4 col-form-label text-md-end">Contraseña</label>
+                            <label for="password" class="col-md-4 col-form-label text-md-end">{{ __('Password') }}</label>
 
                             <div class="col-md-6">
                                 <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="current-password">
@@ -31,10 +31,10 @@
 
                         <div class="mb-3 row mb-0">
                             <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-primary">Confirmar contraseña</button>
+                                <button type="submit" class="btn btn-primary">{{ __('Confirm password') }}</button>
 
                                 @if (Route::has('password.request'))
-                                    <a class="btn btn-link" href="{{ route('password.request') }}">¿Has olvidado tu contraseña?</a>
+                                    <a class="btn btn-link" href="{{ route('password.request') }}">{{ __('Forgot your password?') }}</a>
                                 @endif
                             </div>
                         </div>

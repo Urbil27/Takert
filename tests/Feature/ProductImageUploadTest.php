@@ -19,46 +19,45 @@ class ProductImageUploadTest extends TestCase
 
         $user = User::factory()->create();
         $now = now();
-        $establecimientoId = DB::table('establecimientos')->insertGetId([
-            'nombre' => 'Test',
-            'cif' => 'B12345678',
-            'direccion' => 'Test',
-            'provincia' => 1,
-            'municipio' => 1,
-            'telefono' => '600000000',
-            'userId' => $user->id,
+        $establishmentId = DB::table('establishments')->insertGetId([
+            'name' => 'Test',
+            'address' => 'Test',
+            'province_id' => 1,
+            'municipality_id' => 1,
+            'phone' => '600000000',
+            'user_id' => $user->id,
             'created_at' => $now,
             'updated_at' => $now,
         ]);
-        $cartaId = DB::table('cartas')->insertGetId([
-            'establecimientoId' => $establecimientoId,
-            'nombre' => 'Test',
-            'icono' => 1,
+        $menuId = DB::table('menus')->insertGetId([
+            'establishment_id' => $establishmentId,
+            'name' => 'Test',
+            'icon' => 1,
             'created_at' => $now,
             'updated_at' => $now,
         ]);
-        $seccionId = DB::table('secciones')->insertGetId([
-            'cartaId' => $cartaId,
-            'nombre' => 'Test',
+        $sectionId = DB::table('sections')->insertGetId([
+            'menu_id' => $menuId,
+            'name' => 'Test',
             'created_at' => $now,
             'updated_at' => $now,
         ]);
 
         $this->actingAs($user)
-            ->post('/crearProducto', [
-                'imagen' => UploadedFile::fake()->image('producto.png'),
-                'titulo' => 'Producto de prueba',
-                'descripcion' => 'Descripción de prueba',
-                'precio' => 1.5,
-                'seccionId' => $seccionId,
-                'id' => $cartaId,
-                'establecimientoId' => $establecimientoId,
+            ->post('/create-product', [
+                'image' => UploadedFile::fake()->image('producto.png'),
+                'title' => 'Producto de prueba',
+                'description' => 'Descripción de prueba',
+                'price' => 1.5,
+                'section_id' => $sectionId,
+                'menu_id' => $menuId,
+                'establishment_id' => $establishmentId,
             ])
-            ->assertRedirect("/misEstablecimientos/{$establecimientoId}/{$cartaId}");
+            ->assertRedirect("/my-establishments/{$establishmentId}/{$menuId}");
 
-        $producto = DB::table('productos')->where('seccionId', $seccionId)->first();
+        $product = DB::table('products')->where('section_id', $sectionId)->first();
 
-        $this->assertNotNull($producto->imagen);
-        Storage::disk('public')->assertExists($producto->imagen);
+        $this->assertNotNull($product->image);
+        Storage::disk('public')->assertExists($product->image);
     }
 }

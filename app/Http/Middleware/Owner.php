@@ -4,11 +4,11 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
-use App\Models\Establecimiento;
-use App\Models\Seccion;
-use App\Models\Producto;
+use App\Models\Establishment;
+use App\Models\Section;
+use App\Models\Product;
 use Illuminate\Support\Facades\Auth;
-class Propietario
+class Owner
 {
     /**
      * Handle an incoming request.
@@ -23,9 +23,9 @@ class Propietario
             abort(404);
         }
         else{
-            $establecimiento = Establecimiento::find($request->establecimientoId);
+            $establishment = Establishment::find($request->establishment_id);
 
-            if($establecimiento == null || $establecimiento->userId != Auth::user()->id) {
+            if($establishment == null || $establishment->user_id != Auth::user()->id) {
                 return abort(404);
             }
             return $next($request);

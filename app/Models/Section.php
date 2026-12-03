@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Seccion extends Model
+class Section extends Model
 {
     use HasFactory;
-    protected $table = "secciones";
-    public function productos(){
-        return $this->hasMany(Producto::class);
+    protected $table = "sections";
+    public function products(){
+        return $this->hasMany(Product::class, 'section_id');
     }
 }

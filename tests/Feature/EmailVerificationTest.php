@@ -15,7 +15,7 @@ class EmailVerificationTest extends TestCase
 
         $this->actingAs($user)
             ->followingRedirects()
-            ->get('/registrar-establecimiento')
+            ->get('/register-establishment')
             ->assertOk()
             ->assertSee('Mi establecimiento');
     }

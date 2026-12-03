@@ -16,7 +16,7 @@ class SingleEstablishmentPerUserTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->get('/misEstablecimientos')
+            ->get('/my-establishments')
             ->assertOk()
             ->assertSee('Mi establecimiento')
             ->assertSee('Crear establecimiento')
@@ -28,25 +28,25 @@ class SingleEstablishmentPerUserTest extends TestCase
         $user = User::factory()->create();
 
         $this->actingAs($user)
-            ->post('/crearEstablecimiento', $this->establishmentData('Principal'))
+            ->post('/create-establishment', $this->establishmentData('Principal'))
             ->assertRedirect();
 
-        $establishmentId = DB::table('establecimientos')
-            ->where('userId', $user->id)
+        $establishmentId = DB::table('establishments')
+            ->where('user_id', $user->id)
             ->value('id');
 
         $this->assertNotNull($establishmentId);
         $this->actingAs($user->fresh())
-            ->get('/misEstablecimientos')
-            ->assertRedirect("/misEstablecimientos/{$establishmentId}");
+            ->get('/my-establishments')
+            ->assertRedirect("/my-establishments/{$establishmentId}");
 
-        $this->post('/crearEstablecimiento', $this->establishmentData('Segundo'))
-            ->assertRedirect("/misEstablecimientos/{$establishmentId}")
+        $this->post('/create-establishment', $this->establishmentData('Segundo'))
+            ->assertRedirect("/my-establishments/{$establishmentId}")
             ->assertSessionHas('status', 'Tu cuenta ya tiene un establecimiento asignado.');
 
         $this->assertSame(
             1,
-            DB::table('establecimientos')->where('userId', $user->id)->count()
+            DB::table('establishments')->where('user_id', $user->id)->count()
         );
     }
 
@@ -54,11 +54,10 @@ class SingleEstablishmentPerUserTest extends TestCase
     {
         return [
             'name' => $name,
-            'cif' => 'B12345678',
-            'direccion' => 'Calle de prueba 1',
-            'provincia' => 28,
-            'municipio' => 28079,
-            'telefono' => '600000000',
+            'address' => 'Calle de prueba 1',
+            'province_id' => 28,
+            'municipality_id' => 28079,
+            'phone' => '600000000',
         ];
     }
 }

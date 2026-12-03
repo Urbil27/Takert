@@ -2,8 +2,8 @@
 @section('mainClass', 'workspace-main')
 @section('imports')
 <script>
-   var latitud = 40.4165000;
-    var longitud = -3.7025600;
+    var latitude = 40.4165000;
+    var longitude = -3.7025600;
 var map;
    var marker;
 function deleteMarker(){
@@ -12,7 +12,7 @@ function deleteMarker(){
     window.addEventListener('load', function(){
 
  
-		map = L.map('mapid').setView([latitud, longitud], 10);
+		map = L.map('mapid').setView([latitude, longitude], 10);
   
 
 //L.tileLayer('http://b.tilecloudmade.com/e7b61e61295a44a5b319ca0bd3150890/997/256/18/149531/108306.png', {
@@ -22,7 +22,7 @@ function deleteMarker(){
 }).addTo(map);	
 var lat, lng;
 
-       marker = new L.Marker([latitud, longitud]).addTo(map);
+       marker = new L.Marker([latitude, longitude]).addTo(map);
 
 map.addEventListener('mousemove', function(ev) {
    lat = ev.latlng.lat;
@@ -67,15 +67,15 @@ document.getElementById("mapid").addEventListener("dblclick", function (event) {
 </div>
 <form action="/add-map" method="post">
     @csrf
-    <input type="hidden" name="id" value="{{$establecimiento->id}}">
-    <input type="hidden" id="latInput" name="lat">
-    <input type="hidden" id="longInput" name="long">
+    <input type="hidden" name="establishment_id" value="{{$establishment->id}}">
+    <input type="hidden" id="latInput" name="latitude">
+    <input type="hidden" id="longInput" name="longitude">
 <div class="container-fluid pt-4">
-    <a href="/misEstablecimientos/{{$establecimiento->id}}">
-        <button class="btn btn-outline-goodYellow" type="button">Cancelar</button>
+    <a href="/my-establishments/{{$establishment->id}}">
+        <button class="btn btn-outline-goodYellow" type="button">{{ __('Cancel') }}</button>
     </a>
 
-    <button class="btn btn-goodYellow">Guardar localización</button>
+    <button class="btn btn-goodYellow">{{ __('Save location') }}</button>
 </div>
 </form>
 

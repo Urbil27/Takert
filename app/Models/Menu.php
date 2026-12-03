@@ -5,10 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class Carta extends Model
+class Menu extends Model
 {
     use HasFactory;
-    public function secciones(){
-        return $this->hasMany(Seccion::class);
+    protected $table = 'menus';
+
+    public function sections(){
+        return $this->hasMany(Section::class, 'menu_id');
     }
 }

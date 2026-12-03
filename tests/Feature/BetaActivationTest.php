@@ -13,7 +13,7 @@ class BetaActivationTest extends TestCase
         $user->beta_active = false;
 
         $this->actingAs($user)
-            ->get('/misEstablecimientos')
+            ->get('/my-establishments')
             ->assertOk();
     }
 }

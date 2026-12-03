@@ -20,22 +20,22 @@
     <section class="home-page">
         <div class="container">
             <header class="home-heading">
-                <h1>Cartas públicas</h1>
-                <p>Busca cartas publicadas en Takert por ubicación.</p>
+                <h1>{{ __('Public menus') }}</h1>
+                <p>{{ __('Find menus published on Takert by location.') }}</p>
             </header>
 
-            <form action="/find" method="POST" class="home-search-form">
+            <form action="/search" method="POST" class="home-search-form">
                 @csrf
                 <div>
-                    <label class="form-label" for="ps-prov">Provincia</label>
-                    <select name="provincia" id="ps-prov" class="form-select" aria-label="Provincia"></select>
+                    <label class="form-label" for="ps-prov">{{ __('Province') }}</label>
+                    <select name="province_id" id="ps-prov" class="form-select" aria-label="{{ __('Province') }}"></select>
                 </div>
                 <div>
-                    <label class="form-label" for="ps-mun">Municipio</label>
-                    <select name="municipio" id="ps-mun" class="form-select" aria-label="Municipio"></select>
+                    <label class="form-label" for="ps-mun">{{ __('City') }}</label>
+                    <select name="municipality_id" id="ps-mun" class="form-select" aria-label="{{ __('City') }}"></select>
                 </div>
                 <button class="btn btn-primary" type="submit">
-                    Buscar <i class="fas fa-search ms-2" aria-hidden="true"></i>
+                    {{ __('Search') }} <i class="fas fa-search ms-2" aria-hidden="true"></i>
                 </button>
             </form>
         </div>
