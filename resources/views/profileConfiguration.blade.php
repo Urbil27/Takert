@@ -1,12 +1,8 @@
 @extends('layouts.app')
+@section('mainClass', 'workspace-main')
 @section('imports')
-<link rel="stylesheet" href="/dropzone/dist/dropzone.css">
-<script src="dropzone/dist/dropzone.js"></script>
 
 
-@endsection
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
 <!-- Modal -->
@@ -40,9 +36,7 @@ navbar-light bg-white mb-0 shadow-sm
     <div class="modal-content">
       <div class="modal-header">
         <h5 class="modal-title" id="exampleModalLabel">Modal title</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <form action="/delete-user" method="post">
       @csrf
@@ -55,7 +49,7 @@ navbar-light bg-white mb-0 shadow-sm
           </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
         <button type="submit" class="btn btn-danger">Eliminar cuenta</button>
       </div>
       </form>
@@ -68,7 +62,7 @@ navbar-light bg-white mb-0 shadow-sm
     </div>
 
 </div>
-<div class="container shadow-lg bg-white" style="padding:30px; border-radius: 30px;">
+<div class="container profile-settings">
     <div class="row" style="margin-top: 20px;">
         <h3>Cambiar información de tu cuenta</h3>
     </div>
@@ -133,7 +127,7 @@ navbar-light bg-white mb-0 shadow-sm
                 </div>
             </form>
            <div class="row" style="margin-top: 20px;">
-                <button class="btn btn-danger" data-toggle="modal" data-target="#exampleModal">Eliminar cuenta</button>
+                <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#exampleModal">Eliminar cuenta</button>
            </div>
         </div>
     </div>

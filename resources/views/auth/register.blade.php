@@ -1,8 +1,10 @@
 @extends('layouts.app')
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
-@endsection
+@section('mainClass', 'auth-main')
+
 @section('imports')
+@if(config('services.recaptcha.site_key'))
+<script src="https://www.google.com/recaptcha/api.js?hl=es" async defer></script>
+@endif
 <script>
   
   document.addEventListener("DOMContentLoaded", function() {
@@ -45,8 +47,8 @@ navbar-light bg-white mb-0 shadow-sm
                     <form id="formulario" method="POST" action="{{ route('register') }}">
                         @csrf
 
-                        <div class="form-group row">
-                            <label for="name" class="col-md-4 col-form-label text-md-right">Nombre</label>
+                        <div class="mb-3 row">
+                            <label for="name" class="col-md-4 col-form-label text-md-end">Nombre</label>
 
                             <div class="col-md-6">
                                 <input id="name" type="text" class="form-control @error('name') is-invalid @enderror" name="name" value="{{ old('name') }}" required autocomplete="name" autofocus>
@@ -60,8 +62,8 @@ navbar-light bg-white mb-0 shadow-sm
                         </div>
 
                         
-                        <div class="form-group row">
-                            <label for="email" class="col-md-4 col-form-label text-md-right">Correo electrónico</label>
+                        <div class="mb-3 row">
+                            <label for="email" class="col-md-4 col-form-label text-md-end">Correo electrónico</label>
 
                             <div class="col-md-6">
                                 <input id="email" type="email" class="form-control @error('email') is-invalid @enderror" name="email" value="{{ old('email') }}" required autocomplete="email">
@@ -74,8 +76,8 @@ navbar-light bg-white mb-0 shadow-sm
                             </div>
                         </div>
 
-                        <div class="form-group row">
-                            <label for="password" class="col-md-4 col-form-label text-md-right">Contraseña</label>
+                        <div class="mb-3 row">
+                            <label for="password" class="col-md-4 col-form-label text-md-end">Contraseña</label>
 
                             <div class="col-md-6">
                                 <input id="password" type="password" class="form-control @error('password') is-invalid @enderror" name="password" required autocomplete="new-password">
@@ -88,8 +90,8 @@ navbar-light bg-white mb-0 shadow-sm
                             </div>
                         </div>
 
-                        <div class="form-group row">
-                            <label for="password-confirm" class="col-md-4 col-form-label text-md-right">Confirmar contraseña</label>
+                        <div class="mb-3 row">
+                            <label for="password-confirm" class="col-md-4 col-form-label text-md-end">Confirmar contraseña</label>
 
                             <div class="col-md-6">
                                 <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required autocomplete="new-password">
@@ -99,8 +101,10 @@ navbar-light bg-white mb-0 shadow-sm
                             <div class="col-1">
 
                             </div>
-                            <div class="col-11 pl-2">
-                                {!! htmlFormSnippet(["theme" => "light","size" => "normal","tabindex" => "3","callback" => "callbackFunction","expired-callback" => "expiredCallbackFunction","error-callback" => "errorCallbackFunction",]) !!}
+                            <div class="col-11 ps-2">
+                                @if(config('services.recaptcha.site_key'))
+                                    <div class="g-recaptcha" data-sitekey="{{ config('services.recaptcha.site_key') }}"></div>
+                                @endif
                             </div>
                             
                         </div>
@@ -113,7 +117,7 @@ navbar-light bg-white mb-0 shadow-sm
                             </div>
                         </div>
 
-                       <div class="form-group row mb-0">
+                       <div class="mb-3 row mb-0">
                             <div class="col-md-6 offset-md-4">
                                 <button type="submit" class="btn btn-goodYellow">
                                     Registrarse

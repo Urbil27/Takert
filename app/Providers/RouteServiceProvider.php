@@ -18,7 +18,6 @@ class RouteServiceProvider extends ServiceProvider
      * @var string
      */
     public const HOME = '/misEstablecimientos';
-    public const CREARESTABLECIMIENTO = '/registrar-establecimiento';
     /**
      * The controller namespace for the application.
      *

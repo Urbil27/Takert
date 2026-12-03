@@ -1,7 +1,6 @@
 @extends('layouts.app')
-@section('navAttrb')
-    navbar-light bg-white mb-0 shadow-sm
-@endsection
+
+@section('mainClass', 'workspace-main')
 @section('imports')
     <script>
 
@@ -9,17 +8,12 @@
             var principal = document.getElementById('cartaPDF')
             var checkbox2 = document.getElementById('customSwitches');
             var div = document.createElement('div');
-            div.setAttribute('class', 'custom-file ml-3 mr-3 mt-3');
+            div.setAttribute('class', 'ms-3 me-3 mt-3');
             var input = document.createElement('input');
             input.setAttribute('type', 'file');
-            input.setAttribute('class', 'custom-file-input');
+            input.setAttribute('class', 'form-control');
             input.setAttribute('name', 'PDFFile');
-            var label = document.createElement('label');
-            label.setAttribute('class', 'custom-file-label');
-            var textoLabel = document.createTextNode('Seleccionar PDF');
-            label.appendChild(textoLabel);
             div.appendChild(input);
-            div.appendChild(label);
 
 
             if (checkbox2.checked) {
@@ -58,12 +52,6 @@
             }
         }
     </style>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css"
-          integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
-          crossorigin=""/>
-    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
-            integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
-            crossorigin=""></script>
     <style>
         #mapid {
             height: 180px;
@@ -78,15 +66,16 @@
             var latitud = {{$establecimiento->latitud}};
             var longitud = {{$establecimiento->longitud}};
             var map;
-            var marker = new L.Marker([latitud, longitud]);
-            window.onload = function () {
+            var marker;
+            window.addEventListener('load', function () {
                 map = L.map('mapid').setView([latitud, longitud], 17);
-                L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+                L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
                     maxZoom: 20,
                     subdomains: ['mt0', 'mt1', 'mt2', 'mt3']
                 }).addTo(map);
+                marker = new L.Marker([latitud, longitud]);
                 marker.addTo(map);
-            }
+            });
         </script>
     @endif
 @endsection
@@ -101,11 +90,11 @@
                 var labelCampoPrecio = document.createElement('label');
                 labelCampoPrecio.appendChild(document.createTextNode("Precio del menú"))
                 var campoPrecio = document.createElement('input');
-                labelCampoPrecio.setAttribute("class", "ml-3");
+                labelCampoPrecio.setAttribute("class", "ms-3");
                 campoPrecio.setAttribute("type", "number");
                 campoPrecio.setAttribute("step", "0.01");
                 campoPrecio.setAttribute("name", "precio");
-                campoPrecio.setAttribute("class", "col-10 ml-3 form-control");
+                campoPrecio.setAttribute("class", "col-10 ms-3 form-control");
                 var precioMenu = document.getElementById("precioMenu");
 
                 if (checkbox.checked) {
@@ -169,9 +158,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Carta nueva</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="{{route('crearCarta')}}" method="post" id="formCreateCarta" enctype="multipart/form-data">
                     @csrf
@@ -182,13 +169,13 @@
                             <label for="" placeholder="Nombre de la carta" class="col-10">Nombre de la carta:</label>
                         </div>
                         <div class="row">
-                            <input class="col-10 ml-3 form-control" id="nombreCarta" name="nombre" type="text">
+                            <input class="col-10 ms-3 form-control" id="nombreCarta" name="nombre" type="text">
                         </div>
                         <div class="row mt-2">
                             <label class="col-xl-12" for="">Icono</label>
                         </div>
                         <div class="row">
-                            <select name="icono" class="col-xl-6 col-sm-10 ml-3 form-control" id="iconoSelect">
+                            <select name="icono" class="col-xl-6 col-sm-10 ms-3 form-control" id="iconoSelect">
                                 <option value="1">Comida</option>
                                 <option value="2">Vino</option>
                                 <option value="3">Postre</option>
@@ -198,10 +185,10 @@
 
                         <div class="row">
                             <!-- Default switch -->
-                            <div class="custom-control custom-switch  ml-3 mt-2">
-                                <input type="checkbox" onchange="mostrarInputPDF()" onload="mostrarInputPDF()"  class="custom-control-input"
+                            <div class="form-check form-switch ms-3 mt-2">
+                                <input type="checkbox" onchange="mostrarInputPDF()" onload="mostrarInputPDF()"  class="form-check-input"
                                        name="PDF" id="customSwitches">
-                                <label class="custom-control-label" for="customSwitches">Carta PDF</label>
+                                <label class="form-check-label" for="customSwitches">Carta PDF</label>
                             </div>
                         </div>
                         <div class="row" id="cartaPDF">
@@ -209,10 +196,10 @@
                         </div>
                         <div class="row">
 
-                            <div class="custom-control custom-switch ml-3 mt-2">
+                            <div class="form-check form-switch ms-3 mt-2">
                                 <input type="checkbox" onchange="mostrarPrecio()" name="menu"
-                                       class="custom-control-input" id="customSwitch1">
-                                <label class="custom-control-label" for="customSwitch1">Carta tipo menú.</label>
+                                       class="form-check-input" id="customSwitch1">
+                                <label class="form-check-label" for="customSwitch1">Carta tipo menú.</label>
                             </div>
 
                         </div>
@@ -236,7 +223,7 @@
                         </script>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="button" onclick="validarFormularioCarta()" class="btn btn-goodYellow">Crear
                             carta
                         </button>
@@ -252,23 +239,27 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="QRModalLabel">QR de tu establecimiento</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body ">
-                    <p>Desde este codigo QR tus clientes podrán acceder a tus cartas e información sobre tu
-                        establecimiento:</p>
+                    <p>Al escanear este código QR se podrán consultar las cartas públicas del establecimiento:</p>
                     <div class="text-center">
                         <div class="" style="padding: 50px;">
                             <div id="CodigoQR">
-                                {!!QrCode::size(300)->generate('https://takert.com/establecimientos/'.$establecimiento->id)!!}
+                                @php
+                                    $qrCode = (new \Endroid\QrCode\Builder\Builder(
+                                        writer: new \Endroid\QrCode\Writer\SvgWriter(),
+                                        data: url('/establecimientos/'.$establecimiento->id),
+                                        size: 300,
+                                    ))->build();
+                                @endphp
+                                {!! $qrCode->getString() !!}
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                    <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                     <a href="javascript:imprSelec('CodigoQR')">
                         <button class="btn btn-goodYellow">Imprimir</button>
                     </a>
@@ -276,10 +267,15 @@
             </div>
         </div>
     </div>
+    @if (session('status'))
+        <div class="container">
+            <div class="alert alert-info" role="status">{{ session('status') }}</div>
+        </div>
+    @endif
     <div class="container">
         <div class="row">
             <h3 class="col-10">{{$establecimiento->nombre}}</h3>
-            <button class=" col-2 btn btn-outline-brown" data-toggle="modal" data-target="#QRModal">Obtener QR</button>
+            <button class=" col-2 btn btn-outline-brown" data-bs-toggle="modal" data-bs-target="#QRModal">Obtener QR</button>
         </div>
         <div class="row">
             @if($establecimiento->latitud != null && $establecimiento->longitud != null)
@@ -289,7 +285,7 @@
 
                 </div>
             @else
-                <button class="col-xl-4 bg-white rounded shadow-sm text-center clicable"
+                <button class="col-md-4 bg-white rounded shadow-sm text-center clicable"
                         style=" border-width: 0px!important;" onclick="redireccionar()">
 
                     <div class="text-brown" style="font-size:100px;">
@@ -316,7 +312,7 @@
         <div class="row">
             @foreach($cartas as $carta)
                 <a href="/misEstablecimientos/{{$establecimiento->id}}/{{$carta->id}}"
-                   class="col-xl-4 bg-white rounded shadow-sm text-center clicable"
+                   class="col-md-4 bg-white rounded shadow-sm text-center clicable"
                    style="text-decoration:none!important;">
 
 
@@ -329,8 +325,8 @@
 
                 </a>
             @endforeach
-            <button class="col-xl-4 bg-white rounded shadow-sm text-center clicable"
-                    style=" border-width: 0px!important;" data-toggle="modal" data-target="#exampleModal">
+            <button class="col-md-4 bg-white rounded shadow-sm text-center clicable"
+                    style=" border-width: 0px!important;" data-bs-toggle="modal" data-bs-target="#exampleModal">
 
                 <div class="text-brown" style="font-size:100px;">
                     +

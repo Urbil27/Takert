@@ -1,15 +1,11 @@
 @extends('layouts.app')
+@section('mainClass', 'workspace-main')
 @section('imports')
-    <link rel="stylesheet" href="/dropzone/dist/dropzone.css">
-    <script src="dropzone/dist/dropzone.js"></script>
-
-
-@endsection
-@section('navAttrb')
-    navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
-
+    @error('imagen')
+        <div class="alert alert-danger" role="alert">{{ $message }}</div>
+    @enderror
 
     <script>
         function validateProductForm(edit) {
@@ -56,9 +52,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="/add-top-note" method="post">
                     @csrf
@@ -69,7 +63,7 @@
                                   class="form-control">{{$carta->topNotes}}</textarea>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-goodYellow">Guardar</button>
                         <a href="/delete-top-notes/{{$carta->id}}">
                             <button type="button" class="btn btn-danger">Eliminar notas</button>
@@ -88,9 +82,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="/add-bottom-note" method="post">
                     @csrf
@@ -101,7 +93,7 @@
                                   class="form-control">{{$carta->bottomNotes}}</textarea>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-goodYellow">Guardar</button>
                         <a href="/delete-bottom-notes/{{$carta->id}}">
                             <button type="button" class="btn btn-danger">Eliminar notas</button>
@@ -120,9 +112,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Añadir nota al encabezado</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="/add-top-note" method="post">
                     @csrf
@@ -132,7 +122,7 @@
                         <textarea name="note" id="" cols="30" rows="10" class="form-control"></textarea>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-goodYellow">Guardar</button>
 
 
@@ -151,9 +141,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Añadir nota al pie</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="/add-bottom-note" method="post">
                     @csrf
@@ -163,7 +151,7 @@
                         <textarea name="note" id="" cols="30" rows="10" class="form-control"></textarea>
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="submit" class="btn btn-goodYellow">Guardar</button>
 
 
@@ -182,9 +170,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Editar carta</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="/editarCarta" id="formUpdateCarta" method="post">
                     @csrf
@@ -195,7 +181,7 @@
                                value="{{$carta->nombre}}">
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="button" onclick="validateUpdateCartaForm()" class="btn btn-goodYellow">Guardar
                         </button>
                         <a href="/borrarCarta/{{$carta->id}}">
@@ -222,9 +208,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <h5 class="modal-title" id="exampleModalLabel">Crear sección</h5>
-                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
-                    </button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <form action="/crearSeccion" id="formCreateSeccion" method="post">
                     @csrf
@@ -237,7 +221,7 @@
                                placeholder="Nombre de la sección">
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar</button>
+                        <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar</button>
                         <button type="button" onclick="validateSeccionForm(false)" class="btn btn-goodYellow">Crear</button>
                     </div>
                 </form>
@@ -255,9 +239,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel">Editar seccion</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/editarSeccion" id="formUpdateSeccion" method="post">
                         @csrf
@@ -268,7 +250,7 @@
                                    value="{{$seccion['nombre']}}">
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar
+                            <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar
                             </button>
                             <button type="button" onclick="validateSeccionForm(true)" class="btn btn-goodYellow">
                                 Guardar
@@ -288,9 +270,7 @@
                 <div class="modal-content">
                     <div class="modal-header">
                         <h5 class="modal-title" id="exampleModalLabel">Crear producto</h5>
-                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <form action="/crearProducto" id="createProductForm" method="post" enctype="multipart/form-data">
                         @csrf
@@ -300,11 +280,7 @@
                         <div class="modal-body">
                             <label for="imagen">Imagen</label>
                             <br>
-                            <div class="custom-file">
-                                <input type="file" class="custom-file-input" name="imagen" id="customFileLang"
-                                       lang="es">
-                                <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
-                            </div>
+                            <input type="file" class="form-control" name="imagen" id="customFileLang">
                             <br>
                             <label for="nombre">Nombre</label>
                             <input type="text" class="form-control" name="titulo" id="productTitleInput"
@@ -375,7 +351,7 @@
 
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar
+                            <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar
                             </button>
                             <button type="button" onclick="validateProductForm(false)" class="btn btn-goodYellow">
                                 Guardar
@@ -395,9 +371,7 @@
                     <div class="modal-content">
                         <div class="modal-header">
                             <h5 class="modal-title" id="exampleModalLabel">Editar producto</h5>
-                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-                                <span aria-hidden="true">&times;</span>
-                            </button>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <form action="/editarProducto" method="post" enctype="multipart/form-data">
                             @csrf
@@ -405,11 +379,7 @@
                             <div class="modal-body">
                                 <label for="imagen">Imagen</label>
                                 <br>
-                                <div class="custom-file">
-                                    <input type="file" class="custom-file-input" name="imagen" id="customFileLang"
-                                           lang="es">
-                                    <label class="custom-file-label" for="customFileLang">Seleccionar Imagen</label>
-                                </div>
+                                <input type="file" class="form-control" name="imagen" id="customFileLang">
                                 <br>
                                 <label for="nombre">Nombre del producto</label>
                                 <input type="text" class="form-control" id="updateProductTitleInput" name="nombre" value="{{$producto->titulo}}">
@@ -512,7 +482,7 @@
 
                             </div>
                             <div class="modal-footer">
-                                <button type="button" class="btn btn-outline-goodYellow" data-dismiss="modal">Cerrar
+                                <button type="button" class="btn btn-outline-goodYellow" data-bs-dismiss="modal">Cerrar
                                 </button>
                                 <button type="button" onclick="validateProductForm(true)" class="btn btn-goodYellow">Guardar</button>
                                 <a href="/borrarProducto/{{$producto->id}}">
@@ -525,199 +495,85 @@
             </div>
         @endforeach
     @endforeach
-    <div class="container">
-        <div class="row">
-            <h3 style="padding-top: 6px;">{{$carta->nombre}}</h3>
-
-            <button class="btn" data-toggle="modal" data-target="#ModalEditarCarta"><i class="fas fa-cog"></i></button>
-        </div>
-
-        <div class="row">
-            @if($carta->topNotes != null)
-                <div class="col-11 shadow-lg bg-white"
-                     style="min-height: 100px; border-radius: 30px; padding: 30px; margin-top: 20px;">
-                    {{$carta->topNotes}}
-
-                </div>
-                <button class="btn col-1" data-toggle="modal" data-target="#EditTopNotesModal"><i
-                        class="fas fa-cog"></i></button>
-            @else
-                <div class="container  pt-xl-5 pb-xl-5 pt-sm-2 pb-sm-2">
-                    <button class="col-12 bg-white shadow text-center clicable"
-                            style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal"
-                            data-target="#TopNotesModal">
-
-                        <div class="text-brown" style="font-size:100px;">
-                            +
-                        </div>
-                        <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
-                            Añadir notas
-                        </div>
-                    </button>
-                </div>
-            @endif
-
-        </div>
-    </div>
-    @foreach($secciones as $seccion)
-        <div class="container shadow-lg bg-white" style="margin-top: 50px; border-radius: 30px; padding:30px;">
-            <div class="row ">
-                <h4 class="" style="padding-top:6px;">{{$seccion['nombre']}}</h4>
-                <button class="btn" data-toggle="modal" data-target="#ModalEditarSeccion{{$seccion['id']}}"><i
-                        class="fas fa-cog"></i></button>
+    <div class="container carta-editor-shell">
+        <header class="carta-editor-toolbar">
+            <div>
+                <a class="carta-editor-back" href="/misEstablecimientos/{{$carta->establecimientoId}}"><i class="fas fa-arrow-left"></i> Volver</a>
+                <h1>{{$carta->nombre}}</h1>
             </div>
+            <div class="carta-editor-toolbar-actions">
+                <span class="carta-editor-status @if(!$carta->activado) is-hidden @endif">
+                    <i class="fas fa-circle"></i> {{$carta->activado ? 'Publicada' : 'Oculta'}}
+                </span>
+                <a class="btn carta-editor-preview" href="/establecimientos/{{$carta->establecimientoId}}/{{$carta->id}}" target="_blank"><i class="fas fa-eye"></i><span>Vista previa</span></a>
+                <button class="btn carta-editor-settings" type="button" data-bs-toggle="modal" data-bs-target="#ModalEditarCarta"><i class="fas fa-sliders"></i><span>Configuración</span></button>
+            </div>
+        </header>
 
-            @foreach($seccion['productos'] as $producto)
-                <div class="row">
-                    <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7">
-                        <div class="row @if($producto->activado == true) bg-lightGray @else bg-danger @endif ">
-                            <button class="btn text-white col-1" data-toggle="modal"
-                                    data-target="#ModalEditarProducto{{$producto->id}}"><i class="fas fa-cog"></i>
-                            </button>
-                            @if($producto->activado == false)
-                                <p class="text-white col-5 " style="margin-button:0px!important;">Producto oculto</p>
-                            @endif
-                        </div>
-                        @if($producto->imagen != null)
-                            <div class="row">
-                                <img class="col-12" style="padding-top:6px;"
-                                     src="{{asset('storage/'.$producto->imagen)}}" alt="{{$producto->titulo}}">
-                            </div>
-                        @endif
-                        <div class="row">
-                            <h4 class="col-8"
-                                style="padding-top:6px; font-size:30px;">{{$producto->titulo}} @if($producto->agotado == true)
-                                    <span class="text-danger">(Agotado)</span> @endif</h4>
+        <div class="carta-editor-layout">
+            <aside class="carta-editor-sidebar">
+                <p class="carta-editor-eyebrow">Estructura</p>
+                @foreach($secciones as $seccion)
+                    <button class="carta-editor-nav-item" type="button" data-bs-toggle="modal" data-bs-target="#ModalEditarSeccion{{$seccion['id']}}">
+                        <span>{{substr($seccion['nombre'],0,1)}}</span>
+                        <strong>{{$seccion['nombre']}}</strong>
+                        <em>{{count($seccion['productos'])}}</em>
+                    </button>
+                @endforeach
+                <button class="carta-editor-add-section" type="button" data-bs-toggle="modal" data-bs-target="#ModalCrearSeccion"><i class="fas fa-plus"></i> Nueva sección</button>
+            </aside>
 
-
-                        </div>
-
-                        <div class="row">
-                            <p class="col-12">
-                                {{$producto->descripcion}}
-
-                            </p>
-                        </div>
-                        @if($producto->altramuz==true || $producto->apio==true || $producto->cacahuetes==true || $producto->cereales==true || $producto->crustaceo==true || $producto->frutosSecos==true || $producto->huevos==true || $producto->lacteos==true || $producto->moluscos==true || $producto->mostaza==true || $producto->sesamo==true || $producto->soja==true || $producto->sulfitos==true || $producto->pescado==true)
-                            <div class="row">
-                                <p class="col-12">Información de alérgenos:</p>
-                            </div>
-                            <div class="row">
-                                <div class="col-12">
-                                    @if($producto->altramuz==true)
-                                        <img src="/img/alergenos/ALTRAMUZ.png" style="height: 45px;" alt="Altramuz">
-                                    @endif
-                                    @if($producto->apio==true)
-                                        <img src="/img/alergenos/APIO.png" style="height: 45px;" alt="Apio">
-                                    @endif
-                                    @if($producto->cacahuetes==true)
-                                        <img src="/img/alergenos/CACAHUETES.png" style="height: 45px;"
-                                             altalt="Cacahuetes">
-                                    @endif
-                                    @if($producto->cereales==true)
-                                        <img src="/img/alergenos/CEREALES.png" style="height: 45px;" altalt="Cereales">
-                                    @endif
-                                    @if($producto->crustaceo==true)
-                                        <img src="/img/alergenos/CRUSTACEOS.png" style="height: 45px;"
-                                             altalt="Crustaceo">
-                                    @endif
-                                    @if($producto->frutosSecos==true)
-                                        <img src="/img/alergenos/FRUTOS SECOS.png" style="height: 45px;"
-                                             altalt="Frutos secos">
-                                    @endif
-                                    @if($producto->huevos==true)
-                                        <img src="/img/alergenos/HUEVOS.png" style="height: 45px;" altalt="Huevos">
-                                    @endif
-                                    @if($producto->lacteos==true)
-                                        <img src="/img/alergenos/LACTEOS.png" style="height: 45px;" altalt="Lacteos">
-                                    @endif
-                                    @if($producto->moluscos==true)
-                                        <img src="/img/alergenos/MOLUSCOS.png" style="height: 45px;" altalt="Moluscos">
-                                    @endif
-                                    @if($producto->mostaza==true)
-                                        <img src="/img/alergenos/MOSTAZA.png" style="height: 45px;" altalt="Mostaza">
-                                    @endif
-                                    @if($producto->sesamo==true)
-                                        <img src="/img/alergenos/SESAMO.png" style="height: 45px;" altalt="Sesamo">
-                                    @endif
-                                    @if($producto->soja==true)
-                                        <img src="/img/alergenos/SOJA.png" style="height: 45px;" altalt="Soja">
-                                    @endif
-                                    @if($producto->sulfitos==true)
-                                        <img src="/img/alergenos/SULFITOS.png" style="height: 45px;" altalt="Sulfitos">
-                                    @endif
-                                    @if($producto->pescado==true)
-                                        <img src="/img/alergenos/PESCADO.png" style="height: 45px;" altalt="Pescado">
-                                    @endif
-                                </div>
-                            </div>
-
-                        @endif
-                        <div class="row">
-                            <h4 class="col-12 text-right" style=" font-size:30px;">{{$producto->precio}}€</h4>
-                        </div>
+            <main class="carta-editor-content">
+                @if($carta->topNotes != null)
+                    <div class="carta-editor-note">
+                        <span>Nota superior</span>
+                        <p>{{$carta->topNotes}}</p>
+                        <button type="button" data-bs-toggle="modal" data-bs-target="#EditTopNotesModal" aria-label="Editar nota superior"><i class="fas fa-pen"></i></button>
                     </div>
+                @else
+                    <button class="carta-editor-note carta-editor-note-empty" type="button" data-bs-toggle="modal" data-bs-target="#TopNotesModal"><i class="fas fa-plus"></i><span>Añadir nota superior</span></button>
+                @endif
 
-                </div>
-            @endforeach
-            <div class="row">
-                <div class="container col-12 col-xl-6 col-md-6 col-xs-9 col-sm-7 pt-xl-3 pb-xl-3 pt-2 pb-2">
-                    <button class="col-12 bg-white shadow text-center clicable"
-                            style=" border-width: 0px!important; border-radius:30px;" data-toggle="modal"
-                            data-target="#ModalCrearProducto{{$seccion['id']}}">
-
-                        <div class="text-brown" style="font-size:100px;">
-                            +
+                @foreach($secciones as $seccion)
+                    <section class="carta-editor-section">
+                        <header>
+                            <div><span>Sección</span><h2>{{$seccion['nombre']}}</h2></div>
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#ModalEditarSeccion{{$seccion['id']}}"><i class="fas fa-pen"></i><span>Editar</span></button>
+                        </header>
+                        <div class="carta-editor-products">
+                            @foreach($seccion['productos'] as $producto)
+                                <article class="carta-editor-product @if(!$producto->activado) is-hidden @elseif($producto->agotado) is-sold-out @endif">
+                                    @if($producto->imagen != null)
+                                        <img src="{{asset('storage/'.$producto->imagen)}}" alt="{{$producto->titulo}}">
+                                    @else
+                                        <div class="carta-editor-product-placeholder"><i class="fas fa-utensils"></i></div>
+                                    @endif
+                                    <div class="carta-editor-product-copy">
+                                        <div class="carta-editor-product-name">
+                                            <h3>{{$producto->titulo}}</h3>
+                                            @if($producto->agotado)<span>Agotado</span>@elseif(!$producto->activado)<span>Oculto</span>@endif
+                                        </div>
+                                        @if($producto->descripcion)<p>{{$producto->descripcion}}</p>@endif
+                                    </div>
+                                    <strong class="carta-editor-product-price">{{$producto->precio}}€</strong>
+                                    <button type="button" data-bs-toggle="modal" data-bs-target="#ModalEditarProducto{{$producto->id}}" aria-label="Editar {{$producto->titulo}}"><i class="fas fa-ellipsis"></i></button>
+                                </article>
+                            @endforeach
+                            <button class="carta-editor-add-product" type="button" data-bs-toggle="modal" data-bs-target="#ModalCrearProducto{{$seccion['id']}}"><i class="fas fa-plus"></i><span>Añadir producto</span></button>
                         </div>
-                        <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
-                            Nuevo producto
-                        </div>
-                    </button>
-                </div>
-            </div>
-        </div>
-    @endforeach
-    <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
-        <button class="col-12 bg-white shadow text-center clicable"
-                style=" border-width: 0px!important; border-radius: 30px; margin-top: 50px;" data-toggle="modal"
-                data-target="#ModalCrearSeccion">
+                    </section>
+                @endforeach
 
-            <div class="text-brown" style="font-size:100px;">
-                +
-            </div>
-
-            <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
-                Nueva sección
-            </div>
-        </button>
-    </div>
-    <div class="container" style="margin-top: 50px;">
-        <div class="row">
-            @if($carta->bottomNotes != null)
-                <div class="col-11 shadow-lg bg-white" style="min-height: 100px; border-radius: 30px; padding: 30px;">
-                    {{$carta->bottomNotes}}
-
-
-                </div>
-
-                <button class="btn col-1" data-toggle="modal" data-target="#EditBottomNotesModal"><i
-                        class="fas fa-cog"></i></button>
-
-            @else
-                <div class="container  pt-xl-5 pb-xl-5  pt-sm-2 pb-sm-2">
-                    <button class="col-12 bg-white shadow text-center clicable"
-                            style=" border-width: 0px!important; border-radius: 30px;" data-toggle="modal"
-                            data-target="#BottomNotesModal">
-
-                        <div class="text-brown" style="font-size:100px;">
-                            +
-                        </div>
-                        <div class="text-lightBrown" style="font-size: 30px; padding-bottom:40px;">
-                            Añadir notas
-                        </div>
-                    </button>
-                </div>
-            @endif
+                @if($carta->bottomNotes != null)
+                    <div class="carta-editor-note carta-editor-note-bottom">
+                        <span>Nota inferior</span>
+                        <p>{{$carta->bottomNotes}}</p>
+                        <button type="button" data-bs-toggle="modal" data-bs-target="#EditBottomNotesModal" aria-label="Editar nota inferior"><i class="fas fa-pen"></i></button>
+                    </div>
+                @else
+                    <button class="carta-editor-note carta-editor-note-empty" type="button" data-bs-toggle="modal" data-bs-target="#BottomNotesModal"><i class="fas fa-plus"></i><span>Añadir nota inferior</span></button>
+                @endif
+            </main>
         </div>
     </div>
 

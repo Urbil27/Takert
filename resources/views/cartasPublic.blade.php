@@ -1,7 +1,6 @@
 @extends('layouts.app')
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
-@endsection
+
+@section('mainClass', 'workspace-main')
 @section('imports')
 <script language="Javascript">
 	function imprSelec(nombre) {
@@ -20,11 +19,6 @@ navbar-light bg-white mb-0 shadow-sm
     }
 
 </style>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
-crossorigin=""/>
- 	<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
-   integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
-   crossorigin=""></script>
 <style>
 #mapid { height: 180px; }
 #createmap { height: 500px; }
@@ -36,15 +30,16 @@ crossorigin=""/>
   var latitud = {{$establecimiento->latitud}};
   var longitud = {{$establecimiento->longitud}};
   var map;
-  var marker =  new L.Marker([latitud, longitud]);
-  window.onload = function(){
+  var marker;
+  window.addEventListener('load', function(){
   map = L.map('mapid').setView([latitud, longitud], 17);
-  L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
+  L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
     maxZoom: 20,
     subdomains:['mt0','mt1','mt2','mt3']
   }).addTo(map);
+  marker = new L.Marker([latitud, longitud]);
   marker.addTo(map);
-  }
+  });
 </script>
 @endif
 @endsection
@@ -74,7 +69,7 @@ crossorigin=""/>
     <div class="row">
         @foreach($cartas as $carta)
             @if($carta->activado)
-        <a href="/establecimientos/{{$establecimiento->id}}/{{$carta->id}}"class="col-xl-4 bg-white rounded shadow-sm text-center clicable"style="text-decoration:none!important;">
+        <a href="/establecimientos/{{$establecimiento->id}}/{{$carta->id}}"class="col-md-4 bg-white rounded shadow-sm text-center clicable"style="text-decoration:none!important;">
 
 
           <div class="text-brown" style="font-size:100px;">

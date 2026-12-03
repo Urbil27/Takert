@@ -131,8 +131,12 @@ class CartaController extends Controller
     }
     //A partir de aqui la gestion de los productos
     public function crearProducto(Request $request){
+        $request->validate([
+            'imagen' => ['nullable', 'image', 'max:10240'],
+        ]);
+
         $producto = new Producto;
-        if($request->imagen != null){
+        if($request->hasFile('imagen')){
             $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
             $producto->imagen = $ruta;
         }
@@ -255,17 +259,21 @@ class CartaController extends Controller
         return redirect("/misEstablecimientos/".$establecimientoId."/".$cartaId);
     }
     public function editarProducto(Request $request){
+        $request->validate([
+            'imagen' => ['nullable', 'image', 'max:10240'],
+        ]);
+
         $producto = Producto::find($request->productoId);
         $seccion = Seccion::find($producto->seccionId);
         $carta = Carta::find($seccion->cartaId);
         $cartaId = $carta->id;
         $establecimientoId = $carta->establecimientoId;
 
-        if($request->imagen == null){
+        if(!$request->hasFile('imagen')){
             $producto->imagen = $producto->imagen;
         }
         else{
-            Storage::disk('public')->delete('productos', $producto->imagen);
+            Storage::disk('public')->delete($producto->imagen);
             $ruta = Storage::disk('public')->putFile('productos', $request->imagen);
             $producto->imagen = $ruta;
 

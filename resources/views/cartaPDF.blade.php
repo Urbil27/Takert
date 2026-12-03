@@ -1,7 +1,5 @@
 @extends('layouts.app')
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
-@endsection
+@section('mainClass', 'workspace-main')
 @section('content')
-    <iframe src="/PDFViwer/web/viewer.html?file={{asset('storage/'.$carta->URLPDF)}}" style="height: 68vh; width: 98vw;"></iframe>
+    <iframe class="document-frame" title="Carta {{ $carta->nombre }}" src="/PDFViwer/web/viewer.html?file={{asset('storage/'.$carta->URLPDF)}}"></iframe>
 @endsection

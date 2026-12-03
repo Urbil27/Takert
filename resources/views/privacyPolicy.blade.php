@@ -1,13 +1,12 @@
 @extends('layouts.app')
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
-@endsection
+@section('mainClass', 'workspace-main')
+
 @section('content')
 <div class="container">
-    <div class="col-12">
-    <h2 style="text-align: center;">
+    <article class="legal-document">
+    <h1>
     <strong>POLÍTICA DE PRIVACIDAD</strong>
-</h2>
+</h1>
 <p>&nbsp;</p>
 <p>El presente Política de Privacidad establece los términos en que Takert usa y protege la información que es proporcionada por sus usuarios al momento de utilizar su sitio web. Esta compañía está comprometida con la seguridad de los datos de sus usuarios. Cuando le pedimos llenar los campos de información personal con la cual usted pueda ser identificado, lo hacemos asegurando que sólo se empleará de acuerdo con los términos de este documento. Sin embargo esta Política de Privacidad puede cambiar con el tiempo o ser actualizada por lo que le recomendamos y enfatizamos revisar continuamente esta página para asegurarse que está de acuerdo con dichos cambios.</p>
 <p><strong>Información que es recogida</strong></p>
@@ -24,7 +23,7 @@ navbar-light bg-white mb-0 shadow-sm
 <p>En cualquier momento usted puede restringir la recopilación o el uso de la información personal que es proporcionada a nuestro sitio web.&nbsp; Cada vez que se le solicite rellenar un formulario, como el de alta de usuario, puede marcar o desmarcar la opción de recibir información por correo electrónico. &nbsp;En caso de que haya marcado la opción de recibir nuestro boletín o publicidad usted puede cancelarla en cualquier momento.</p>
 <p>Esta compañía no venderá, cederá ni distribuirá la información personal que es recopilada sin su consentimiento, salvo que sea requerido por un juez con un orden judicial.</p>
 <p>Takert Se reserva el derecho de cambiar los términos de la presente Política de Privacidad en cualquier momento.</p>
-    </div>
+    </article>
 </div>
 
 @endsection

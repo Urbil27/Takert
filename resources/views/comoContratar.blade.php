@@ -1,38 +1,36 @@
 @extends('layouts.app')
-@section('imports')
-@endsection
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
-@endsection
+@section('mainClass', 'workspace-main')
+
 @section('content')
 <div class="container">
-    <div class="row">
-        <h1 class="col-12">Como contratar Takert(Beta pública)</h1>
+    <header class="page-heading">
+        <h1>Guía de uso</h1>
+        <p class="text-secondary">Pasos para crear y publicar una carta digital en Takert.</p>
+    </header>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <article class="feature-card onboarding-step">
+                <span class="step-number">01</span>
+                <h2>Crea tu cuenta</h2>
+                <p>Regístrate para acceder a las herramientas de gestión de tus cartas.</p>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="feature-card onboarding-step">
+                <span class="step-number">02</span>
+                <h2>Añade tu establecimiento</h2>
+                <p>Introduce los datos del establecimiento y, si quieres, añade su ubicación en el mapa.</p>
+            </article>
+        </div>
+        <div class="col-md-4">
+            <article class="feature-card onboarding-step">
+                <span class="step-number">03</span>
+                <h2>Publica y comparte</h2>
+                <p>Organiza productos y secciones, publica tu carta y comparte el código QR con tus clientes.</p>
+            </article>
+        </div>
     </div>
-    <div class="row">
-        <h4 class="col-12">
-            Si has llegado a esta página puede ser por dos motivos
-        </h4>
-    </div>
-    <div class="row">
-        <h4 class="col-12">
-            1. Te hemos redirigido a ella para que completes tu registro
-        </h4>
-    </div>
-    <div class="row">
-        <p class="col-12">
-        Si has sido redirigido hasta esta página es para explicarte los pasos que tienes que seguir para completar tu registro.</br>
-        Si ya has rellenado y enviado tu formulario de registro ya solo queda que te pongas en contacto con nosotros para que activemos tu beta publica, esto lo puedes hacer hablando con nosotros a través de las redes sociales o enviándonos un correo electrónico a <a href="mailto:platform@takert.com">platform@takert.com</a> con los datos de vuestra cuenta.</br>
-        Una vez os pongáis en contacto con nosotros os responderemos lo antes posible diciéndoos todas las condiciones del servicio.        </p>
-    </div>
-    <div class="row">
-        <h4 class="col-12">
-        2. Estás buscando como registrarte en la beta pública
-        </h4>
-    </div>
-    <div class="row">
-        <p class="col-12">
-        Si esta es tu situación lo que tienes que hacer es registrarte desde <a href="/register">aquí</a> y cuando rellenes el formulario serás redirigido de vuelta a esta página y tendrás que hacer lo que pone en el punto 1.        </p>
-    </div>
+
 </div>
 @endsection

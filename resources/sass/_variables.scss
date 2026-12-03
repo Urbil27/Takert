@@ -1,29 +1,43 @@
 // Body
-$body-bg: #f8fafc;
+$body-bg: #f6f7f4;
+$body-color: #29312d;
 
 // Typography
-$font-family-sans-serif: 'Nunito', sans-serif;
-$font-size-base: 0.9rem;
+$font-family-sans-serif: 'DM Sans', sans-serif;
+$font-size-base: 1rem;
 $line-height-base: 1.6;
 
 // Colors
-$blue: #3490dc;
+$blue: #315d4b;
 $indigo: #6574cd;
 $purple: #9561e2;
 $pink: #f66d9b;
-$red: #e3342f;
-$orange: #f6993f;
-$yellow: #ffed4a;
-$green: #38c172;
+$red: #c94d43;
+$orange: #d78a3b;
+$yellow: #efc66c;
+$green: #39795c;
 $teal: #4dc0b5;
 $cyan: #6cb2eb;
+$border-radius: 0.85rem;
+$border-radius-lg: 1.2rem;
+$input-border-radius: 0.75rem;
+$btn-border-radius: 0.75rem;
+$card-border-color: #e7e9e3;
 $theme-colors: (
+    'primary': $blue,
+    'secondary': #6c757d,
+    'success': #198754,
+    'info': #0dcaf0,
+    'warning': #e5ae43,
+    'danger': $red,
+    'light': #f7f8f5,
+    'dark': #28322d,
     'transparentDark': rgba(0, 0, 0, 0.664),
-    'brown': #442f21,
-    'lightGray': #adadad,
-    'lightBrown': #5f4331,
-    'goodYellow': #c78800,
-    'darkYellow': #5c3f00,
-    'lightYellow': #ffe3a7,
-    'proDark': #273036,
+    'brown': #315d4b,
+    'lightGray': #a5aca6,
+    'lightBrown': #68736c,
+    'goodYellow': #315d4b,
+    'darkYellow': #20372d,
+    'lightYellow': #f0f4ef,
+    'proDark': #20372d,
 );

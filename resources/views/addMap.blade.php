@@ -1,31 +1,28 @@
 @extends('layouts.app')
+@section('mainClass', 'workspace-main')
 @section('imports')
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A=="
-crossorigin=""/>
- 	<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"
-   integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA=="
-   crossorigin=""></script>
 <script>
    var latitud = 40.4165000;
     var longitud = -3.7025600;
 var map;
-var marker =  new L.Marker([latitud, longitud]);
+   var marker;
 function deleteMarker(){
         map.removeLayer(marker);
     }
-	window.onload = function(){
+    window.addEventListener('load', function(){
 
  
 		map = L.map('mapid').setView([latitud, longitud], 10);
   
 
 //L.tileLayer('http://b.tilecloudmade.com/e7b61e61295a44a5b319ca0bd3150890/997/256/18/149531/108306.png', {
-	L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
+    L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}',{
     maxZoom: 20,
     subdomains:['mt0','mt1','mt2','mt3']
 }).addTo(map);	
 var lat, lng;
 
+       marker = new L.Marker([latitud, longitud]).addTo(map);
 
 map.addEventListener('mousemove', function(ev) {
    lat = ev.latlng.lat;
@@ -44,15 +41,15 @@ document.getElementById("mapid").addEventListener("dblclick", function (event) {
   
 
     marker.addTo(map);
-    $('#latInput').attr('value', lat);
-    $('#longInput').attr('value', lng);
+    document.getElementById('latInput').value = lat;
+    document.getElementById('longInput').value = lng;
     
     
     return false; // To disable default popup.
    
 });
 
-}	
+});
 
 </script>
 <style>
@@ -63,9 +60,6 @@ document.getElementById("mapid").addEventListener("dblclick", function (event) {
 <script>
    
 </script>
-@endsection
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
 @endsection
 @section('content')
 <div class="container-fluid" id="mapid">

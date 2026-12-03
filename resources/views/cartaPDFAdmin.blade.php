@@ -1,7 +1,5 @@
 @extends('layouts.app')
-@section('navAttrb')
-navbar-light bg-white mb-0 shadow-sm
-@endsection
+@section('mainClass', 'workspace-main')
 @section('content')
 
     <div class="container">
@@ -14,7 +12,7 @@ navbar-light bg-white mb-0 shadow-sm
             @endif
         </div>
     </div>
-<iframe src="{{asset('storage/'.$carta->URLPDF)}}" style="height: 68vh; width: 98vw;"></iframe>
+<iframe class="document-frame" title="Carta {{ $carta->nombre }}" src="{{asset('storage/'.$carta->URLPDF)}}"></iframe>
 
 
 
