@@ -1,14 +1,21 @@
 <?php
 
 namespace App\Http\Controllers;
+
+use App\Http\Requests\SearchEstablishmentsRequest;
 use App\Models\Establishment;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\View\View;
 
 class SearchController extends Controller
 {
-    public function searchRestaurants(Request $request){
-        $establishments = DB::table('establishments')->where('province_id', $request->province_id)->where('municipality_id', $request->municipality_id)->get();
-        return view('searchResults')->with('establishments', $establishments);
+    public function __invoke(SearchEstablishmentsRequest $request): View
+    {
+        return view('public.search-results', [
+            'establishments' => Establishment::query()
+                ->where('province_id', $request->integer('province_id'))
+                ->where('municipality_id', $request->integer('municipality_id'))
+                ->orderBy('name')
+                ->get(),
+        ]);
     }
 }

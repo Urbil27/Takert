@@ -8,4 +8,13 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    css: {
+        preprocessorOptions: {
+            scss: {
+                // Bootstrap 5 still relies on deprecated Sass features.
+                quietDeps: true,
+                silenceDeprecations: ['import', 'if-function', 'color-functions', 'global-builtin'],
+            },
+        },
+    },
 });

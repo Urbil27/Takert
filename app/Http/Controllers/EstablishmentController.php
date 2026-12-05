@@ -2,77 +2,63 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Http\Requests\StoreEstablishmentRequest;
+use App\Http\Requests\UpdateLocationRequest;
 use App\Models\Establishment;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
+use Illuminate\View\View;
 
-
+/**
+ * Each account owns at most one establishment, so these routes act on the
+ * signed-in user's establishment and never take an id.
+ */
 class EstablishmentController extends Controller
 {
-    public function myEstablishments(){
-        $establishment = Auth::user()->establishment;
+    public function show(Request $request): View
+    {
+        $establishment = $request->user()->establishment;
 
-        if ($establishment) {
-            return redirect('/my-establishments/'.$establishment->id);
+        if (! $establishment) {
+            return view('establishment.create');
         }
 
-        return view('myEstablishments');
+        return view('establishment.dashboard', [
+            'establishment' => $establishment,
+            'menus' => $establishment->menus()->oldest()->get(),
+        ]);
     }
-    public function create(Request $request){
-        $user = Auth::user();
-        $existing = $user->establishment;
 
-        if ($existing) {
-            return redirect('/my-establishments/'.$existing->id)
+    public function store(StoreEstablishmentRequest $request): RedirectResponse
+    {
+        $user = $request->user();
+
+        if ($user->establishment()->exists()) {
+            return to_route('establishment.show')
                 ->with('status', __('Your account already has an establishment assigned.'));
         }
 
-        $validated = $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'address' => ['required', 'string', 'max:255'],
-            'province_id' => ['required', 'integer'],
-            'municipality_id' => ['required', 'integer'],
-            'phone' => ['required', 'string', 'max:255'],
+        $user->establishment()->create($request->validated());
+
+        return to_route('establishment.show');
+    }
+
+    public function editLocation(Request $request): View
+    {
+        return view('establishment.location', [
+            'establishment' => $this->ownEstablishment($request),
         ]);
+    }
 
-        $establishment = $user->establishment()->firstOrCreate([], [
-            'name' => $validated['name'],
-            'address' => $validated['address'],
-            'province_id' => $validated['province_id'],
-            'municipality_id' => $validated['municipality_id'],
-            'phone' => $validated['phone'],
-        ]);
+    public function updateLocation(UpdateLocationRequest $request): RedirectResponse
+    {
+        $this->ownEstablishment($request)->update($request->validated());
 
-        if (!$establishment->wasRecentlyCreated) {
-            return redirect('/my-establishments/'.$establishment->id)
-                ->with('status', __('Your account already has an establishment assigned.'));
-        }
+        return to_route('establishment.show');
+    }
 
-        return redirect('/my-establishments/'.$establishment->id);
+    private function ownEstablishment(Request $request): Establishment
+    {
+        return $request->user()->establishment ?? abort(404);
     }
-    public function showMap(Request $request){
-        $establishment = Establishment::find($request->establishment_id);
-        return view('addMap')->with('establishment', $establishment);
-    }
-    public function addMap(Request $request){
-     
-        $establishment = Establishment::find($request->establishment_id);
-        
-        $establishment->latitude = $request->latitude;
-        $establishment->longitude = $request->longitude;
-        $establishment->save();
-        return redirect('/my-establishments/'.$establishment->id);
-    }
-    
-    public function deleteEstablishment($establishmentId){
-        $establishment = Establishment::find($establishmentId);
-        $menus = DB::table('menus')->where('establishment_id',$establishmentId);
-        foreach($menus as $menu){
-            $this->deleteMenu($menu->id);
-        }
-        $establishment->delete();
-    }
-    
-    
 }

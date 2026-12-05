@@ -14,7 +14,7 @@ services:
       DB_DATABASE: takert
       DB_USERNAME: takert
       DB_PASSWORD: takert
-      CACHE_DRIVER: file
+      CACHE_STORE: file
       SESSION_DRIVER: file
       QUEUE_CONNECTION: sync
     volumes:
@@ -36,6 +36,7 @@ services:
       - "3306:3306"
     volumes:
       - database_data_v84:/var/lib/mysql
+      - ./docker/mysql/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
       interval: 5s

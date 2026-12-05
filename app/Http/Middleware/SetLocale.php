@@ -20,7 +20,7 @@ class SetLocale
         $varyHeaders = array_filter(array_map('trim', explode(',', $response->headers->get('Vary', ''))));
         $normalizedVaryHeaders = array_map('strtolower', $varyHeaders);
 
-        if (!in_array('*', $varyHeaders, true) && !in_array('accept-language', $normalizedVaryHeaders, true)) {
+        if (! in_array('*', $varyHeaders, true) && ! in_array('accept-language', $normalizedVaryHeaders, true)) {
             $varyHeaders[] = 'Accept-Language';
             $response->headers->set('Vary', implode(', ', $varyHeaders));
         }

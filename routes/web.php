@@ -1,81 +1,65 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\EstablishmentController;
+use App\Http\Controllers\MenuController;
+use App\Http\Controllers\ProductController;
+use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\PublicMenuController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\SectionController;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Web Routes
-|--------------------------------------------------------------------------
-|
-| Here is where you can register web routes for your application. These
-| routes are loaded by the RouteServiceProvider within a group which
-| contains the "web" middleware group. Now create something great!
-|
-*/
+// Public pages
+Route::view('/', 'home')->name('home');
+Route::view('/privacy-policy', 'privacy-policy')->name('privacy-policy');
+Route::get('/search', SearchController::class)->name('search');
 
-Route::get('/', function () {
-    return view('welcome');
+// Customer-facing URLs, printed in QR codes: keep them stable.
+Route::get('/establishments/{establishment}', [PublicMenuController::class, 'index'])
+    ->name('public.establishment');
+Route::get('/establishments/{establishment}/{menu}', [PublicMenuController::class, 'show'])
+    ->scopeBindings()
+    ->name('public.menu');
+
+Auth::routes(['confirm' => false, 'verify' => false]);
+
+Route::middleware('auth')->group(function () {
+    Route::controller(EstablishmentController::class)->prefix('my-establishment')->name('establishment.')->group(function () {
+        Route::get('/', 'show')->name('show');
+        Route::post('/', 'store')->name('store');
+        Route::get('/location', 'editLocation')->name('location.edit');
+        Route::put('/location', 'updateLocation')->name('location.update');
+    });
+
+    Route::post('/menus', [MenuController::class, 'store'])->name('menus.store');
+    Route::controller(MenuController::class)->middleware('can:manage,menu')->group(function () {
+        Route::get('/menus/{menu}', 'edit')->name('menus.edit');
+        Route::patch('/menus/{menu}', 'update')->name('menus.update');
+        Route::delete('/menus/{menu}', 'destroy')->name('menus.destroy');
+    });
+
+    Route::post('/menus/{menu}/sections', [SectionController::class, 'store'])
+        ->middleware('can:manage,menu')
+        ->name('sections.store');
+    Route::controller(SectionController::class)->middleware('can:manage,section')->group(function () {
+        Route::put('/sections/{section}', 'update')->name('sections.update');
+        Route::delete('/sections/{section}', 'destroy')->name('sections.destroy');
+    });
+
+    Route::post('/sections/{section}/products', [ProductController::class, 'store'])
+        ->middleware('can:manage,section')
+        ->name('products.store');
+    Route::controller(ProductController::class)->middleware('can:manage,product')->group(function () {
+        Route::put('/products/{product}', 'update')->name('products.update');
+        Route::patch('/products/{product}/status', 'updateStatus')->name('products.status');
+        Route::delete('/products/{product}', 'destroy')->name('products.destroy');
+    });
+
+    Route::controller(ProfileController::class)->prefix('profile')->name('profile.')->group(function () {
+        Route::get('/', 'edit')->name('edit');
+        Route::patch('/', 'update')->name('update');
+        Route::put('/password', 'updatePassword')->name('password.update');
+        Route::delete('/', 'destroy')->name('destroy');
+    });
 });
-
-Auth::routes();
-Route::post('/create-menu', [App\Http\Controllers\MenuController::class, 'create'])->middleware("Owner")->name('createMenu');
-
-Route::get('/register-establishment', function () {
-    return redirect()->route('myEstablishments');
-})->middleware('auth');
-
-//Mostrar carta publica
-Route::get('/enable-menu/{menu_id}',[App\Http\Controllers\MenuController::class, 'enableMenu']);
-Route::get('/disable-menu/{menu_id}',[App\Http\Controllers\MenuController::class, 'disableMenu']);
-
-Route::post('/edit-product',[App\Http\Controllers\MenuController::class, 'editProduct'])->middleware("OwnerProduct");
-Route::post('/create-establishment',[App\Http\Controllers\EstablishmentController::class, 'create'])->middleware('auth')->name('createEstablishment');
-Route::get('/my-establishments',[App\Http\Controllers\EstablishmentController::class, 'myEstablishments'])->middleware('auth')->name('myEstablishments');
-Route::get('/my-establishments/{establishment_id}/add-map',[App\Http\Controllers\EstablishmentController::class, 'showMap'])->middleware("Owner");
-Route::get('/my-establishments/{establishment_id}',[App\Http\Controllers\MenuController::class, 'myMenus'])->middleware("Owner");
-Route::get('/my-establishments/{establishment_id}/{menu_id}',[App\Http\Controllers\MenuController::class, 'show'])->middleware("Owner");
-Route::post('/create-section',[App\Http\Controllers\MenuController::class, 'createSection'])->middleware("OwnerMenu");
-Route::post('/create-product',[App\Http\Controllers\MenuController::class, 'createProduct'])->middleware("OwnerSection");
-Route::post('/add-top-note',[App\Http\Controllers\MenuController::class, 'createTopNote']);
-Route::post('/add-bottom-note',[App\Http\Controllers\MenuController::class, 'createBottomNote']);
-Route::get('/delete-top-notes/{menu_id}',[App\Http\Controllers\MenuController::class, 'deleteTopNotes']);
-Route::get('/delete-bottom-notes/{menu_id}',[App\Http\Controllers\MenuController::class, 'deleteBottomNotes']);
-
-//Rutas de eliminación de objetos
-Route::get('/delete-product/{product_id}',[App\Http\Controllers\MenuController::class, 'deleteProduct'])->middleware("OwnerProduct");
-Route::get('/delete-section/{section_id}',[App\Http\Controllers\MenuController::class, 'deleteSection'])->middleware("OwnerSection");
-Route::get('/delete-menu/{menu_id}',[App\Http\Controllers\MenuController::class, 'deleteMenu'])->middleware("OwnerMenu");
-//Rutas de desactivacion de objetos
-Route::get('/hide/{product_id}',[App\Http\Controllers\MenuController::class, 'hide'])->middleware("OwnerProduct");
-Route::get('/publish-product/{product_id}',[App\Http\Controllers\MenuController::class, 'publishProduct'])->middleware("OwnerProduct");
-
-//Ruta de agotado y stock de productos
-Route::get('/sold-out/{product_id}',[App\Http\Controllers\MenuController::class, 'markSoldOut'])->middleware("OwnerProduct");
-Route::get('/in-stock/{product_id}',[App\Http\Controllers\MenuController::class, 'markInStock'])->middleware("OwnerProduct");
-
-//Rutas de edición de objetos
-Route::post('/edit-menu', [App\Http\Controllers\MenuController::class, 'editMenu'])->middleware("OwnerMenu");
-Route::post('/edit-section', [App\Http\Controllers\MenuController::class, 'editSection'])->middleware("OwnerSection");
-Route::post('/edit-product', [App\Http\Controllers\MenuController::class, 'editProduct'])->middleware("OwnerProduct");
-//Enlaces publicos
-Route::get('/establishments/{establishment_id}',[App\Http\Controllers\MenuController::class, 'showPublicMenus']);
-Route::get('/establishments/{establishment_id}/{menu_id}',[App\Http\Controllers\MenuController::class, 'showPublic'])->middleware('MenuActive');
-
-Route::post('/search',[App\Http\Controllers\SearchController::class, 'searchRestaurants']);
-Route::post('/add-map',[App\Http\Controllers\EstablishmentController::class, 'addMap'])->name("addMap");
-//Config de usuarios
-Route::get('/profile-configuration',[App\Http\Controllers\UserController::class, 'showConfigurator'])->middleware('auth');
-Route::post('/change-user-name',[App\Http\Controllers\UserController::class, 'updateName']);
-Route::post('/change-user-email',[App\Http\Controllers\UserController::class, 'updateEmail']);
-Route::post('/change-user-password',[App\Http\Controllers\UserController::class, 'updatePassword']);
-Route::post('/delete-user',[App\Http\Controllers\UserController::class, 'deleteMyAccount']);
-
-Route::get('/how-to-hire', function () {
-    return view('howToHire');
-});
-Route::get('/privacy-policy', function () {
-    return view('privacyPolicy');
-});
-
-

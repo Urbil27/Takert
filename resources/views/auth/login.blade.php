@@ -52,12 +52,12 @@
 
                         <div class="mb-3 row mb-0">
                             <div class="col-md-8 offset-md-4">
-                                <button type="submit" class="btn btn-goodYellow">
+                                <button type="submit" class="btn btn-primary">
                                     {{ __('Log in') }}
                                 </button>
 
                                 @if (Route::has('password.request'))
-                                    <a class="btn btn-link text-goodYellow" href="{{ route('password.request') }}">
+                                    <a class="btn btn-link" href="{{ route('password.request') }}">
                                         {{ __('Forgot your password?') }}
                                     </a>
                                 @endif
